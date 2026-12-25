@@ -1505,28 +1505,16 @@ html[lang="en"] .masthead h1 {
 .site-footer {
   position: relative;
   margin: clamp(55px, 7vw, 105px) calc(clamp(18px, 4vw, 66px) * -1) 0;
-  padding: 42px clamp(18px, 4vw, 66px) 18px;
+  padding: clamp(26px, 3.6vw, 44px) clamp(18px, 4vw, 66px) 18px;
   color: #e8e0d0;
   background: var(--ink);
-}
-
-.site-footer .eyebrow {
-  color: #bbaf98;
-}
-
-.site-footer__mark p {
-  margin: 12px 0 0;
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 2.65vw, 2.4rem);
-  letter-spacing: -0.03em;
-  line-height: 1.12;
 }
 
 .site-footer__columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
-  margin-top: 36px;
+  margin-top: 0;
   padding: 26px 0 27px;
   border-top: 1px solid rgba(232, 224, 208, 0.28);
 }

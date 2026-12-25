@@ -45,6 +45,8 @@ Search accepts either language: try `hsa04010`, `MAPK`, `glycolysis`, `糖酵解
 
 本仓库**不包含** KEGG 的图、KGML、基因、反应或化合物条目，也不在浏览器实时请求 KEGG。页面与 KEGG、WikiPathways 都没有隶属或背书关系。逐项说明见 [NOTICE.md](NOTICE.md)。
 
+> 关于 R 的 `pathview` 包：`pathview()` 可以下载 KEGG 图并在本地渲染，但下载工具本身不会改变 KEGG 对数据和图面的许可，也不能据此主张可公开再分发。若只做个人或学术分析，可在相应条款下使用它；若要把这些图公开放到网站上，仍应先取得 KEGG 的许可。拿到许可后，完全可以用 `pathview` 产物替换或补充开放图谱层。
+
 ### 数据快照与核验
 
 - 所有页面数据来自 `src/generated/atlas.json` 这一份冻结快照，不在运行时抓取数据库。

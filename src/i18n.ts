@@ -48,7 +48,6 @@ const zh = {
   legendTitleHtml: '六类脉络 <small>／ top-level categories</small>',
   legendKey: '外缘墨线＝有开放图谱',
   detailPanelAria: '当前通路详情',
-  footerMarkHtml: '一张公开的科学索引，<br />不收门票，也不要求登录。',
   footerDataTitle: '数据边界',
   footerDataText:
     'KEGG 只用于 pathway ID、名称与官方分类。原图、KGML、基因与反应均不在此站再分发。',
@@ -208,7 +207,6 @@ const en: Record<MessageKey, string> = {
   legendTitleHtml: 'Six branches <small>／ top-level categories</small>',
   legendKey: 'Outer ink = verified open map',
   detailPanelAria: 'Selected pathway details',
-  footerMarkHtml: 'A public scientific index.<br />No ticket. No login.',
   footerDataTitle: 'Data boundaries',
   footerDataText:
     'KEGG is used only for pathway IDs, names, and official categories. Its maps, KGML, gene links, and reactions are not redistributed here.',

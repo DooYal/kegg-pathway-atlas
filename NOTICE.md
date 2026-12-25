@@ -25,6 +25,11 @@ The Chinese pathway, category, and subcategory display names in
 they are not official KEGG translations and do not alter the official English
 source names in the snapshot.
 
+Calling the R/Bioconductor `pathview` package's `pathview()` function can
+download and locally render KEGG maps, but using a downloader does not grant
+redistribution rights or change KEGG's terms. It is not used for the public
+open-map layer here.
+
 If you plan to reuse this project in a commercial or service-provider context,
 review KEGG's terms yourself or contact Pathway Solutions.
 
