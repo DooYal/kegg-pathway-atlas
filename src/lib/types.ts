@@ -11,6 +11,7 @@ export interface OpenMap {
 export interface Pathway {
   id: string;
   name: string;
+  nameZh: string;
   code: string;
   categoryId: string;
   subcategoryId: string;
@@ -21,13 +22,14 @@ export interface Pathway {
 export interface Subcategory {
   id: string;
   name: string;
+  nameZh: string;
   count: number;
 }
 
 export interface Category {
   id: string;
   name: string;
-  nameZh: string | null;
+  nameZh: string;
   count: number;
   subcategories: Subcategory[];
 }
@@ -52,6 +54,7 @@ export interface AtlasMeta {
     mappedPathways: number;
   };
   crosswalkReviewedAt: string | null;
+  zhNamesReviewedAt: string | null;
   sources: SourceProvenance[];
 }
 
@@ -72,4 +75,3 @@ export interface CrosswalkFile {
   reviewedAt: string | null;
   entries: CrosswalkEntry[];
 }
-

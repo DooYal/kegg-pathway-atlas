@@ -6,7 +6,7 @@ const base = (process.env.ATLAS_PUBLIC_URL ?? 'https://dooyal.github.io/kegg-pat
 );
 const origin = new URL(base).origin;
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'zh-CN' });
 const errors = [];
 const external = [];
 page.on('pageerror', (error) => errors.push(error.message));
@@ -67,6 +67,22 @@ check(
   'Official WikiPathways viewer link is present',
 );
 await page.keyboard.press('Escape');
+
+await page.locator('[data-locale="en"]').click();
+await page.waitForFunction(
+  () =>
+    document.querySelector('#detail-content h2')?.textContent ===
+    'Cytokine-cytokine receptor interaction',
+);
+check(
+  (await page.locator('h1').textContent())?.replace(/\s+/g, ' ').trim() === 'Human Pathway Atlas',
+  'English switch localizes the hero heading',
+);
+check(
+  (await page.locator('html').getAttribute('lang')) === 'en',
+  'English switch updates the document language',
+);
+check(page.url().includes('lang=en#hsa04060'), 'Language is carried in the shareable URL');
 
 await page.goto('about:blank');
 const bad = await page.goto(`${base}#hsa99999`, { waitUntil: 'networkidle' });

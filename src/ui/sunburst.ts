@@ -8,6 +8,7 @@ import {
   buildAtlasHierarchy,
   type AtlasDatum,
 } from '../lib/atlas';
+import { localizePair, translate, type Locale } from '../i18n';
 import type { AtlasData } from '../lib/types';
 
 const TAU = Math.PI * 2;
@@ -39,6 +40,7 @@ export const CATEGORY_COLORS: Record<string, string> = {
 const FALLBACK_COLOR = '#5c5c55';
 
 export interface SunburstCallbacks {
+  getLocale: () => Locale;
   onFocusChange: (focusId: string | null) => void;
   onPathwaySelected: (pathwayId: string) => void;
   onSelectionCleared: () => void;
@@ -52,6 +54,7 @@ export interface SunburstController {
   zoomIn: () => void;
   zoomOut: () => void;
   resetZoom: () => void;
+  setLanguage: () => void;
 }
 
 function shade(base: string, kind: AtlasDatum['kind']): string {
@@ -99,11 +102,6 @@ export function createSunburst(
     node.current = { x0: node.x0, x1: node.x1, y0: node.y0, y1: node.y1 };
     node.target = { ...node.current };
   }
-
-  svg.attr(
-    'aria-label',
-    `人类 KEGG 通路层次关系图，共 ${data.pathways.length} 条通路，分为 ${data.categories.length} 个一级分类。可点击扇区，或使用搜索和完整索引。`,
-  );
 
   // Fixed chart furniture: concentric guides, radial ticks, and the outer rule.
   const furniture = svg.append('g').attr('class', 'chart__furniture').attr('aria-hidden', 'true');
@@ -189,23 +187,36 @@ export function createSunburst(
   }
 
   function tooltipContent(node: SliceNode): string {
+    const locale = callbacks.getLocale();
     if (node.data.kind === 'category') {
-      return `<span class="chart-tooltip__kind">分类</span>
-        <strong>${escapeHtml(node.data.nameZh ?? node.data.name)}</strong>
-        <span>${escapeHtml(node.data.name)} · ${node.value ?? 0} 条通路</span>`;
+      const pair = localizePair(locale, node.data.name, node.data.nameZh ?? node.data.name);
+      return `<span class="chart-tooltip__kind">${translate(locale, 'tooltipCategory')}</span>
+        <strong>${escapeHtml(pair.primary)}</strong>
+        <span>${escapeHtml(pair.secondary)} · ${escapeHtml(
+          translate(locale, 'tooltipPathways', { count: node.value ?? 0 }),
+        )}</span>`;
     }
     if (node.data.kind === 'subcategory') {
-      return `<span class="chart-tooltip__kind">子分类</span>
-        <strong>${escapeHtml(node.data.name)}</strong>
-        <span>${node.value ?? 0} 条通路 · 点击放大</span>`;
+      const pair = localizePair(locale, node.data.name, node.data.nameZh ?? node.data.name);
+      return `<span class="chart-tooltip__kind">${translate(locale, 'tooltipSubcategory')}</span>
+        <strong>${escapeHtml(pair.primary)}</strong>
+        <span>${escapeHtml(pair.secondary)} · ${escapeHtml(
+          translate(locale, 'tooltipPathways', { count: node.value ?? 0 }),
+        )} · ${escapeHtml(translate(locale, 'tooltipClickZoom'))}</span>`;
     }
     const pathway = pathwayById.get(node.data.id);
     if (!pathway) return '';
+    const name = localizePair(locale, pathway.name, pathway.nameZh);
+    const category = node.data.categoryId ? categoryById.get(node.data.categoryId) : undefined;
+    const categoryName = category
+      ? localizePair(locale, category.name, category.nameZh).primary
+      : '';
     return `<span class="chart-tooltip__kind">${escapeHtml(pathway.id)}</span>
-      <strong>${escapeHtml(pathway.name)}</strong>
-      <span>${escapeHtml(node.data.categoryId ? categoryById.get(node.data.categoryId)?.nameZh ?? '' : '')} · ${
-        pathway.openMaps.length ? '有经验证的开放图谱' : '仅 KEGG 外链'
-      }</span>`;
+      <strong>${escapeHtml(name.primary)}</strong>
+      <span class="chart-tooltip__alt">${escapeHtml(name.secondary)}</span>
+      <span>${escapeHtml(categoryName)} · ${escapeHtml(
+        translate(locale, pathway.openMaps.length ? 'tooltipVerified' : 'tooltipKeggOnly'),
+      )}</span>`;
   }
 
   function showTooltip(event: PointerEvent | MouseEvent, node: SliceNode): void {
@@ -265,6 +276,7 @@ export function createSunburst(
   function refreshLabels(): void {
     const nodes = visibleNodes(currentFocus).filter((node) => node !== currentFocus);
     const ancestors = selectedAncestorIds();
+    const locale = callbacks.getLocale();
     const labels = nodes.flatMap((node) => {
       if (ancestors && !ancestors.has(node.data.id)) return [];
       const bounds = node.target ?? node.current!;
@@ -272,32 +284,28 @@ export function createSunburst(
       if (span <= 0) return [];
       const middleAngle = (bounds.x0 + bounds.x1) / 2;
       const middleRadius = ((bounds.y0 + bounds.y1) / 2) * RADIUS;
-      const arcLength = span * middleRadius;
+      const chordLength = 2 * middleRadius * Math.sin(Math.min(span, Math.PI) / 2);
       let text = '';
-      let minLength = 0;
       let className = 'chart-label';
       if (node.data.kind === 'category') {
-        text = node.data.nameZh ?? node.data.name;
-        const normalMin = text.length * (node.data.nameZh ? 27.5 : 15) + 16;
-        const smallMin = text.length * (node.data.nameZh ? 13 : 8) + 7;
-        if (arcLength < smallMin) return [];
-        if (arcLength < normalMin) {
-          minLength = smallMin;
+        text = locale === 'zh' ? node.data.nameZh ?? node.data.name : node.data.name;
+        if (labelFits(text, 'category', 25, chordLength)) {
+          className += ' chart-label--category';
+        } else if (labelFits(text, 'category', 12.5, chordLength)) {
           className += ' chart-label--category chart-label--category-small';
         } else {
-          minLength = normalMin;
-          className += ' chart-label--category';
+          return [];
         }
       } else if (node.data.kind === 'subcategory') {
-        text = node.data.name;
-        minLength = text.length * 9.2 + 14;
+        text = locale === 'zh' ? node.data.nameZh ?? node.data.name : node.data.name;
+        if (!labelFits(text, 'subcategory', 17, chordLength)) return [];
         className += ' chart-label--subcategory';
       } else {
         text = node.data.id;
-        minLength = text.length * 8.8 + 10;
+        if (!labelFits(text, 'pathway', 15, chordLength)) return [];
         className += ' chart-label--pathway';
       }
-      if (arcLength < minLength || !text) return [];
+      if (!text) return [];
       return [{ node, text, className, middleAngle, middleRadius }];
     });
 
@@ -311,8 +319,11 @@ export function createSunburst(
       .attr('transform', (label) => {
         const x = Math.cos(label.middleAngle - Math.PI / 2) * label.middleRadius;
         const y = Math.sin(label.middleAngle - Math.PI / 2) * label.middleRadius;
-        let degrees = (label.middleAngle * 180) / Math.PI - 90;
-        if (label.middleAngle > Math.PI) degrees += 180;
+        let degrees = ((label.middleAngle * 180) / Math.PI) % 360;
+        // Keep oblique labels readable: the tangent direction may need a
+        // half-turn (or an equivalent negative angle) on the lower arcs.
+        if (degrees > 270) degrees -= 360;
+        else if (degrees > 90) degrees -= 180;
         return `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${degrees.toFixed(2)})`;
       })
       .text((label) => label.text);
@@ -417,7 +428,20 @@ export function createSunburst(
     resetZoom() {
       svg.transition().duration(320).call(zoomBehavior.transform, zoomIdentity);
     },
+    setLanguage() {
+      tooltipElement.hidden = true;
+      refreshLabels();
+    },
   };
+}
+
+function labelFits(text: string, kind: AtlasDatum['kind'], fontSize: number, arcLength: number): boolean {
+  const corpus = [...text];
+  const cjk = corpus.filter((character) => /[\u3400-\u9fff]/.test(character)).length;
+  const other = corpus.length - cjk;
+  const latinFactor = kind === 'category' ? 0.58 : kind === 'subcategory' ? 0.53 : 0.62;
+  const width = cjk * fontSize * 1.05 + other * fontSize * latinFactor + 7;
+  return arcLength >= width;
 }
 
 function escapeHtml(value: string): string {

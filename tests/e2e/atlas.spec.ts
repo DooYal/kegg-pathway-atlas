@@ -49,7 +49,7 @@ test('searching an ID selects, highlights, updates the URL and survives reload',
   await expect(page.locator('.search-result')).toContainText('MAPK signaling pathway');
   await page.locator('#pathway-search').press('Enter');
 
-  await expect(page.locator('#detail-content h2')).toHaveText('MAPK signaling pathway');
+  await expect(page.locator('#detail-content h2')).toHaveText('MAPK 信号通路');
   await expect(page.locator('.chart-slice[data-node-id="hsa04010"]')).toHaveClass(/is-selected/);
   await expect(page.locator('.chart-center')).toContainText('hsa04010');
   await expect(page.locator('#scope-nav')).toContainText('hsa04010');
@@ -57,7 +57,7 @@ test('searching an ID selects, highlights, updates the URL and survives reload',
   await expect(page.locator('body')).toHaveAttribute('data-selected-pathway', 'hsa04010');
 
   await page.reload();
-  await expect(page.locator('#detail-content h2')).toHaveText('MAPK signaling pathway');
+  await expect(page.locator('#detail-content h2')).toHaveText('MAPK 信号通路');
   await expect(page.locator('.chart-slice[data-node-id="hsa04010"]')).toHaveClass(/is-selected/);
   await expect(page.locator('.chart-center')).toContainText('hsa04010');
   expect(errors).toEqual([]);
@@ -65,14 +65,14 @@ test('searching an ID selects, highlights, updates the URL and survives reload',
 
 test('history moves between selected pathways and Escape clears the selection', async ({ page }) => {
   await page.goto('/');
-  await selectBySearch(page, 'hsa04010', 'MAPK signaling pathway');
-  await selectBySearch(page, 'hsa00010', 'Glycolysis / Gluconeogenesis');
+  await selectBySearch(page, 'hsa04010', 'MAPK 信号通路');
+  await selectBySearch(page, 'hsa00010', '糖酵解 / 糖异生');
   await expect(page).toHaveURL(/#hsa00010$/);
 
   await page.goBack();
-  await expect(page.locator('#detail-content h2')).toHaveText('MAPK signaling pathway');
+  await expect(page.locator('#detail-content h2')).toHaveText('MAPK 信号通路');
   await page.goForward();
-  await expect(page.locator('#detail-content h2')).toHaveText('Glycolysis / Gluconeogenesis');
+  await expect(page.locator('#detail-content h2')).toHaveText('糖酵解 / 糖异生');
 
   await page.locator('#detail-content h2').click();
   await page.keyboard.press('Escape');
@@ -99,7 +99,7 @@ test('a category legend button focuses the category and the center returns to th
 
 test('a deep link restores a pathway and an unknown ID fails softly', async ({ page }) => {
   await page.goto('/#hsa04020');
-  await expect(page.locator('#detail-content h2')).toHaveText('Calcium signaling pathway');
+  await expect(page.locator('#detail-content h2')).toHaveText('钙信号通路');
   await expect(page.locator('.chart-slice[data-node-id="hsa04020"]')).toHaveClass(/is-selected/);
 
   await page.goto('/#hsa99999');
@@ -114,7 +114,7 @@ test('a pathway without a verified open map says so instead of showing a broken 
   page,
 }) => {
   await page.goto('/#hsa01100');
-  await expect(page.locator('#detail-content h2')).toHaveText('Metabolic pathways');
+  await expect(page.locator('#detail-content h2')).toHaveText('代谢通路');
   await expect(page.locator('.open-map-empty')).toBeVisible();
   await expect(page.locator('.open-map-empty')).toContainText('暂无经验证的开放图谱');
   await expect(page.locator('.map-preview-button')).toHaveCount(0);
@@ -125,9 +125,7 @@ test('a pathway without a verified open map says so instead of showing a broken 
 
 test('a verified open map previews locally and opens in the accessible dialog', async ({ page }) => {
   await page.goto('/#hsa04060');
-  await expect(page.locator('#detail-content h2')).toHaveText(
-    'Cytokine-cytokine receptor interaction',
-  );
+  await expect(page.locator('#detail-content h2')).toHaveText('细胞因子-细胞因子受体相互作用');
   await expect(page.locator('.open-map-caption__title')).toHaveText(
     'Cytokine-cytokine receptor interaction',
   );
@@ -167,7 +165,7 @@ test('the complete index filters and selects a pathway with the keyboard', async
   await expect(page.locator('#index-count')).toHaveText('1 / 373');
   await page.locator('#index-list [data-index-pathway="hsa00010"]').press('Enter');
   await expect(dialog).toBeHidden();
-  await expect(page.locator('#detail-content h2')).toHaveText('Glycolysis / Gluconeogenesis');
+  await expect(page.locator('#detail-content h2')).toHaveText('糖酵解 / 糖异生');
   await expect(page).toHaveURL(/#hsa00010$/);
 });
 
@@ -189,16 +187,14 @@ test('chart slices, leaf clicks, and zoom controls respond to input', async ({ p
   await expect(page.locator('#center-value')).toHaveText('95');
 
   await page.goto('/#hsa04060');
-  await expect(page.locator('#detail-content h2')).toHaveText(
-    'Cytokine-cytokine receptor interaction',
-  );
+  await expect(page.locator('#detail-content h2')).toHaveText('细胞因子-细胞因子受体相互作用');
   await page
     .locator('.chart-slice[data-node-id="hsa04061"]')
     .evaluate((element) =>
       element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })),
     );
   await expect(page.locator('#detail-content h2')).toHaveText(
-    'Viral protein interaction with cytokine and cytokine receptor',
+    '病毒蛋白与细胞因子及细胞因子受体的相互作用',
   );
   await expect(page).toHaveURL(/#hsa04061$/);
 });
@@ -211,7 +207,7 @@ test('slash focuses search and arrow keys choose a result', async ({ page }) => 
   await expect(page.locator('.search-result').first()).toBeVisible();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#detail-content h2')).toHaveText('MAPK signaling pathway');
+  await expect(page.locator('#detail-content h2')).toHaveText('MAPK 信号通路');
   await expect(page).toHaveURL(/#hsa04010$/);
 });
 
@@ -224,7 +220,7 @@ test('mobile viewport keeps the page within the viewport and the chart usable', 
       () => document.documentElement.scrollWidth <= window.innerWidth + 1,
     ),
   ).toBe(true);
-  await selectBySearch(page, 'hsa04020', 'Calcium signaling pathway');
+  await selectBySearch(page, 'hsa04020', '钙信号通路');
   await expect(page.locator('.chart-center')).toBeVisible();
   await expect(page.locator('#detail-content h2')).toBeVisible();
   expect(
@@ -237,8 +233,49 @@ test('mobile viewport keeps the page within the viewport and the chart usable', 
 test('reduced-motion preference does not block the interaction', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await selectBySearch(page, 'hsa04010', 'MAPK signaling pathway');
+  await selectBySearch(page, 'hsa04010', 'MAPK 信号通路');
   await expect(page.locator('.chart-slice[data-node-id="hsa04010"]')).toHaveClass(/is-selected/);
+});
+
+test('switches the complete interface, names and dialogs between Chinese and English', async ({
+  page,
+}) => {
+  await page.goto('/#hsa04060');
+  await expect(page.locator('#detail-content h2')).toHaveText('细胞因子-细胞因子受体相互作用');
+  await page.locator('[data-locale="en"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('h1')).toHaveText('Human Pathway Atlas');
+  await expect(page.locator('#detail-content h2')).toHaveText(
+    'Cytokine-cytokine receptor interaction',
+  );
+  await expect(page.locator('#detail-content .detail-pathway__alt')).toHaveText(
+    '细胞因子-细胞因子受体相互作用',
+  );
+  await expect(page.locator('#open-index')).toContainText('Full index');
+  await expect(page.locator('#open-sources')).toContainText('Methods & data');
+  await expect(page).toHaveURL(/\?lang=en#hsa04060$/);
+
+  await page.locator('#open-index').click();
+  await expect(page.locator('#index-title')).toHaveText('Lay out all 373 IDs');
+  await expect(page.locator('#index-filter')).toHaveAttribute('placeholder', 'ID, name, or category');
+  await page.keyboard.press('Escape');
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#detail-content h2')).toHaveText(
+    'Cytokine-cytokine receptor interaction',
+  );
+
+  await page.locator('#pathway-search').fill('糖酵解');
+  await expect(page.locator('.search-result').first()).toContainText('Glycolysis / Gluconeogenesis');
+  await page.locator('#pathway-search').press('Enter');
+  await expect(page.locator('#detail-content h2')).toHaveText('Glycolysis / Gluconeogenesis');
+  await expect(page.locator('#detail-content .detail-pathway__alt')).toHaveText('糖酵解 / 糖异生');
+
+  await page.locator('[data-locale="zh"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await expect(page.locator('#detail-content h2')).toHaveText('糖酵解 / 糖异生');
+  await expect(page.locator('h1')).toHaveText('人类通路图谱');
 });
 
 test('the page has no serious or critical automated accessibility violations', async ({
@@ -262,5 +299,17 @@ test('the page has no serious or critical automated accessibility violations', a
   expect(
     selected.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? '')),
     JSON.stringify(selected.violations, null, 2),
+  ).toEqual([]);
+
+  await page.locator('[data-locale="en"]').click();
+  await expect(page.locator('#detail-content h2')).toHaveText(
+    'Cytokine-cytokine receptor interaction',
+  );
+  const english = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    english.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? '')),
+    JSON.stringify(english.violations, null, 2),
   ).toEqual([]);
 });

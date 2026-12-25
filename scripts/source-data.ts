@@ -130,6 +130,21 @@ export function parseCrosswalk(text: string): CrosswalkFile {
   return parsed;
 }
 
+export interface ZhNamesFile {
+  reviewedAt: string | null;
+  categories: Record<string, string>;
+  subcategories: Record<string, string>;
+  pathways: Record<string, string>;
+}
+
+export function parseZhNames(text: string): ZhNamesFile {
+  const parsed = JSON.parse(text.replace(/^\uFEFF/, '')) as ZhNamesFile;
+  if (!parsed.categories || !parsed.subcategories || !parsed.pathways) {
+    throw new Error('Chinese names file is missing one or more dictionaries');
+  }
+  return parsed;
+}
+
 async function fetchTextOnce(url: string): Promise<string> {
   const response = await fetch(url, {
     headers: {

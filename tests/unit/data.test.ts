@@ -9,6 +9,7 @@ const data = atlasJson as unknown as AtlasData;
 describe('frozen atlas snapshot', () => {
   it('contains the complete T2026-12-25 human snapshot', () => {
     expect(data.meta.snapshotDate).toBe('2026-12-25');
+    expect(data.meta.zhNamesReviewedAt).toBe('2026-12-25');
     expect(data.meta.counts).toEqual({
       pathways: 373,
       categories: 6,
@@ -34,6 +35,17 @@ describe('frozen atlas snapshot', () => {
     expect(leafIds).toContain('hsa00010');
   });
 
+  it('has a reviewed Chinese display name for every pathway and classification', () => {
+    expect(data.pathways.every((pathway) => pathway.nameZh.trim().length > 0)).toBe(true);
+    expect(data.categories.every((category) => category.nameZh.trim().length > 0)).toBe(true);
+    expect(
+      data.categories.every((category) =>
+        category.subcategories.every((subcategory) => subcategory.nameZh.trim().length > 0),
+      ),
+    ).toBe(true);
+    expect(data.pathways.find((pathway) => pathway.id === 'hsa04010')?.nameZh).toBe('MAPK 信号通路');
+  });
+
   it('has conservative mapping metadata for every open map', () => {
     const mapped = data.pathways.flatMap((pathway) => pathway.openMaps);
     expect(mapped).toHaveLength(40);
@@ -42,4 +54,3 @@ describe('frozen atlas snapshot', () => {
     expect(mapped.every((map) => map.viewerUrl.includes('pathway-viewer.toolforge.org'))).toBe(true);
   });
 });
-

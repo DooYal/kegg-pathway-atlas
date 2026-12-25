@@ -8,10 +8,12 @@ import {
   parseCrosswalk,
   parseKeggPathways,
   parseWikipathwaysInfo,
+  parseZhNames,
   sha256,
   slugify,
   SOURCE_URLS,
   type BritePathway,
+  type ZhNamesFile,
 } from './source-data';
 import type {
   AtlasData,
@@ -26,16 +28,7 @@ const ROOT = process.cwd();
 const GENERATED = path.join(ROOT, 'src', 'generated', 'atlas.json');
 const PUBLIC_MAPS = path.join(ROOT, 'public', 'open-maps');
 const CROSSWALK = path.join(ROOT, 'data', 'open-pathway-crosswalk.json');
-
-const CATEGORY_ZH: Record<string, string> = {
-  Metabolism: '代谢',
-  'Genetic Information Processing': '遗传信息处理',
-  'Environmental Information Processing': '环境信息处理',
-  'Cellular Processes': '细胞过程',
-  'Organismal Systems': '机体系统',
-  'Human Diseases': '人类疾病',
-  'Drug Development': '药物研发',
-};
+const ZH_NAMES = path.join(ROOT, 'data', 'zh-names.json');
 
 async function readCrosswalk(): Promise<CrosswalkFile> {
   try {
@@ -46,6 +39,10 @@ async function readCrosswalk(): Promise<CrosswalkFile> {
     }
     throw error;
   }
+}
+
+async function readZhNames(): Promise<ZhNamesFile> {
+  return parseZhNames(await readFile(ZH_NAMES, 'utf8'));
 }
 
 function uniqueBy<T>(values: T[], key: (value: T) => string): T[] {
@@ -70,7 +67,11 @@ async function main(): Promise<void> {
   const retrievedAt = new Date().toISOString();
   const snapshotDate = localDate();
   console.log('Fetching KEGG PATHWAY, KEGG BRITE and WikiPathways metadata…');
-  const [sources, crosswalk] = await Promise.all([fetchSources(), readCrosswalk()]);
+  const [sources, crosswalk, zhNames] = await Promise.all([
+    fetchSources(),
+    readCrosswalk(),
+    readZhNames(),
+  ]);
   const kegg = parseKeggPathways(sources.keggText);
   const brite = parseBritePathways(sources.briteText);
   const humanWp = parseWikipathwaysInfo(sources.wpText);
@@ -165,12 +166,16 @@ async function main(): Promise<void> {
           briteByCode.get(entry.code)?.categoryName === briteRow.categoryName &&
           briteByCode.get(entry.code)?.subcategoryName === row.subcategoryName,
       ).length;
-      return { id: subcategoryId, name: row.subcategoryName, count };
+      const nameZh = zhNames.subcategories[subcategoryId];
+      if (!nameZh) throw new Error(`Missing Chinese name for subcategory ${subcategoryId}`);
+      return { id: subcategoryId, name: row.subcategoryName, nameZh, count };
     });
+    const nameZh = zhNames.categories[briteRow.categoryName];
+    if (!nameZh) throw new Error(`Missing Chinese name for category ${briteRow.categoryName}`);
     return {
       id: categoryId,
       name: briteRow.categoryName,
-      nameZh: CATEGORY_ZH[briteRow.categoryName] ?? null,
+      nameZh,
       count: rows.length,
       subcategories,
     };
@@ -189,9 +194,12 @@ async function main(): Promise<void> {
       const categoryId = slugify(group.categoryName);
       const subcategoryId = subcategoryIdByName.get(`${categoryId}::${group.subcategoryName}`);
       if (!subcategoryId) throw new Error(`Could not resolve subcategory for ${row.id}`);
+      const nameZh = zhNames.pathways[row.id];
+      if (!nameZh) throw new Error(`Missing Chinese name for pathway ${row.id}`);
       return {
         id: row.id,
         name: row.name,
+        nameZh,
         code: row.code,
         categoryId,
         subcategoryId,
@@ -214,6 +222,7 @@ async function main(): Promise<void> {
         mappedPathways: pathways.filter((pathway) => pathway.openMaps.length > 0).length,
       },
       crosswalkReviewedAt: crosswalk.reviewedAt,
+      zhNamesReviewedAt: zhNames.reviewedAt,
       sources: [
         {
           name: 'KEGG PATHWAY — human entries',

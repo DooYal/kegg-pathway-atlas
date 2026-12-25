@@ -23,9 +23,17 @@ describe('searchPathways', () => {
   });
 
   it('can search across Chinese category names', () => {
-    const results = searchPathways(data, '代谢');
-    expect(results.length).toBeGreaterThan(50);
-    expect(results.every((pathway) => pathway.categoryId === 'metabolism')).toBe(true);
+    const results = searchPathways(data, '环境信息处理');
+    expect(results.length).toBeGreaterThan(20);
+    expect(results.every((pathway) => pathway.categoryId === 'environmental-information-processing')).toBe(
+      true,
+    );
+  });
+
+  it('finds a pathway by its localized name in Chinese', () => {
+    const results = searchPathways(data, '糖酵解');
+    expect(results[0]?.id).toBe('hsa00010');
+    expect(searchPathways(data, '细胞因子-细胞因子受体相互作用')[0]?.id).toBe('hsa04060');
   });
 
   it('finds pathways by a verified open-map ID', () => {
@@ -42,4 +50,3 @@ describe('searchPathways', () => {
     expect(new Set(results.map((pathway) => pathway.id)).size).toBe(results.length);
   });
 });
-

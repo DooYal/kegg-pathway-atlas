@@ -2,7 +2,7 @@
   "meta": {
     "title": "Human KEGG Pathway Atlas",
     "snapshotDate": "2026-12-25",
-    "generatedAt": "2026-12-25T07:18:18.392Z",
+    "generatedAt": "2026-12-25T07:58:35.339Z",
     "counts": {
       "pathways": 373,
       "categories": 6,
@@ -11,25 +11,26 @@
       "mappedPathways": 40
     },
     "crosswalkReviewedAt": "2026-12-25",
+    "zhNamesReviewedAt": "2026-12-25",
     "sources": [
       {
         "name": "KEGG PATHWAY — human entries",
         "url": "https://rest.kegg.jp/list/pathway/hsa",
-        "retrievedAt": "2026-12-25T07:18:18.392Z",
+        "retrievedAt": "2026-12-25T07:58:35.339Z",
         "sha256": "9f7233e5aeb75087a33a265905992ca580f83f263985e5d289559aa089851c3a",
         "use": "KEGG pathway identifiers and official English names only."
       },
       {
         "name": "KEGG BRITE br08901",
         "url": "https://rest.kegg.jp/get/br:br08901/json",
-        "retrievedAt": "2026-12-25T07:18:18.392Z",
+        "retrievedAt": "2026-12-25T07:58:35.339Z",
         "sha256": "91c9d7ae171c7f2600df9e423c85dc82b33d494dc88efb4e907fb8ad53043671",
         "use": "Official pathway classification (category and subcategory names)."
       },
       {
         "name": "WikiPathways pathway metadata",
         "url": "https://www.wikipathways.org/json/getPathwayInfo.json",
-        "retrievedAt": "2026-12-25T07:18:18.392Z",
+        "retrievedAt": "2026-12-25T07:58:35.339Z",
         "sha256": "3e61318d9d85c66b996dddf4f792a625202bf412138f2c63f64db97b2e27b6eb",
         "use": "Human open-map titles, identifiers and revision dates for the reviewed crosswalk."
       }
@@ -45,61 +46,73 @@
         {
           "id": "metabolism--global-and-overview-maps",
           "name": "Global and overview maps",
+          "nameZh": "全局与总览图",
           "count": 9
         },
         {
           "id": "metabolism--carbohydrate-metabolism",
           "name": "Carbohydrate metabolism",
+          "nameZh": "碳水化合物代谢",
           "count": 14
         },
         {
           "id": "metabolism--energy-metabolism",
           "name": "Energy metabolism",
+          "nameZh": "能量代谢",
           "count": 3
         },
         {
           "id": "metabolism--lipid-metabolism",
           "name": "Lipid metabolism",
+          "nameZh": "脂质代谢",
           "count": 14
         },
         {
           "id": "metabolism--nucleotide-metabolism",
           "name": "Nucleotide metabolism",
+          "nameZh": "核苷酸代谢",
           "count": 2
         },
         {
           "id": "metabolism--amino-acid-metabolism",
           "name": "Amino acid metabolism",
+          "nameZh": "氨基酸代谢",
           "count": 13
         },
         {
           "id": "metabolism--metabolism-of-other-amino-acids",
           "name": "Metabolism of other amino acids",
+          "nameZh": "其他氨基酸代谢",
           "count": 6
         },
         {
           "id": "metabolism--glycan-biosynthesis-and-metabolism",
           "name": "Glycan biosynthesis and metabolism",
+          "nameZh": "聚糖生物合成与代谢",
           "count": 16
         },
         {
           "id": "metabolism--metabolism-of-cofactors-and-vitamins",
           "name": "Metabolism of cofactors and vitamins",
+          "nameZh": "辅因子与维生素代谢",
           "count": 12
         },
         {
           "id": "metabolism--metabolism-of-terpenoids-and-polyketides",
           "name": "Metabolism of terpenoids and polyketides",
+          "nameZh": "萜类与聚酮类代谢",
           "count": 1
         },
         {
           "id": "metabolism--biosynthesis-of-other-secondary-metabolites",
           "name": "Biosynthesis of other secondary metabolites",
+          "nameZh": "其他次生代谢物生物合成",
           "count": 2
         },
         {
           "id": "metabolism--xenobiotics-biodegradation-and-metabolism",
           "name": "Xenobiotics biodegradation and metabolism",
+          "nameZh": "异生物质生物降解与代谢",
           "count": 3
         }
       ]
@@ -113,31 +126,37 @@
         {
           "id": "genetic-information-processing--transcription",
           "name": "Transcription",
+          "nameZh": "转录",
           "count": 3
         },
         {
           "id": "genetic-information-processing--translation",
           "name": "Translation",
+          "nameZh": "翻译",
           "count": 5
         },
         {
           "id": "genetic-information-processing--folding-sorting-and-degradation",
           "name": "Folding, sorting and degradation",
+          "nameZh": "折叠、分选与降解",
           "count": 7
         },
         {
           "id": "genetic-information-processing--replication-and-repair",
           "name": "Replication and repair",
+          "nameZh": "复制与修复",
           "count": 7
         },
         {
           "id": "genetic-information-processing--chromosome",
           "name": "Chromosome",
+          "nameZh": "染色体",
           "count": 2
         },
         {
           "id": "genetic-information-processing--information-processing-in-viruses",
           "name": "Information processing in viruses",
+          "nameZh": "病毒信息处理",
           "count": 9
         }
       ]
@@ -151,16 +170,19 @@
         {
           "id": "environmental-information-processing--membrane-transport",
           "name": "Membrane transport",
+          "nameZh": "膜运输",
           "count": 1
         },
         {
           "id": "environmental-information-processing--signal-transduction",
           "name": "Signal transduction",
+          "nameZh": "信号转导",
           "count": 26
         },
         {
           "id": "environmental-information-processing--signaling-molecules-and-interaction",
           "name": "Signaling molecules and interaction",
+          "nameZh": "信号分子与相互作用",
           "count": 10
         }
       ]
@@ -174,21 +196,25 @@
         {
           "id": "cellular-processes--transport-and-catabolism",
           "name": "Transport and catabolism",
+          "nameZh": "运输与分解代谢",
           "count": 8
         },
         {
           "id": "cellular-processes--cell-growth-and-death",
           "name": "Cell growth and death",
+          "nameZh": "细胞生长与死亡",
           "count": 9
         },
         {
           "id": "cellular-processes--cellular-community-eukaryotes",
           "name": "Cellular community - eukaryotes",
+          "nameZh": "细胞群体 - 真核生物",
           "count": 5
         },
         {
           "id": "cellular-processes--cell-motility",
           "name": "Cell motility",
+          "nameZh": "细胞运动",
           "count": 3
         }
       ]
@@ -202,51 +228,61 @@
         {
           "id": "organismal-systems--immune-system",
           "name": "Immune system",
+          "nameZh": "免疫系统",
           "count": 21
         },
         {
           "id": "organismal-systems--endocrine-system",
           "name": "Endocrine system",
+          "nameZh": "内分泌系统",
           "count": 24
         },
         {
           "id": "organismal-systems--circulatory-system",
           "name": "Circulatory system",
+          "nameZh": "循环系统",
           "count": 3
         },
         {
           "id": "organismal-systems--digestive-system",
           "name": "Digestive system",
+          "nameZh": "消化系统",
           "count": 12
         },
         {
           "id": "organismal-systems--excretory-system",
           "name": "Excretory system",
+          "nameZh": "排泄系统",
           "count": 5
         },
         {
           "id": "organismal-systems--nervous-system",
           "name": "Nervous system",
+          "nameZh": "神经系统",
           "count": 10
         },
         {
           "id": "organismal-systems--sensory-system",
           "name": "Sensory system",
+          "nameZh": "感觉系统",
           "count": 4
         },
         {
           "id": "organismal-systems--development-and-regeneration",
           "name": "Development and regeneration",
+          "nameZh": "发育与再生",
           "count": 3
         },
         {
           "id": "organismal-systems--aging",
           "name": "Aging",
+          "nameZh": "衰老",
           "count": 2
         },
         {
           "id": "organismal-systems--environmental-adaptation",
           "name": "Environmental adaptation",
+          "nameZh": "环境适应",
           "count": 3
         }
       ]
@@ -260,56 +296,67 @@
         {
           "id": "human-diseases--cancer-overview",
           "name": "Cancer: overview",
+          "nameZh": "癌症：总论",
           "count": 11
         },
         {
           "id": "human-diseases--cancer-specific-types",
           "name": "Cancer: specific types",
+          "nameZh": "癌症：具体类型",
           "count": 17
         },
         {
           "id": "human-diseases--infectious-disease-viral",
           "name": "Infectious disease: viral",
+          "nameZh": "感染性疾病：病毒",
           "count": 12
         },
         {
           "id": "human-diseases--infectious-disease-bacterial",
           "name": "Infectious disease: bacterial",
+          "nameZh": "感染性疾病：细菌",
           "count": 11
         },
         {
           "id": "human-diseases--infectious-disease-parasitic",
           "name": "Infectious disease: parasitic",
+          "nameZh": "感染性疾病：寄生虫",
           "count": 6
         },
         {
           "id": "human-diseases--immune-disease",
           "name": "Immune disease",
+          "nameZh": "免疫疾病",
           "count": 8
         },
         {
           "id": "human-diseases--neurodegenerative-disease",
           "name": "Neurodegenerative disease",
+          "nameZh": "神经退行性疾病",
           "count": 7
         },
         {
           "id": "human-diseases--substance-dependence",
           "name": "Substance dependence",
+          "nameZh": "物质依赖",
           "count": 5
         },
         {
           "id": "human-diseases--cardiovascular-disease",
           "name": "Cardiovascular disease",
+          "nameZh": "心血管疾病",
           "count": 7
         },
         {
           "id": "human-diseases--endocrine-and-metabolic-disease",
           "name": "Endocrine and metabolic disease",
+          "nameZh": "内分泌与代谢疾病",
           "count": 8
         },
         {
           "id": "human-diseases--drug-resistance-antineoplastic",
           "name": "Drug resistance: antineoplastic",
+          "nameZh": "耐药性：抗肿瘤药",
           "count": 4
         }
       ]
@@ -319,6 +366,7 @@
     {
       "id": "hsa00010",
       "name": "Glycolysis / Gluconeogenesis",
+      "nameZh": "糖酵解 / 糖异生",
       "code": "00010",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -328,6 +376,7 @@
     {
       "id": "hsa00020",
       "name": "Citrate cycle (TCA cycle)",
+      "nameZh": "柠檬酸循环（TCA 循环）",
       "code": "00020",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -337,6 +386,7 @@
     {
       "id": "hsa00030",
       "name": "Pentose phosphate pathway",
+      "nameZh": "磷酸戊糖途径",
       "code": "00030",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -346,6 +396,7 @@
     {
       "id": "hsa00040",
       "name": "Pentose and glucuronate interconversions",
+      "nameZh": "戊糖和葡萄糖醛酸相互转化",
       "code": "00040",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -355,6 +406,7 @@
     {
       "id": "hsa00051",
       "name": "Fructose and mannose metabolism",
+      "nameZh": "果糖和甘露糖代谢",
       "code": "00051",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -364,6 +416,7 @@
     {
       "id": "hsa00052",
       "name": "Galactose metabolism",
+      "nameZh": "半乳糖代谢",
       "code": "00052",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -373,6 +426,7 @@
     {
       "id": "hsa00053",
       "name": "Ascorbate and aldarate metabolism",
+      "nameZh": "抗坏血酸和醛糖二酸代谢",
       "code": "00053",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -382,6 +436,7 @@
     {
       "id": "hsa00061",
       "name": "Fatty acid biosynthesis",
+      "nameZh": "脂肪酸生物合成",
       "code": "00061",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -401,6 +456,7 @@
     {
       "id": "hsa00062",
       "name": "Fatty acid elongation",
+      "nameZh": "脂肪酸延伸",
       "code": "00062",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -410,6 +466,7 @@
     {
       "id": "hsa00071",
       "name": "Fatty acid degradation",
+      "nameZh": "脂肪酸降解",
       "code": "00071",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -419,6 +476,7 @@
     {
       "id": "hsa00100",
       "name": "Steroid biosynthesis",
+      "nameZh": "类固醇生物合成",
       "code": "00100",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -438,6 +496,7 @@
     {
       "id": "hsa00120",
       "name": "Primary bile acid biosynthesis",
+      "nameZh": "初级胆汁酸生物合成",
       "code": "00120",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -447,6 +506,7 @@
     {
       "id": "hsa00130",
       "name": "Ubiquinone and other terpenoid-quinone biosynthesis",
+      "nameZh": "泛醌和其他萜类醌生物合成",
       "code": "00130",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -456,6 +516,7 @@
     {
       "id": "hsa00140",
       "name": "Steroid hormone biosynthesis",
+      "nameZh": "类固醇激素生物合成",
       "code": "00140",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -465,6 +526,7 @@
     {
       "id": "hsa00190",
       "name": "Oxidative phosphorylation",
+      "nameZh": "氧化磷酸化",
       "code": "00190",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--energy-metabolism",
@@ -484,6 +546,7 @@
     {
       "id": "hsa00220",
       "name": "Arginine biosynthesis",
+      "nameZh": "精氨酸生物合成",
       "code": "00220",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -493,6 +556,7 @@
     {
       "id": "hsa00230",
       "name": "Purine metabolism",
+      "nameZh": "嘌呤代谢",
       "code": "00230",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--nucleotide-metabolism",
@@ -512,6 +576,7 @@
     {
       "id": "hsa00232",
       "name": "Caffeine metabolism",
+      "nameZh": "咖啡因代谢",
       "code": "00232",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--biosynthesis-of-other-secondary-metabolites",
@@ -521,6 +586,7 @@
     {
       "id": "hsa00240",
       "name": "Pyrimidine metabolism",
+      "nameZh": "嘧啶代谢",
       "code": "00240",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--nucleotide-metabolism",
@@ -540,6 +606,7 @@
     {
       "id": "hsa00250",
       "name": "Alanine, aspartate and glutamate metabolism",
+      "nameZh": "丙氨酸、天冬氨酸和谷氨酸代谢",
       "code": "00250",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -549,6 +616,7 @@
     {
       "id": "hsa00260",
       "name": "Glycine, serine and threonine metabolism",
+      "nameZh": "甘氨酸、丝氨酸和苏氨酸代谢",
       "code": "00260",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -558,6 +626,7 @@
     {
       "id": "hsa00270",
       "name": "Cysteine and methionine metabolism",
+      "nameZh": "半胱氨酸和甲硫氨酸代谢",
       "code": "00270",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -567,6 +636,7 @@
     {
       "id": "hsa00280",
       "name": "Valine, leucine and isoleucine degradation",
+      "nameZh": "缬氨酸、亮氨酸和异亮氨酸降解",
       "code": "00280",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -576,6 +646,7 @@
     {
       "id": "hsa00290",
       "name": "Valine, leucine and isoleucine biosynthesis",
+      "nameZh": "缬氨酸、亮氨酸和异亮氨酸生物合成",
       "code": "00290",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -585,6 +656,7 @@
     {
       "id": "hsa00310",
       "name": "Lysine degradation",
+      "nameZh": "赖氨酸降解",
       "code": "00310",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -594,6 +666,7 @@
     {
       "id": "hsa00330",
       "name": "Arginine and proline metabolism",
+      "nameZh": "精氨酸和脯氨酸代谢",
       "code": "00330",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -603,6 +676,7 @@
     {
       "id": "hsa00340",
       "name": "Histidine metabolism",
+      "nameZh": "组氨酸代谢",
       "code": "00340",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -612,6 +686,7 @@
     {
       "id": "hsa00350",
       "name": "Tyrosine metabolism",
+      "nameZh": "酪氨酸代谢",
       "code": "00350",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -621,6 +696,7 @@
     {
       "id": "hsa00360",
       "name": "Phenylalanine metabolism",
+      "nameZh": "苯丙氨酸代谢",
       "code": "00360",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -630,6 +706,7 @@
     {
       "id": "hsa00380",
       "name": "Tryptophan metabolism",
+      "nameZh": "色氨酸代谢",
       "code": "00380",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -649,6 +726,7 @@
     {
       "id": "hsa00400",
       "name": "Phenylalanine, tyrosine and tryptophan biosynthesis",
+      "nameZh": "苯丙氨酸、酪氨酸和色氨酸生物合成",
       "code": "00400",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--amino-acid-metabolism",
@@ -658,6 +736,7 @@
     {
       "id": "hsa00410",
       "name": "beta-Alanine metabolism",
+      "nameZh": "β-丙氨酸代谢",
       "code": "00410",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
@@ -667,6 +746,7 @@
     {
       "id": "hsa00430",
       "name": "Taurine and hypotaurine metabolism",
+      "nameZh": "牛磺酸和亚牛磺酸代谢",
       "code": "00430",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
@@ -676,6 +756,7 @@
     {
       "id": "hsa00440",
       "name": "Phosphonate and phosphinate metabolism",
+      "nameZh": "膦酸和次膦酸代谢",
       "code": "00440",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
@@ -685,6 +766,7 @@
     {
       "id": "hsa00450",
       "name": "Selenocompound metabolism",
+      "nameZh": "硒化合物代谢",
       "code": "00450",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
@@ -694,6 +776,7 @@
     {
       "id": "hsa00470",
       "name": "D-Amino acid metabolism",
+      "nameZh": "D-氨基酸代谢",
       "code": "00470",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
@@ -703,6 +786,7 @@
     {
       "id": "hsa00480",
       "name": "Glutathione metabolism",
+      "nameZh": "谷胱甘肽代谢",
       "code": "00480",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
@@ -722,6 +806,7 @@
     {
       "id": "hsa00500",
       "name": "Starch and sucrose metabolism",
+      "nameZh": "淀粉和蔗糖代谢",
       "code": "00500",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -731,6 +816,7 @@
     {
       "id": "hsa00510",
       "name": "N-Glycan biosynthesis",
+      "nameZh": "N-聚糖生物合成",
       "code": "00510",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -750,6 +836,7 @@
     {
       "id": "hsa00511",
       "name": "Other glycan degradation",
+      "nameZh": "其他聚糖降解",
       "code": "00511",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -759,6 +846,7 @@
     {
       "id": "hsa00512",
       "name": "Mucin type O-glycan biosynthesis",
+      "nameZh": "黏蛋白型 O-聚糖生物合成",
       "code": "00512",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -768,6 +856,7 @@
     {
       "id": "hsa00513",
       "name": "Various types of N-glycan biosynthesis",
+      "nameZh": "多种类型的 N-聚糖生物合成",
       "code": "00513",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -777,6 +866,7 @@
     {
       "id": "hsa00514",
       "name": "Other types of O-glycan biosynthesis",
+      "nameZh": "其他类型的 O-聚糖生物合成",
       "code": "00514",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -786,6 +876,7 @@
     {
       "id": "hsa00515",
       "name": "Mannose type O-glycan biosynthesis",
+      "nameZh": "甘露糖型 O-聚糖生物合成",
       "code": "00515",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -795,6 +886,7 @@
     {
       "id": "hsa00520",
       "name": "Amino sugar and nucleotide sugar metabolism",
+      "nameZh": "氨基糖和核苷酸糖代谢",
       "code": "00520",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -804,6 +896,7 @@
     {
       "id": "hsa00524",
       "name": "Neomycin, kanamycin and gentamicin biosynthesis",
+      "nameZh": "新霉素、卡那霉素和庆大霉素生物合成",
       "code": "00524",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--biosynthesis-of-other-secondary-metabolites",
@@ -813,6 +906,7 @@
     {
       "id": "hsa00531",
       "name": "Glycosaminoglycan degradation",
+      "nameZh": "糖胺聚糖降解",
       "code": "00531",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -832,6 +926,7 @@
     {
       "id": "hsa00532",
       "name": "Glycosaminoglycan biosynthesis - chondroitin sulfate / dermatan sulfate",
+      "nameZh": "糖胺聚糖生物合成 - 硫酸软骨素 / 硫酸皮肤素",
       "code": "00532",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -841,6 +936,7 @@
     {
       "id": "hsa00533",
       "name": "Glycosaminoglycan biosynthesis - keratan sulfate",
+      "nameZh": "糖胺聚糖生物合成 - 硫酸角质素",
       "code": "00533",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -850,6 +946,7 @@
     {
       "id": "hsa00534",
       "name": "Glycosaminoglycan biosynthesis - heparan sulfate / heparin",
+      "nameZh": "糖胺聚糖生物合成 - 硫酸乙酰肝素 / 肝素",
       "code": "00534",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -859,6 +956,7 @@
     {
       "id": "hsa00541",
       "name": "Biosynthesis of various nucleotide sugars",
+      "nameZh": "多种核苷酸糖的生物合成",
       "code": "00541",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -868,6 +966,7 @@
     {
       "id": "hsa00561",
       "name": "Glycerolipid metabolism",
+      "nameZh": "甘油酯代谢",
       "code": "00561",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -877,6 +976,7 @@
     {
       "id": "hsa00562",
       "name": "Inositol phosphate metabolism",
+      "nameZh": "肌醇磷酸代谢",
       "code": "00562",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -886,6 +986,7 @@
     {
       "id": "hsa00563",
       "name": "Glycosylphosphatidylinositol (GPI)-anchor biosynthesis",
+      "nameZh": "糖基磷脂酰肌醇（GPI）锚生物合成",
       "code": "00563",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -895,6 +996,7 @@
     {
       "id": "hsa00564",
       "name": "Glycerophospholipid metabolism",
+      "nameZh": "甘油磷脂代谢",
       "code": "00564",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -904,6 +1006,7 @@
     {
       "id": "hsa00565",
       "name": "Ether lipid metabolism",
+      "nameZh": "醚脂代谢",
       "code": "00565",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -913,6 +1016,7 @@
     {
       "id": "hsa00590",
       "name": "Arachidonic acid metabolism",
+      "nameZh": "花生四烯酸代谢",
       "code": "00590",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -922,6 +1026,7 @@
     {
       "id": "hsa00591",
       "name": "Linoleic acid metabolism",
+      "nameZh": "亚油酸代谢",
       "code": "00591",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -931,6 +1036,7 @@
     {
       "id": "hsa00592",
       "name": "alpha-Linolenic acid metabolism",
+      "nameZh": "α-亚麻酸代谢",
       "code": "00592",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -940,6 +1046,7 @@
     {
       "id": "hsa00600",
       "name": "Sphingolipid metabolism",
+      "nameZh": "鞘脂代谢",
       "code": "00600",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -949,6 +1056,7 @@
     {
       "id": "hsa00601",
       "name": "Glycosphingolipid biosynthesis - lacto and neolacto series",
+      "nameZh": "糖鞘脂生物合成 - 乳糖型和新乳糖型",
       "code": "00601",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -958,6 +1066,7 @@
     {
       "id": "hsa00603",
       "name": "Glycosphingolipid biosynthesis - globo and isoglobo series",
+      "nameZh": "糖鞘脂生物合成 - 球型与异球型",
       "code": "00603",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -967,6 +1076,7 @@
     {
       "id": "hsa00604",
       "name": "Glycosphingolipid biosynthesis - ganglio series",
+      "nameZh": "糖鞘脂生物合成 - 神经节苷脂系列",
       "code": "00604",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
@@ -976,6 +1086,7 @@
     {
       "id": "hsa00620",
       "name": "Pyruvate metabolism",
+      "nameZh": "丙酮酸代谢",
       "code": "00620",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -985,6 +1096,7 @@
     {
       "id": "hsa00630",
       "name": "Glyoxylate and dicarboxylate metabolism",
+      "nameZh": "乙醛酸和二羧酸代谢",
       "code": "00630",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -994,6 +1106,7 @@
     {
       "id": "hsa00640",
       "name": "Propanoate metabolism",
+      "nameZh": "丙酸代谢",
       "code": "00640",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -1003,6 +1116,7 @@
     {
       "id": "hsa00650",
       "name": "Butanoate metabolism",
+      "nameZh": "丁酸代谢",
       "code": "00650",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -1012,6 +1126,7 @@
     {
       "id": "hsa00660",
       "name": "C5-Branched dibasic acid metabolism",
+      "nameZh": "C5-支链二元酸代谢",
       "code": "00660",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--carbohydrate-metabolism",
@@ -1021,6 +1136,7 @@
     {
       "id": "hsa00670",
       "name": "One carbon pool by folate",
+      "nameZh": "叶酸介导的一碳单位池",
       "code": "00670",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1030,6 +1146,7 @@
     {
       "id": "hsa00730",
       "name": "Thiamine metabolism",
+      "nameZh": "硫胺素代谢",
       "code": "00730",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1039,6 +1156,7 @@
     {
       "id": "hsa00740",
       "name": "Riboflavin metabolism",
+      "nameZh": "核黄素代谢",
       "code": "00740",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1048,6 +1166,7 @@
     {
       "id": "hsa00750",
       "name": "Vitamin B6 metabolism",
+      "nameZh": "维生素 B6 代谢",
       "code": "00750",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1057,6 +1176,7 @@
     {
       "id": "hsa00760",
       "name": "Nicotinate and nicotinamide metabolism",
+      "nameZh": "烟酸和烟酰胺代谢",
       "code": "00760",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1066,6 +1186,7 @@
     {
       "id": "hsa00770",
       "name": "Pantothenate and CoA biosynthesis",
+      "nameZh": "泛酸和辅酶 A 生物合成",
       "code": "00770",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1075,6 +1196,7 @@
     {
       "id": "hsa00780",
       "name": "Biotin metabolism",
+      "nameZh": "生物素代谢",
       "code": "00780",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1084,6 +1206,7 @@
     {
       "id": "hsa00785",
       "name": "Lipoic acid metabolism",
+      "nameZh": "硫辛酸代谢",
       "code": "00785",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1093,6 +1216,7 @@
     {
       "id": "hsa00790",
       "name": "Folate biosynthesis",
+      "nameZh": "叶酸生物合成",
       "code": "00790",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1102,6 +1226,7 @@
     {
       "id": "hsa00830",
       "name": "Retinol metabolism",
+      "nameZh": "视黄醇代谢",
       "code": "00830",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1121,6 +1246,7 @@
     {
       "id": "hsa00860",
       "name": "Porphyrin metabolism",
+      "nameZh": "卟啉代谢",
       "code": "00860",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
@@ -1130,6 +1256,7 @@
     {
       "id": "hsa00900",
       "name": "Terpenoid backbone biosynthesis",
+      "nameZh": "萜类骨架生物合成",
       "code": "00900",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--metabolism-of-terpenoids-and-polyketides",
@@ -1139,6 +1266,7 @@
     {
       "id": "hsa00910",
       "name": "Nitrogen metabolism",
+      "nameZh": "氮代谢",
       "code": "00910",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--energy-metabolism",
@@ -1148,6 +1276,7 @@
     {
       "id": "hsa00920",
       "name": "Sulfur metabolism",
+      "nameZh": "硫代谢",
       "code": "00920",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--energy-metabolism",
@@ -1157,6 +1286,7 @@
     {
       "id": "hsa00970",
       "name": "Aminoacyl-tRNA biosynthesis",
+      "nameZh": "氨酰-tRNA 生物合成",
       "code": "00970",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--translation",
@@ -1166,6 +1296,7 @@
     {
       "id": "hsa00980",
       "name": "Metabolism of xenobiotics by cytochrome P450",
+      "nameZh": "细胞色素 P450 对异生物质的代谢",
       "code": "00980",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--xenobiotics-biodegradation-and-metabolism",
@@ -1175,6 +1306,7 @@
     {
       "id": "hsa00982",
       "name": "Drug metabolism - cytochrome P450",
+      "nameZh": "药物代谢 - 细胞色素 P450",
       "code": "00982",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--xenobiotics-biodegradation-and-metabolism",
@@ -1184,6 +1316,7 @@
     {
       "id": "hsa00983",
       "name": "Drug metabolism - other enzymes",
+      "nameZh": "药物代谢 - 其他酶",
       "code": "00983",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--xenobiotics-biodegradation-and-metabolism",
@@ -1193,6 +1326,7 @@
     {
       "id": "hsa01040",
       "name": "Biosynthesis of unsaturated fatty acids",
+      "nameZh": "不饱和脂肪酸生物合成",
       "code": "01040",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--lipid-metabolism",
@@ -1202,6 +1336,7 @@
     {
       "id": "hsa01100",
       "name": "Metabolic pathways",
+      "nameZh": "代谢通路",
       "code": "01100",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1211,6 +1346,7 @@
     {
       "id": "hsa01200",
       "name": "Carbon metabolism",
+      "nameZh": "碳代谢",
       "code": "01200",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1220,6 +1356,7 @@
     {
       "id": "hsa01210",
       "name": "2-Oxocarboxylic acid metabolism",
+      "nameZh": "2-氧代羧酸代谢",
       "code": "01210",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1229,6 +1366,7 @@
     {
       "id": "hsa01212",
       "name": "Fatty acid metabolism",
+      "nameZh": "脂肪酸代谢",
       "code": "01212",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1238,6 +1376,7 @@
     {
       "id": "hsa01230",
       "name": "Biosynthesis of amino acids",
+      "nameZh": "氨基酸生物合成",
       "code": "01230",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1247,6 +1386,7 @@
     {
       "id": "hsa01232",
       "name": "Nucleotide metabolism",
+      "nameZh": "核苷酸代谢",
       "code": "01232",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1266,6 +1406,7 @@
     {
       "id": "hsa01240",
       "name": "Biosynthesis of cofactors",
+      "nameZh": "辅因子生物合成",
       "code": "01240",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1275,6 +1416,7 @@
     {
       "id": "hsa01250",
       "name": "Biosynthesis of nucleotide sugars",
+      "nameZh": "核苷酸糖生物合成",
       "code": "01250",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1284,6 +1426,7 @@
     {
       "id": "hsa01320",
       "name": "Sulfur cycle",
+      "nameZh": "硫循环",
       "code": "01320",
       "categoryId": "metabolism",
       "subcategoryId": "metabolism--global-and-overview-maps",
@@ -1293,6 +1436,7 @@
     {
       "id": "hsa01521",
       "name": "EGFR tyrosine kinase inhibitor resistance",
+      "nameZh": "EGFR 酪氨酸激酶抑制剂耐药",
       "code": "01521",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--drug-resistance-antineoplastic",
@@ -1312,6 +1456,7 @@
     {
       "id": "hsa01522",
       "name": "Endocrine resistance",
+      "nameZh": "内分泌治疗耐药",
       "code": "01522",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--drug-resistance-antineoplastic",
@@ -1321,6 +1466,7 @@
     {
       "id": "hsa01523",
       "name": "Antifolate resistance",
+      "nameZh": "抗叶酸类药物耐药",
       "code": "01523",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--drug-resistance-antineoplastic",
@@ -1330,6 +1476,7 @@
     {
       "id": "hsa01524",
       "name": "Platinum drug resistance",
+      "nameZh": "铂类药物耐药",
       "code": "01524",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--drug-resistance-antineoplastic",
@@ -1339,6 +1486,7 @@
     {
       "id": "hsa02010",
       "name": "ABC transporters",
+      "nameZh": "ABC 转运蛋白",
       "code": "02010",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--membrane-transport",
@@ -1348,6 +1496,7 @@
     {
       "id": "hsa03008",
       "name": "Ribosome biogenesis in eukaryotes",
+      "nameZh": "真核生物核糖体生物发生",
       "code": "03008",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--translation",
@@ -1357,6 +1506,7 @@
     {
       "id": "hsa03010",
       "name": "Ribosome",
+      "nameZh": "核糖体",
       "code": "03010",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--translation",
@@ -1366,6 +1516,7 @@
     {
       "id": "hsa03013",
       "name": "Nucleocytoplasmic transport",
+      "nameZh": "核质运输",
       "code": "03013",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--translation",
@@ -1375,6 +1526,7 @@
     {
       "id": "hsa03015",
       "name": "mRNA surveillance pathway",
+      "nameZh": "mRNA 监控通路",
       "code": "03015",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--translation",
@@ -1384,6 +1536,7 @@
     {
       "id": "hsa03018",
       "name": "RNA degradation",
+      "nameZh": "RNA 降解",
       "code": "03018",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
@@ -1393,6 +1546,7 @@
     {
       "id": "hsa03020",
       "name": "RNA polymerase",
+      "nameZh": "RNA 聚合酶",
       "code": "03020",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--transcription",
@@ -1402,6 +1556,7 @@
     {
       "id": "hsa03022",
       "name": "Basal transcription factors",
+      "nameZh": "基础转录因子",
       "code": "03022",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--transcription",
@@ -1411,6 +1566,7 @@
     {
       "id": "hsa03030",
       "name": "DNA replication",
+      "nameZh": "DNA 复制",
       "code": "03030",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--replication-and-repair",
@@ -1430,6 +1586,7 @@
     {
       "id": "hsa03040",
       "name": "Spliceosome",
+      "nameZh": "剪接体",
       "code": "03040",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--transcription",
@@ -1439,6 +1596,7 @@
     {
       "id": "hsa03050",
       "name": "Proteasome",
+      "nameZh": "蛋白酶体",
       "code": "03050",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
@@ -1448,6 +1606,7 @@
     {
       "id": "hsa03060",
       "name": "Protein export",
+      "nameZh": "蛋白质输出",
       "code": "03060",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
@@ -1457,6 +1616,7 @@
     {
       "id": "hsa03082",
       "name": "ATP-dependent chromatin remodeling",
+      "nameZh": "ATP 依赖性染色质重塑",
       "code": "03082",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--chromosome",
@@ -1466,6 +1626,7 @@
     {
       "id": "hsa03083",
       "name": "Polycomb repressive complex",
+      "nameZh": "Polycomb 抑制复合物",
       "code": "03083",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--chromosome",
@@ -1475,6 +1636,7 @@
     {
       "id": "hsa03250",
       "name": "Viral life cycle - HIV-1",
+      "nameZh": "病毒生命周期 - HIV-1",
       "code": "03250",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1484,6 +1646,7 @@
     {
       "id": "hsa03260",
       "name": "Virion - Human immunodeficiency virus",
+      "nameZh": "病毒粒子 - 人类免疫缺陷病毒",
       "code": "03260",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1493,6 +1656,7 @@
     {
       "id": "hsa03264",
       "name": "Virion - Flavivirus and Alphavirus",
+      "nameZh": "病毒粒子 - 黄病毒和甲病毒",
       "code": "03264",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1502,6 +1666,7 @@
     {
       "id": "hsa03265",
       "name": "Virion - Ebolavirus, Lyssavirus and Morbillivirus",
+      "nameZh": "病毒粒子 - 埃博拉病毒、狂犬病病毒与麻疹病毒",
       "code": "03265",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1511,6 +1676,7 @@
     {
       "id": "hsa03266",
       "name": "Virion - Herpesvirus",
+      "nameZh": "病毒粒子 - 疱疹病毒",
       "code": "03266",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1520,6 +1686,7 @@
     {
       "id": "hsa03267",
       "name": "Virion - Adenovirus",
+      "nameZh": "病毒粒子 - 腺病毒",
       "code": "03267",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1529,6 +1696,7 @@
     {
       "id": "hsa03271",
       "name": "Virion - Rotavirus",
+      "nameZh": "病毒粒子 - 轮状病毒",
       "code": "03271",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1538,6 +1706,7 @@
     {
       "id": "hsa03272",
       "name": "Virion - Hepatitis viruses",
+      "nameZh": "病毒粒子 - 肝炎病毒",
       "code": "03272",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1547,6 +1716,7 @@
     {
       "id": "hsa03273",
       "name": "Virion - Lassa virus and SFTS virus",
+      "nameZh": "病毒粒子 - 拉沙病毒和发热伴血小板减少综合征病毒",
       "code": "03273",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
@@ -1556,6 +1726,7 @@
     {
       "id": "hsa03320",
       "name": "PPAR signaling pathway",
+      "nameZh": "PPAR 信号通路",
       "code": "03320",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -1565,6 +1736,7 @@
     {
       "id": "hsa03410",
       "name": "Base excision repair",
+      "nameZh": "碱基切除修复",
       "code": "03410",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--replication-and-repair",
@@ -1584,6 +1756,7 @@
     {
       "id": "hsa03420",
       "name": "Nucleotide excision repair",
+      "nameZh": "核苷酸切除修复",
       "code": "03420",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--replication-and-repair",
@@ -1603,6 +1776,7 @@
     {
       "id": "hsa03430",
       "name": "Mismatch repair",
+      "nameZh": "错配修复",
       "code": "03430",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--replication-and-repair",
@@ -1612,6 +1786,7 @@
     {
       "id": "hsa03440",
       "name": "Homologous recombination",
+      "nameZh": "同源重组",
       "code": "03440",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--replication-and-repair",
@@ -1631,6 +1806,7 @@
     {
       "id": "hsa03450",
       "name": "Non-homologous end-joining",
+      "nameZh": "非同源末端连接",
       "code": "03450",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--replication-and-repair",
@@ -1650,6 +1826,7 @@
     {
       "id": "hsa03460",
       "name": "Fanconi anemia pathway",
+      "nameZh": "Fanconi 贫血通路",
       "code": "03460",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--replication-and-repair",
@@ -1659,6 +1836,7 @@
     {
       "id": "hsa04010",
       "name": "MAPK signaling pathway",
+      "nameZh": "MAPK 信号通路",
       "code": "04010",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1668,6 +1846,7 @@
     {
       "id": "hsa04012",
       "name": "ErbB signaling pathway",
+      "nameZh": "ErbB 信号通路",
       "code": "04012",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1677,6 +1856,7 @@
     {
       "id": "hsa04014",
       "name": "Ras signaling pathway",
+      "nameZh": "Ras 信号通路",
       "code": "04014",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1686,6 +1866,7 @@
     {
       "id": "hsa04015",
       "name": "Rap1 signaling pathway",
+      "nameZh": "Rap1 信号通路",
       "code": "04015",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1695,6 +1876,7 @@
     {
       "id": "hsa04020",
       "name": "Calcium signaling pathway",
+      "nameZh": "钙信号通路",
       "code": "04020",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1704,6 +1886,7 @@
     {
       "id": "hsa04022",
       "name": "cGMP-PKG signaling pathway",
+      "nameZh": "cGMP-PKG 信号通路",
       "code": "04022",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1713,6 +1896,7 @@
     {
       "id": "hsa04024",
       "name": "cAMP signaling pathway",
+      "nameZh": "cAMP 信号通路",
       "code": "04024",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1722,6 +1906,7 @@
     {
       "id": "hsa04060",
       "name": "Cytokine-cytokine receptor interaction",
+      "nameZh": "细胞因子-细胞因子受体相互作用",
       "code": "04060",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -1741,6 +1926,7 @@
     {
       "id": "hsa04061",
       "name": "Viral protein interaction with cytokine and cytokine receptor",
+      "nameZh": "病毒蛋白与细胞因子及细胞因子受体的相互作用",
       "code": "04061",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -1750,6 +1936,7 @@
     {
       "id": "hsa04062",
       "name": "Chemokine signaling pathway",
+      "nameZh": "趋化因子信号通路",
       "code": "04062",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -1759,6 +1946,7 @@
     {
       "id": "hsa04064",
       "name": "NF-kappa B signaling pathway",
+      "nameZh": "NF-κB 信号通路",
       "code": "04064",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1768,6 +1956,7 @@
     {
       "id": "hsa04066",
       "name": "HIF-1 signaling pathway",
+      "nameZh": "HIF-1 信号通路",
       "code": "04066",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1777,6 +1966,7 @@
     {
       "id": "hsa04068",
       "name": "FoxO signaling pathway",
+      "nameZh": "FoxO 信号通路",
       "code": "04068",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1786,6 +1976,7 @@
     {
       "id": "hsa04070",
       "name": "Phosphatidylinositol signaling system",
+      "nameZh": "磷脂酰肌醇信号系统",
       "code": "04070",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1795,6 +1986,7 @@
     {
       "id": "hsa04071",
       "name": "Sphingolipid signaling pathway",
+      "nameZh": "鞘脂信号通路",
       "code": "04071",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1804,6 +1996,7 @@
     {
       "id": "hsa04072",
       "name": "Phospholipase D signaling pathway",
+      "nameZh": "磷脂酶 D 信号通路",
       "code": "04072",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1813,6 +2006,7 @@
     {
       "id": "hsa04080",
       "name": "Neuroactive ligand-receptor interaction",
+      "nameZh": "神经活性配体-受体相互作用",
       "code": "04080",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -1822,6 +2016,7 @@
     {
       "id": "hsa04081",
       "name": "Hormone signaling",
+      "nameZh": "激素信号传导",
       "code": "04081",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -1831,6 +2026,7 @@
     {
       "id": "hsa04082",
       "name": "Neuroactive ligand signaling",
+      "nameZh": "神经活性配体信号传导",
       "code": "04082",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -1840,6 +2036,7 @@
     {
       "id": "hsa04110",
       "name": "Cell cycle",
+      "nameZh": "细胞周期",
       "code": "04110",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -1859,6 +2056,7 @@
     {
       "id": "hsa04114",
       "name": "Oocyte meiosis",
+      "nameZh": "卵母细胞减数分裂",
       "code": "04114",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -1868,6 +2066,7 @@
     {
       "id": "hsa04115",
       "name": "p53 signaling pathway",
+      "nameZh": "p53 信号通路",
       "code": "04115",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -1877,6 +2076,7 @@
     {
       "id": "hsa04120",
       "name": "Ubiquitin mediated proteolysis",
+      "nameZh": "泛素介导的蛋白水解",
       "code": "04120",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
@@ -1886,6 +2086,7 @@
     {
       "id": "hsa04122",
       "name": "Sulfur relay system",
+      "nameZh": "硫传递系统",
       "code": "04122",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
@@ -1895,6 +2096,7 @@
     {
       "id": "hsa04130",
       "name": "SNARE interactions in vesicular transport",
+      "nameZh": "囊泡运输中的 SNARE 相互作用",
       "code": "04130",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
@@ -1904,6 +2106,7 @@
     {
       "id": "hsa04136",
       "name": "Autophagy - other",
+      "nameZh": "自噬 - 其他",
       "code": "04136",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--transport-and-catabolism",
@@ -1913,6 +2116,7 @@
     {
       "id": "hsa04137",
       "name": "Mitophagy - animal",
+      "nameZh": "线粒体自噬 - 动物",
       "code": "04137",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--transport-and-catabolism",
@@ -1922,6 +2126,7 @@
     {
       "id": "hsa04140",
       "name": "Autophagy - animal",
+      "nameZh": "自噬 - 动物",
       "code": "04140",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--transport-and-catabolism",
@@ -1931,6 +2136,7 @@
     {
       "id": "hsa04141",
       "name": "Protein processing in endoplasmic reticulum",
+      "nameZh": "内质网中的蛋白质加工",
       "code": "04141",
       "categoryId": "genetic-information-processing",
       "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
@@ -1940,6 +2146,7 @@
     {
       "id": "hsa04142",
       "name": "Lysosome biogenesis",
+      "nameZh": "溶酶体生物发生",
       "code": "04142",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--transport-and-catabolism",
@@ -1949,6 +2156,7 @@
     {
       "id": "hsa04144",
       "name": "Endocytosis",
+      "nameZh": "胞吞作用",
       "code": "04144",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--transport-and-catabolism",
@@ -1958,6 +2166,7 @@
     {
       "id": "hsa04145",
       "name": "Phagocytosis",
+      "nameZh": "吞噬作用",
       "code": "04145",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--transport-and-catabolism",
@@ -1967,6 +2176,7 @@
     {
       "id": "hsa04146",
       "name": "Peroxisome",
+      "nameZh": "过氧化物酶体",
       "code": "04146",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--transport-and-catabolism",
@@ -1976,6 +2186,7 @@
     {
       "id": "hsa04148",
       "name": "Efferocytosis",
+      "nameZh": "胞葬作用",
       "code": "04148",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--transport-and-catabolism",
@@ -1985,6 +2196,7 @@
     {
       "id": "hsa04150",
       "name": "mTOR signaling pathway",
+      "nameZh": "mTOR 信号通路",
       "code": "04150",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -1994,6 +2206,7 @@
     {
       "id": "hsa04151",
       "name": "PI3K-Akt signaling pathway",
+      "nameZh": "PI3K-Akt 信号通路",
       "code": "04151",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2003,6 +2216,7 @@
     {
       "id": "hsa04152",
       "name": "AMPK signaling pathway",
+      "nameZh": "AMPK 信号通路",
       "code": "04152",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2012,6 +2226,7 @@
     {
       "id": "hsa04156",
       "name": "Integrated stress response (ISR) signaling pathway",
+      "nameZh": "整合应激反应（ISR）信号通路",
       "code": "04156",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -2021,6 +2236,7 @@
     {
       "id": "hsa04210",
       "name": "Apoptosis",
+      "nameZh": "凋亡",
       "code": "04210",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -2040,6 +2256,7 @@
     {
       "id": "hsa04211",
       "name": "Longevity regulating pathway",
+      "nameZh": "长寿调控通路",
       "code": "04211",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--aging",
@@ -2049,6 +2266,7 @@
     {
       "id": "hsa04213",
       "name": "Longevity regulating pathway - multiple species",
+      "nameZh": "长寿调控通路 - 多物种",
       "code": "04213",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--aging",
@@ -2058,6 +2276,7 @@
     {
       "id": "hsa04215",
       "name": "Apoptosis - multiple species",
+      "nameZh": "凋亡 - 多物种",
       "code": "04215",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -2067,6 +2286,7 @@
     {
       "id": "hsa04216",
       "name": "Ferroptosis",
+      "nameZh": "铁死亡",
       "code": "04216",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -2086,6 +2306,7 @@
     {
       "id": "hsa04217",
       "name": "Necroptosis",
+      "nameZh": "坏死性凋亡",
       "code": "04217",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -2095,6 +2316,7 @@
     {
       "id": "hsa04218",
       "name": "Cellular senescence",
+      "nameZh": "细胞衰老",
       "code": "04218",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-growth-and-death",
@@ -2104,6 +2326,7 @@
     {
       "id": "hsa04260",
       "name": "Cardiac muscle contraction",
+      "nameZh": "心肌收缩",
       "code": "04260",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--circulatory-system",
@@ -2113,6 +2336,7 @@
     {
       "id": "hsa04261",
       "name": "Adrenergic signaling in cardiomyocytes",
+      "nameZh": "心肌细胞中的肾上腺素能信号传导",
       "code": "04261",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--circulatory-system",
@@ -2122,6 +2346,7 @@
     {
       "id": "hsa04270",
       "name": "Vascular smooth muscle contraction",
+      "nameZh": "血管平滑肌收缩",
       "code": "04270",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--circulatory-system",
@@ -2131,6 +2356,7 @@
     {
       "id": "hsa04310",
       "name": "Wnt signaling pathway",
+      "nameZh": "Wnt 信号通路",
       "code": "04310",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2140,6 +2366,7 @@
     {
       "id": "hsa04330",
       "name": "Notch signaling pathway",
+      "nameZh": "Notch 信号通路",
       "code": "04330",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2149,6 +2376,7 @@
     {
       "id": "hsa04340",
       "name": "Hedgehog signaling pathway",
+      "nameZh": "Hedgehog 信号通路",
       "code": "04340",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2158,6 +2386,7 @@
     {
       "id": "hsa04350",
       "name": "TGF-beta signaling pathway",
+      "nameZh": "TGF-β 信号通路",
       "code": "04350",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2167,6 +2396,7 @@
     {
       "id": "hsa04360",
       "name": "Axon guidance",
+      "nameZh": "轴突导向",
       "code": "04360",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--development-and-regeneration",
@@ -2186,6 +2416,7 @@
     {
       "id": "hsa04370",
       "name": "VEGF signaling pathway",
+      "nameZh": "VEGF 信号通路",
       "code": "04370",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2195,6 +2426,7 @@
     {
       "id": "hsa04371",
       "name": "Apelin signaling pathway",
+      "nameZh": "Apelin 信号通路",
       "code": "04371",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2204,6 +2436,7 @@
     {
       "id": "hsa04380",
       "name": "Osteoclast differentiation",
+      "nameZh": "破骨细胞分化",
       "code": "04380",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--development-and-regeneration",
@@ -2213,6 +2446,7 @@
     {
       "id": "hsa04382",
       "name": "Cornified envelope formation",
+      "nameZh": "角化包膜形成",
       "code": "04382",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--development-and-regeneration",
@@ -2222,6 +2456,7 @@
     {
       "id": "hsa04390",
       "name": "Hippo signaling pathway",
+      "nameZh": "Hippo 信号通路",
       "code": "04390",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2231,6 +2466,7 @@
     {
       "id": "hsa04392",
       "name": "Hippo signaling pathway - multiple species",
+      "nameZh": "Hippo 信号通路 - 多物种",
       "code": "04392",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2240,6 +2476,7 @@
     {
       "id": "hsa04510",
       "name": "Focal adhesion",
+      "nameZh": "黏着斑",
       "code": "04510",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
@@ -2259,6 +2496,7 @@
     {
       "id": "hsa04512",
       "name": "ECM-receptor interaction",
+      "nameZh": "细胞外基质-受体相互作用",
       "code": "04512",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -2268,6 +2506,7 @@
     {
       "id": "hsa04514",
       "name": "Cell adhesion molecule (CAM) interaction",
+      "nameZh": "细胞黏附分子（CAM）相互作用",
       "code": "04514",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -2277,6 +2516,7 @@
     {
       "id": "hsa04517",
       "name": "IgSF CAM signaling",
+      "nameZh": "IgSF 细胞黏附分子信号传导",
       "code": "04517",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -2286,6 +2526,7 @@
     {
       "id": "hsa04518",
       "name": "Integrin signaling",
+      "nameZh": "整合素信号传导",
       "code": "04518",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -2295,6 +2536,7 @@
     {
       "id": "hsa04519",
       "name": "Cadherin signaling",
+      "nameZh": "钙黏蛋白信号传导",
       "code": "04519",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
@@ -2304,6 +2546,7 @@
     {
       "id": "hsa04520",
       "name": "Adherens junction",
+      "nameZh": "黏着连接",
       "code": "04520",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
@@ -2313,6 +2556,7 @@
     {
       "id": "hsa04530",
       "name": "Tight junction",
+      "nameZh": "紧密连接",
       "code": "04530",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
@@ -2322,6 +2566,7 @@
     {
       "id": "hsa04540",
       "name": "Gap junction",
+      "nameZh": "间隙连接",
       "code": "04540",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
@@ -2331,6 +2576,7 @@
     {
       "id": "hsa04550",
       "name": "Signaling pathways regulating pluripotency of stem cells",
+      "nameZh": "调控干细胞多能性的信号通路",
       "code": "04550",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
@@ -2340,6 +2586,7 @@
     {
       "id": "hsa04610",
       "name": "Complement and coagulation cascades",
+      "nameZh": "补体和凝血级联",
       "code": "04610",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2359,6 +2606,7 @@
     {
       "id": "hsa04611",
       "name": "Platelet activation",
+      "nameZh": "血小板活化",
       "code": "04611",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2368,6 +2616,7 @@
     {
       "id": "hsa04612",
       "name": "Antigen processing and presentation",
+      "nameZh": "抗原加工与呈递",
       "code": "04612",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2377,6 +2626,7 @@
     {
       "id": "hsa04613",
       "name": "Neutrophil extracellular trap formation",
+      "nameZh": "中性粒细胞胞外陷阱形成",
       "code": "04613",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2386,6 +2636,7 @@
     {
       "id": "hsa04614",
       "name": "Renin-angiotensin system",
+      "nameZh": "肾素-血管紧张素系统",
       "code": "04614",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2395,6 +2646,7 @@
     {
       "id": "hsa04620",
       "name": "Toll-like receptor signaling pathway",
+      "nameZh": "Toll 样受体信号通路",
       "code": "04620",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2404,6 +2656,7 @@
     {
       "id": "hsa04621",
       "name": "NOD-like receptor signaling pathway",
+      "nameZh": "NOD 样受体信号通路",
       "code": "04621",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2413,6 +2666,7 @@
     {
       "id": "hsa04622",
       "name": "RIG-I-like receptor signaling pathway",
+      "nameZh": "RIG-I 样受体信号通路",
       "code": "04622",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2422,6 +2676,7 @@
     {
       "id": "hsa04623",
       "name": "Cytosolic DNA-sensing pathway",
+      "nameZh": "胞质 DNA 感应通路",
       "code": "04623",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2441,6 +2696,7 @@
     {
       "id": "hsa04625",
       "name": "C-type lectin receptor signaling pathway",
+      "nameZh": "C 型凝集素受体信号通路",
       "code": "04625",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2450,6 +2706,7 @@
     {
       "id": "hsa04630",
       "name": "JAK-STAT signaling pathway",
+      "nameZh": "JAK-STAT 信号通路",
       "code": "04630",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2459,6 +2716,7 @@
     {
       "id": "hsa04640",
       "name": "Hematopoietic cell lineage",
+      "nameZh": "造血细胞谱系",
       "code": "04640",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2468,6 +2726,7 @@
     {
       "id": "hsa04650",
       "name": "Natural killer cell mediated cytotoxicity",
+      "nameZh": "自然杀伤细胞介导的细胞毒性",
       "code": "04650",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2477,6 +2736,7 @@
     {
       "id": "hsa04657",
       "name": "IL-17 signaling pathway",
+      "nameZh": "IL-17 信号通路",
       "code": "04657",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2486,6 +2746,7 @@
     {
       "id": "hsa04658",
       "name": "Th1 and Th2 cell differentiation",
+      "nameZh": "Th1 和 Th2 细胞分化",
       "code": "04658",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2495,6 +2756,7 @@
     {
       "id": "hsa04659",
       "name": "Th17 cell differentiation",
+      "nameZh": "Th17 细胞分化",
       "code": "04659",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2504,6 +2766,7 @@
     {
       "id": "hsa04660",
       "name": "T cell receptor signaling pathway",
+      "nameZh": "T 细胞受体信号通路",
       "code": "04660",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2513,6 +2776,7 @@
     {
       "id": "hsa04662",
       "name": "B cell receptor signaling pathway",
+      "nameZh": "B 细胞受体信号通路",
       "code": "04662",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2522,6 +2786,7 @@
     {
       "id": "hsa04664",
       "name": "Fc epsilon RI signaling pathway",
+      "nameZh": "FcεRI 信号通路",
       "code": "04664",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2531,6 +2796,7 @@
     {
       "id": "hsa04666",
       "name": "Fc gamma R-mediated phagosome formation",
+      "nameZh": "FcγR 介导的吞噬体形成",
       "code": "04666",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2540,6 +2806,7 @@
     {
       "id": "hsa04668",
       "name": "TNF signaling pathway",
+      "nameZh": "TNF 信号通路",
       "code": "04668",
       "categoryId": "environmental-information-processing",
       "subcategoryId": "environmental-information-processing--signal-transduction",
@@ -2549,6 +2816,7 @@
     {
       "id": "hsa04670",
       "name": "Leukocyte transendothelial migration",
+      "nameZh": "白细胞跨内皮迁移",
       "code": "04670",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2558,6 +2826,7 @@
     {
       "id": "hsa04672",
       "name": "Intestinal immune network for IgA production",
+      "nameZh": "肠道 IgA 产生的免疫网络",
       "code": "04672",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--immune-system",
@@ -2567,6 +2836,7 @@
     {
       "id": "hsa04710",
       "name": "Circadian rhythm",
+      "nameZh": "昼夜节律",
       "code": "04710",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--environmental-adaptation",
@@ -2576,6 +2846,7 @@
     {
       "id": "hsa04713",
       "name": "Circadian entrainment",
+      "nameZh": "昼夜节律同步",
       "code": "04713",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--environmental-adaptation",
@@ -2585,6 +2856,7 @@
     {
       "id": "hsa04714",
       "name": "Thermogenesis",
+      "nameZh": "产热",
       "code": "04714",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--environmental-adaptation",
@@ -2604,6 +2876,7 @@
     {
       "id": "hsa04720",
       "name": "Long-term potentiation",
+      "nameZh": "长时程增强",
       "code": "04720",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2613,6 +2886,7 @@
     {
       "id": "hsa04721",
       "name": "Synaptic vesicle cycle",
+      "nameZh": "突触囊泡循环",
       "code": "04721",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2622,6 +2896,7 @@
     {
       "id": "hsa04722",
       "name": "Neurotrophin signaling pathway",
+      "nameZh": "神经营养因子信号通路",
       "code": "04722",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2631,6 +2906,7 @@
     {
       "id": "hsa04723",
       "name": "Retrograde endocannabinoid signaling",
+      "nameZh": "逆行内源性大麻素信号传导",
       "code": "04723",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2640,6 +2916,7 @@
     {
       "id": "hsa04724",
       "name": "Glutamatergic synapse",
+      "nameZh": "谷氨酸能突触",
       "code": "04724",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2649,6 +2926,7 @@
     {
       "id": "hsa04725",
       "name": "Cholinergic synapse",
+      "nameZh": "胆碱能突触",
       "code": "04725",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2658,6 +2936,7 @@
     {
       "id": "hsa04726",
       "name": "Serotonergic synapse",
+      "nameZh": "5-羟色胺能突触",
       "code": "04726",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2667,6 +2946,7 @@
     {
       "id": "hsa04727",
       "name": "GABAergic synapse",
+      "nameZh": "GABA 能突触",
       "code": "04727",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2676,6 +2956,7 @@
     {
       "id": "hsa04728",
       "name": "Dopaminergic synapse",
+      "nameZh": "多巴胺能突触",
       "code": "04728",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2685,6 +2966,7 @@
     {
       "id": "hsa04730",
       "name": "Long-term depression",
+      "nameZh": "长时程抑制",
       "code": "04730",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--nervous-system",
@@ -2694,6 +2976,7 @@
     {
       "id": "hsa04740",
       "name": "Olfactory transduction",
+      "nameZh": "嗅觉转导",
       "code": "04740",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--sensory-system",
@@ -2703,6 +2986,7 @@
     {
       "id": "hsa04742",
       "name": "Taste transduction",
+      "nameZh": "味觉转导",
       "code": "04742",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--sensory-system",
@@ -2712,6 +2996,7 @@
     {
       "id": "hsa04744",
       "name": "Phototransduction",
+      "nameZh": "光转导",
       "code": "04744",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--sensory-system",
@@ -2721,6 +3006,7 @@
     {
       "id": "hsa04750",
       "name": "Inflammatory mediator regulation of TRP channels",
+      "nameZh": "炎症介质对 TRP 通道的调控",
       "code": "04750",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--sensory-system",
@@ -2730,6 +3016,7 @@
     {
       "id": "hsa04810",
       "name": "Regulation of actin cytoskeleton",
+      "nameZh": "肌动蛋白细胞骨架调控",
       "code": "04810",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-motility",
@@ -2749,6 +3036,7 @@
     {
       "id": "hsa04814",
       "name": "Motor proteins",
+      "nameZh": "马达蛋白",
       "code": "04814",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-motility",
@@ -2758,6 +3046,7 @@
     {
       "id": "hsa04820",
       "name": "Cytoskeleton in muscle cells",
+      "nameZh": "肌细胞细胞骨架",
       "code": "04820",
       "categoryId": "cellular-processes",
       "subcategoryId": "cellular-processes--cell-motility",
@@ -2767,6 +3056,7 @@
     {
       "id": "hsa04900",
       "name": "Neuroendocrine signaling pathway of hypothalamus-pituitary axis",
+      "nameZh": "下丘脑-垂体轴神经内分泌信号通路",
       "code": "04900",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2776,6 +3066,7 @@
     {
       "id": "hsa04910",
       "name": "Insulin signaling pathway",
+      "nameZh": "胰岛素信号通路",
       "code": "04910",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2785,6 +3076,7 @@
     {
       "id": "hsa04911",
       "name": "Insulin secretion",
+      "nameZh": "胰岛素分泌",
       "code": "04911",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2794,6 +3086,7 @@
     {
       "id": "hsa04912",
       "name": "GnRH signaling pathway",
+      "nameZh": "GnRH 信号通路",
       "code": "04912",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2803,6 +3096,7 @@
     {
       "id": "hsa04913",
       "name": "Ovarian steroidogenesis",
+      "nameZh": "卵巢类固醇生成",
       "code": "04913",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2812,6 +3106,7 @@
     {
       "id": "hsa04914",
       "name": "Progesterone-mediated oocyte maturation",
+      "nameZh": "孕酮介导的卵母细胞成熟",
       "code": "04914",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2821,6 +3116,7 @@
     {
       "id": "hsa04915",
       "name": "Estrogen signaling pathway",
+      "nameZh": "雌激素信号通路",
       "code": "04915",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2830,6 +3126,7 @@
     {
       "id": "hsa04916",
       "name": "Melanogenesis",
+      "nameZh": "黑色素生成",
       "code": "04916",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2839,6 +3136,7 @@
     {
       "id": "hsa04917",
       "name": "Prolactin signaling pathway",
+      "nameZh": "催乳素信号通路",
       "code": "04917",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2848,6 +3146,7 @@
     {
       "id": "hsa04918",
       "name": "Thyroid hormone synthesis",
+      "nameZh": "甲状腺激素合成",
       "code": "04918",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2857,6 +3156,7 @@
     {
       "id": "hsa04919",
       "name": "Thyroid hormone signaling pathway",
+      "nameZh": "甲状腺激素信号通路",
       "code": "04919",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2866,6 +3166,7 @@
     {
       "id": "hsa04920",
       "name": "Adipocytokine signaling pathway",
+      "nameZh": "脂肪细胞因子信号通路",
       "code": "04920",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2875,6 +3176,7 @@
     {
       "id": "hsa04921",
       "name": "Oxytocin signaling pathway",
+      "nameZh": "催产素信号通路",
       "code": "04921",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2884,6 +3186,7 @@
     {
       "id": "hsa04922",
       "name": "Glucagon signaling pathway",
+      "nameZh": "胰高血糖素信号通路",
       "code": "04922",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2893,6 +3196,7 @@
     {
       "id": "hsa04923",
       "name": "Regulation of lipolysis in adipocytes",
+      "nameZh": "脂肪细胞中脂肪分解的调控",
       "code": "04923",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2902,6 +3206,7 @@
     {
       "id": "hsa04924",
       "name": "Renin secretion",
+      "nameZh": "肾素分泌",
       "code": "04924",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2911,6 +3216,7 @@
     {
       "id": "hsa04925",
       "name": "Aldosterone synthesis and secretion",
+      "nameZh": "醛固酮合成与分泌",
       "code": "04925",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2920,6 +3226,7 @@
     {
       "id": "hsa04926",
       "name": "Relaxin signaling pathway",
+      "nameZh": "松弛素信号通路",
       "code": "04926",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2929,6 +3236,7 @@
     {
       "id": "hsa04927",
       "name": "Cortisol synthesis and secretion",
+      "nameZh": "皮质醇合成与分泌",
       "code": "04927",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2938,6 +3246,7 @@
     {
       "id": "hsa04928",
       "name": "Parathyroid hormone synthesis, secretion and action",
+      "nameZh": "甲状旁腺激素的合成、分泌与作用",
       "code": "04928",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2947,6 +3256,7 @@
     {
       "id": "hsa04929",
       "name": "GnRH secretion",
+      "nameZh": "GnRH 分泌",
       "code": "04929",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -2956,6 +3266,7 @@
     {
       "id": "hsa04930",
       "name": "Type II diabetes mellitus",
+      "nameZh": "2 型糖尿病",
       "code": "04930",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
@@ -2975,6 +3286,7 @@
     {
       "id": "hsa04931",
       "name": "Insulin resistance",
+      "nameZh": "胰岛素抵抗",
       "code": "04931",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
@@ -2984,6 +3296,7 @@
     {
       "id": "hsa04932",
       "name": "Non-alcoholic fatty liver disease",
+      "nameZh": "非酒精性脂肪性肝病",
       "code": "04932",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
@@ -3003,6 +3316,7 @@
     {
       "id": "hsa04933",
       "name": "AGE-RAGE signaling pathway in diabetic complications",
+      "nameZh": "糖尿病并发症中的 AGE-RAGE 信号通路",
       "code": "04933",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
@@ -3012,6 +3326,7 @@
     {
       "id": "hsa04934",
       "name": "Cushing syndrome",
+      "nameZh": "库欣综合征",
       "code": "04934",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
@@ -3021,6 +3336,7 @@
     {
       "id": "hsa04935",
       "name": "Growth hormone synthesis, secretion and action",
+      "nameZh": "生长激素的合成、分泌与作用",
       "code": "04935",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--endocrine-system",
@@ -3030,6 +3346,7 @@
     {
       "id": "hsa04936",
       "name": "Alcoholic liver disease",
+      "nameZh": "酒精性肝病",
       "code": "04936",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
@@ -3039,6 +3356,7 @@
     {
       "id": "hsa04940",
       "name": "Type I diabetes mellitus",
+      "nameZh": "1 型糖尿病",
       "code": "04940",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
@@ -3048,6 +3366,7 @@
     {
       "id": "hsa04950",
       "name": "Maturity onset diabetes of the young",
+      "nameZh": "青少年起病的成年型糖尿病（MODY）",
       "code": "04950",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
@@ -3057,6 +3376,7 @@
     {
       "id": "hsa04960",
       "name": "Aldosterone-regulated sodium reabsorption",
+      "nameZh": "醛固酮调节的钠重吸收",
       "code": "04960",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--excretory-system",
@@ -3066,6 +3386,7 @@
     {
       "id": "hsa04961",
       "name": "Endocrine and other factor-regulated calcium reabsorption",
+      "nameZh": "内分泌及其他因子调节的钙重吸收",
       "code": "04961",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--excretory-system",
@@ -3075,6 +3396,7 @@
     {
       "id": "hsa04962",
       "name": "Vasopressin-regulated water reabsorption",
+      "nameZh": "血管升压素调节的水重吸收",
       "code": "04962",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--excretory-system",
@@ -3094,6 +3416,7 @@
     {
       "id": "hsa04964",
       "name": "Proximal tubule bicarbonate reclamation",
+      "nameZh": "近曲小管碳酸氢盐回收",
       "code": "04964",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--excretory-system",
@@ -3103,6 +3426,7 @@
     {
       "id": "hsa04966",
       "name": "Collecting duct acid secretion",
+      "nameZh": "集合管酸分泌",
       "code": "04966",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--excretory-system",
@@ -3112,6 +3436,7 @@
     {
       "id": "hsa04970",
       "name": "Salivary secretion",
+      "nameZh": "唾液分泌",
       "code": "04970",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3121,6 +3446,7 @@
     {
       "id": "hsa04971",
       "name": "Gastric acid secretion",
+      "nameZh": "胃酸分泌",
       "code": "04971",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3130,6 +3456,7 @@
     {
       "id": "hsa04972",
       "name": "Pancreatic secretion",
+      "nameZh": "胰液分泌",
       "code": "04972",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3139,6 +3466,7 @@
     {
       "id": "hsa04973",
       "name": "Carbohydrate digestion and absorption",
+      "nameZh": "碳水化合物消化与吸收",
       "code": "04973",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3148,6 +3476,7 @@
     {
       "id": "hsa04974",
       "name": "Protein digestion and absorption",
+      "nameZh": "蛋白质消化与吸收",
       "code": "04974",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3157,6 +3486,7 @@
     {
       "id": "hsa04975",
       "name": "Fat digestion and absorption",
+      "nameZh": "脂肪消化与吸收",
       "code": "04975",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3166,6 +3496,7 @@
     {
       "id": "hsa04976",
       "name": "Bile secretion",
+      "nameZh": "胆汁分泌",
       "code": "04976",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3175,6 +3506,7 @@
     {
       "id": "hsa04977",
       "name": "Vitamin digestion and absorption",
+      "nameZh": "维生素消化与吸收",
       "code": "04977",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3184,6 +3516,7 @@
     {
       "id": "hsa04978",
       "name": "Mineral absorption",
+      "nameZh": "矿物质吸收",
       "code": "04978",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3193,6 +3526,7 @@
     {
       "id": "hsa04979",
       "name": "Cholesterol metabolism",
+      "nameZh": "胆固醇代谢",
       "code": "04979",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3212,6 +3546,7 @@
     {
       "id": "hsa04980",
       "name": "Cobalamin transport and metabolism",
+      "nameZh": "钴胺素运输与代谢",
       "code": "04980",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3221,6 +3556,7 @@
     {
       "id": "hsa04981",
       "name": "Folate transport and metabolism",
+      "nameZh": "叶酸运输与代谢",
       "code": "04981",
       "categoryId": "organismal-systems",
       "subcategoryId": "organismal-systems--digestive-system",
@@ -3230,6 +3566,7 @@
     {
       "id": "hsa05010",
       "name": "Alzheimer disease",
+      "nameZh": "阿尔茨海默病",
       "code": "05010",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--neurodegenerative-disease",
@@ -3239,6 +3576,7 @@
     {
       "id": "hsa05012",
       "name": "Parkinson disease",
+      "nameZh": "帕金森病",
       "code": "05012",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--neurodegenerative-disease",
@@ -3248,6 +3586,7 @@
     {
       "id": "hsa05014",
       "name": "Amyotrophic lateral sclerosis",
+      "nameZh": "肌萎缩侧索硬化",
       "code": "05014",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--neurodegenerative-disease",
@@ -3257,6 +3596,7 @@
     {
       "id": "hsa05016",
       "name": "Huntington disease",
+      "nameZh": "亨廷顿病",
       "code": "05016",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--neurodegenerative-disease",
@@ -3266,6 +3606,7 @@
     {
       "id": "hsa05017",
       "name": "Spinocerebellar ataxia",
+      "nameZh": "脊髓小脑性共济失调",
       "code": "05017",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--neurodegenerative-disease",
@@ -3275,6 +3616,7 @@
     {
       "id": "hsa05020",
       "name": "Prion disease",
+      "nameZh": "朊病毒病",
       "code": "05020",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--neurodegenerative-disease",
@@ -3284,6 +3626,7 @@
     {
       "id": "hsa05022",
       "name": "Pathways of neurodegeneration - multiple diseases",
+      "nameZh": "神经退行性变通路 - 多种疾病",
       "code": "05022",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--neurodegenerative-disease",
@@ -3293,6 +3636,7 @@
     {
       "id": "hsa05030",
       "name": "Cocaine addiction",
+      "nameZh": "可卡因成瘾",
       "code": "05030",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--substance-dependence",
@@ -3302,6 +3646,7 @@
     {
       "id": "hsa05031",
       "name": "Amphetamine addiction",
+      "nameZh": "安非他明成瘾",
       "code": "05031",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--substance-dependence",
@@ -3311,6 +3656,7 @@
     {
       "id": "hsa05032",
       "name": "Morphine addiction",
+      "nameZh": "吗啡成瘾",
       "code": "05032",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--substance-dependence",
@@ -3320,6 +3666,7 @@
     {
       "id": "hsa05033",
       "name": "Nicotine addiction",
+      "nameZh": "尼古丁成瘾",
       "code": "05033",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--substance-dependence",
@@ -3329,6 +3676,7 @@
     {
       "id": "hsa05034",
       "name": "Alcoholism",
+      "nameZh": "酒精依赖",
       "code": "05034",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--substance-dependence",
@@ -3338,6 +3686,7 @@
     {
       "id": "hsa05100",
       "name": "Bacterial invasion of epithelial cells",
+      "nameZh": "细菌对上皮细胞的侵袭",
       "code": "05100",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3347,6 +3696,7 @@
     {
       "id": "hsa05110",
       "name": "Vibrio cholerae infection",
+      "nameZh": "霍乱弧菌感染",
       "code": "05110",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3356,6 +3706,7 @@
     {
       "id": "hsa05120",
       "name": "Epithelial cell signaling in Helicobacter pylori infection",
+      "nameZh": "幽门螺杆菌感染中的上皮细胞信号传导",
       "code": "05120",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3365,6 +3716,7 @@
     {
       "id": "hsa05130",
       "name": "Pathogenic Escherichia coli infection",
+      "nameZh": "致病性大肠杆菌感染",
       "code": "05130",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3384,6 +3736,7 @@
     {
       "id": "hsa05131",
       "name": "Shigellosis",
+      "nameZh": "志贺菌病",
       "code": "05131",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3393,6 +3746,7 @@
     {
       "id": "hsa05132",
       "name": "Salmonella infection",
+      "nameZh": "沙门菌感染",
       "code": "05132",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3402,6 +3756,7 @@
     {
       "id": "hsa05133",
       "name": "Pertussis",
+      "nameZh": "百日咳",
       "code": "05133",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3411,6 +3766,7 @@
     {
       "id": "hsa05134",
       "name": "Legionellosis",
+      "nameZh": "军团菌病",
       "code": "05134",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3420,6 +3776,7 @@
     {
       "id": "hsa05135",
       "name": "Yersinia infection",
+      "nameZh": "耶尔森菌感染",
       "code": "05135",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3429,6 +3786,7 @@
     {
       "id": "hsa05140",
       "name": "Leishmaniasis",
+      "nameZh": "利什曼病",
       "code": "05140",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-parasitic",
@@ -3438,6 +3796,7 @@
     {
       "id": "hsa05142",
       "name": "Chagas disease",
+      "nameZh": "查加斯病",
       "code": "05142",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-parasitic",
@@ -3447,6 +3806,7 @@
     {
       "id": "hsa05143",
       "name": "African trypanosomiasis",
+      "nameZh": "非洲锥虫病",
       "code": "05143",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-parasitic",
@@ -3456,6 +3816,7 @@
     {
       "id": "hsa05144",
       "name": "Malaria",
+      "nameZh": "疟疾",
       "code": "05144",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-parasitic",
@@ -3465,6 +3826,7 @@
     {
       "id": "hsa05145",
       "name": "Toxoplasmosis",
+      "nameZh": "弓形虫病",
       "code": "05145",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-parasitic",
@@ -3474,6 +3836,7 @@
     {
       "id": "hsa05146",
       "name": "Amoebiasis",
+      "nameZh": "阿米巴病",
       "code": "05146",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-parasitic",
@@ -3483,6 +3846,7 @@
     {
       "id": "hsa05150",
       "name": "Staphylococcus aureus infection",
+      "nameZh": "金黄色葡萄球菌感染",
       "code": "05150",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3492,6 +3856,7 @@
     {
       "id": "hsa05152",
       "name": "Tuberculosis",
+      "nameZh": "结核病",
       "code": "05152",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-bacterial",
@@ -3501,6 +3866,7 @@
     {
       "id": "hsa05160",
       "name": "Hepatitis C",
+      "nameZh": "丙型肝炎",
       "code": "05160",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3510,6 +3876,7 @@
     {
       "id": "hsa05161",
       "name": "Hepatitis B",
+      "nameZh": "乙型肝炎",
       "code": "05161",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3519,6 +3886,7 @@
     {
       "id": "hsa05162",
       "name": "Measles",
+      "nameZh": "麻疹",
       "code": "05162",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3528,6 +3896,7 @@
     {
       "id": "hsa05163",
       "name": "Human cytomegalovirus infection",
+      "nameZh": "人巨细胞病毒感染",
       "code": "05163",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3537,6 +3906,7 @@
     {
       "id": "hsa05164",
       "name": "Influenza A",
+      "nameZh": "甲型流感",
       "code": "05164",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3546,6 +3916,7 @@
     {
       "id": "hsa05165",
       "name": "Human papillomavirus infection",
+      "nameZh": "人乳头瘤病毒感染",
       "code": "05165",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3555,6 +3926,7 @@
     {
       "id": "hsa05166",
       "name": "Human T-cell leukemia virus 1 infection",
+      "nameZh": "人 T 细胞白血病病毒 1 型感染",
       "code": "05166",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3564,6 +3936,7 @@
     {
       "id": "hsa05167",
       "name": "Kaposi sarcoma-associated herpesvirus infection",
+      "nameZh": "卡波西肉瘤相关疱疹病毒感染",
       "code": "05167",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3573,6 +3946,7 @@
     {
       "id": "hsa05168",
       "name": "Herpes simplex virus 1 infection",
+      "nameZh": "单纯疱疹病毒 1 型感染",
       "code": "05168",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3582,6 +3956,7 @@
     {
       "id": "hsa05169",
       "name": "Epstein-Barr virus infection",
+      "nameZh": "EB 病毒感染",
       "code": "05169",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3591,6 +3966,7 @@
     {
       "id": "hsa05170",
       "name": "Human immunodeficiency virus 1 infection",
+      "nameZh": "人类免疫缺陷病毒 1 型感染",
       "code": "05170",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3600,6 +3976,7 @@
     {
       "id": "hsa05171",
       "name": "Coronavirus disease",
+      "nameZh": "冠状病毒病",
       "code": "05171",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--infectious-disease-viral",
@@ -3609,6 +3986,7 @@
     {
       "id": "hsa05200",
       "name": "Pathways in cancer",
+      "nameZh": "癌症中的通路",
       "code": "05200",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3618,6 +3996,7 @@
     {
       "id": "hsa05202",
       "name": "Transcriptional misregulation in cancer",
+      "nameZh": "癌症中的转录失调",
       "code": "05202",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3627,6 +4006,7 @@
     {
       "id": "hsa05203",
       "name": "Viral carcinogenesis",
+      "nameZh": "病毒致癌",
       "code": "05203",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3636,6 +4016,7 @@
     {
       "id": "hsa05204",
       "name": "Chemical carcinogenesis - DNA adducts",
+      "nameZh": "化学致癌 - DNA 加合物",
       "code": "05204",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3645,6 +4026,7 @@
     {
       "id": "hsa05205",
       "name": "Proteoglycans in cancer",
+      "nameZh": "癌症中的蛋白聚糖",
       "code": "05205",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3654,6 +4036,7 @@
     {
       "id": "hsa05206",
       "name": "MicroRNAs in cancer",
+      "nameZh": "癌症中的微小 RNA",
       "code": "05206",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3663,6 +4046,7 @@
     {
       "id": "hsa05207",
       "name": "Chemical carcinogenesis - receptor activation",
+      "nameZh": "化学致癌 - 受体激活",
       "code": "05207",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3672,6 +4056,7 @@
     {
       "id": "hsa05208",
       "name": "Chemical carcinogenesis - reactive oxygen species",
+      "nameZh": "化学致癌 - 活性氧",
       "code": "05208",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3681,6 +4066,7 @@
     {
       "id": "hsa05210",
       "name": "Colorectal cancer",
+      "nameZh": "结直肠癌",
       "code": "05210",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3690,6 +4076,7 @@
     {
       "id": "hsa05211",
       "name": "Renal cell carcinoma",
+      "nameZh": "肾细胞癌",
       "code": "05211",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3699,6 +4086,7 @@
     {
       "id": "hsa05212",
       "name": "Pancreatic cancer",
+      "nameZh": "胰腺癌",
       "code": "05212",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3708,6 +4096,7 @@
     {
       "id": "hsa05213",
       "name": "Endometrial cancer",
+      "nameZh": "子宫内膜癌",
       "code": "05213",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3727,6 +4116,7 @@
     {
       "id": "hsa05214",
       "name": "Glioma",
+      "nameZh": "胶质瘤",
       "code": "05214",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3736,6 +4126,7 @@
     {
       "id": "hsa05215",
       "name": "Prostate cancer",
+      "nameZh": "前列腺癌",
       "code": "05215",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3745,6 +4136,7 @@
     {
       "id": "hsa05216",
       "name": "Thyroid cancer",
+      "nameZh": "甲状腺癌",
       "code": "05216",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3754,6 +4146,7 @@
     {
       "id": "hsa05217",
       "name": "Basal cell carcinoma",
+      "nameZh": "基底细胞癌",
       "code": "05217",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3763,6 +4156,7 @@
     {
       "id": "hsa05218",
       "name": "Melanoma",
+      "nameZh": "黑色素瘤",
       "code": "05218",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3782,6 +4176,7 @@
     {
       "id": "hsa05219",
       "name": "Bladder cancer",
+      "nameZh": "膀胱癌",
       "code": "05219",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3801,6 +4196,7 @@
     {
       "id": "hsa05220",
       "name": "Chronic myeloid leukemia",
+      "nameZh": "慢性髓系白血病",
       "code": "05220",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3810,6 +4206,7 @@
     {
       "id": "hsa05221",
       "name": "Acute myeloid leukemia",
+      "nameZh": "急性髓系白血病",
       "code": "05221",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3829,6 +4226,7 @@
     {
       "id": "hsa05222",
       "name": "Small cell lung cancer",
+      "nameZh": "小细胞肺癌",
       "code": "05222",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3848,6 +4246,7 @@
     {
       "id": "hsa05223",
       "name": "Non-small cell lung cancer",
+      "nameZh": "非小细胞肺癌",
       "code": "05223",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3867,6 +4266,7 @@
     {
       "id": "hsa05224",
       "name": "Breast cancer",
+      "nameZh": "乳腺癌",
       "code": "05224",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3876,6 +4276,7 @@
     {
       "id": "hsa05225",
       "name": "Hepatocellular carcinoma",
+      "nameZh": "肝细胞癌",
       "code": "05225",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3885,6 +4286,7 @@
     {
       "id": "hsa05226",
       "name": "Gastric cancer",
+      "nameZh": "胃癌",
       "code": "05226",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-specific-types",
@@ -3894,6 +4296,7 @@
     {
       "id": "hsa05230",
       "name": "Central carbon metabolism in cancer",
+      "nameZh": "癌症中的中心碳代谢",
       "code": "05230",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3903,6 +4306,7 @@
     {
       "id": "hsa05231",
       "name": "Choline metabolism in cancer",
+      "nameZh": "癌症中的胆碱代谢",
       "code": "05231",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3912,6 +4316,7 @@
     {
       "id": "hsa05235",
       "name": "PD-L1 expression and PD-1 checkpoint pathway in cancer",
+      "nameZh": "癌症中的 PD-L1 表达与 PD-1 检查点通路",
       "code": "05235",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cancer-overview",
@@ -3921,6 +4326,7 @@
     {
       "id": "hsa05310",
       "name": "Asthma",
+      "nameZh": "哮喘",
       "code": "05310",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--immune-disease",
@@ -3930,6 +4336,7 @@
     {
       "id": "hsa05320",
       "name": "Autoimmune thyroid disease",
+      "nameZh": "自身免疫性甲状腺疾病",
       "code": "05320",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--immune-disease",
@@ -3939,6 +4346,7 @@
     {
       "id": "hsa05321",
       "name": "Inflammatory bowel disease",
+      "nameZh": "炎症性肠病",
       "code": "05321",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--immune-disease",
@@ -3948,6 +4356,7 @@
     {
       "id": "hsa05322",
       "name": "Systemic lupus erythematosus",
+      "nameZh": "系统性红斑狼疮",
       "code": "05322",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--immune-disease",
@@ -3957,6 +4366,7 @@
     {
       "id": "hsa05323",
       "name": "Rheumatoid arthritis",
+      "nameZh": "类风湿关节炎",
       "code": "05323",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--immune-disease",
@@ -3966,6 +4376,7 @@
     {
       "id": "hsa05330",
       "name": "Allograft rejection",
+      "nameZh": "同种异体移植排斥",
       "code": "05330",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--immune-disease",
@@ -3985,6 +4396,7 @@
     {
       "id": "hsa05332",
       "name": "Graft-versus-host disease",
+      "nameZh": "移植物抗宿主病",
       "code": "05332",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--immune-disease",
@@ -3994,6 +4406,7 @@
     {
       "id": "hsa05340",
       "name": "Primary immunodeficiency",
+      "nameZh": "原发性免疫缺陷",
       "code": "05340",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--immune-disease",
@@ -4003,6 +4416,7 @@
     {
       "id": "hsa05410",
       "name": "Hypertrophic cardiomyopathy",
+      "nameZh": "肥厚型心肌病",
       "code": "05410",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cardiovascular-disease",
@@ -4012,6 +4426,7 @@
     {
       "id": "hsa05412",
       "name": "Arrhythmogenic right ventricular cardiomyopathy",
+      "nameZh": "致心律失常性右心室心肌病",
       "code": "05412",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cardiovascular-disease",
@@ -4031,6 +4446,7 @@
     {
       "id": "hsa05414",
       "name": "Dilated cardiomyopathy",
+      "nameZh": "扩张型心肌病",
       "code": "05414",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cardiovascular-disease",
@@ -4040,6 +4456,7 @@
     {
       "id": "hsa05415",
       "name": "Diabetic cardiomyopathy",
+      "nameZh": "糖尿病性心肌病",
       "code": "05415",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cardiovascular-disease",
@@ -4049,6 +4466,7 @@
     {
       "id": "hsa05416",
       "name": "Viral myocarditis",
+      "nameZh": "病毒性心肌炎",
       "code": "05416",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cardiovascular-disease",
@@ -4058,6 +4476,7 @@
     {
       "id": "hsa05417",
       "name": "Lipid and atherosclerosis",
+      "nameZh": "脂质与动脉粥样硬化",
       "code": "05417",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cardiovascular-disease",
@@ -4067,6 +4486,7 @@
     {
       "id": "hsa05418",
       "name": "Fluid shear stress and atherosclerosis",
+      "nameZh": "流体剪切应力与动脉粥样硬化",
       "code": "05418",
       "categoryId": "human-diseases",
       "subcategoryId": "human-diseases--cardiovascular-disease",

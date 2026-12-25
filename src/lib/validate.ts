@@ -15,6 +15,7 @@ export function validateAtlasData(data: AtlasData): string[] {
     if (pathwayIds.has(pathway.id)) errors.push(`Duplicate pathway id: ${pathway.id}`);
     pathwayIds.add(pathway.id);
     if (!pathway.name.trim()) errors.push(`Blank name: ${pathway.id}`);
+    if (!pathway.nameZh?.trim()) errors.push(`Blank Chinese name: ${pathway.id}`);
     if (!pathway.keggUrl.endsWith(`/${pathway.id}`)) errors.push(`Unexpected KEGG URL: ${pathway.id}`);
     if (!pathway.openMaps.length) continue;
     for (const map of pathway.openMaps) {
@@ -31,6 +32,7 @@ export function validateAtlasData(data: AtlasData): string[] {
   for (const category of data.categories) {
     if (categoryIds.has(category.id)) errors.push(`Duplicate category id: ${category.id}`);
     categoryIds.add(category.id);
+    if (!category.nameZh?.trim()) errors.push(`Blank Chinese category: ${category.id}`);
     const pathsInCategory = data.pathways.filter((pathway) => pathway.categoryId === category.id);
     if (pathsInCategory.length !== category.count) {
       errors.push(`Category count mismatch: ${category.id}`);
@@ -40,6 +42,9 @@ export function validateAtlasData(data: AtlasData): string[] {
     let subCount = 0;
     for (const subcategory of category.subcategories) {
       subcategoryCount += 1;
+      if (!subcategory.nameZh?.trim()) {
+        errors.push(`Blank Chinese subcategory: ${subcategory.id}`);
+      }
       if (!subcategory.id.startsWith(`${category.id}--`)) {
         errors.push(`Subcategory id does not belong to its category: ${subcategory.id}`);
       }
@@ -79,4 +84,3 @@ export function validateAtlasData(data: AtlasData): string[] {
   }
   return errors;
 }
-

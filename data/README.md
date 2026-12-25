@@ -41,3 +41,12 @@ The generated snapshot contains the source URLs, retrieval time, content
 checksums, and per-preview SHA-256 values. File source licences and boundaries
 are described in [../NOTICE.md](../NOTICE.md).
 
+## Chinese display names
+
+`zh-names.json` contains editorial Chinese display names for all six top-level
+categories, all subcategories, and all 373 pathways in the frozen snapshot. They
+are shown as primary labels in Chinese mode and as secondary labels in English
+mode; English KEGG / WikiPathways names remain the canonical source fields.
+These are not official KEGG translations. If `data:refresh` adds a new pathway
+or classification without a matching Chinese entry, the build fails so the
+missing label can be reviewed and added explicitly.

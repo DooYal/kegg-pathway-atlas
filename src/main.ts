@@ -3,12 +3,19 @@ import atlasJson from './generated/atlas.json';
 import { searchPathways } from './lib/search';
 import { hashForPathway, parsePathwayHash } from './lib/hash-state';
 import { CATEGORY_COLORS, createSunburst, type SunburstController } from './ui/sunburst';
-import type { AtlasData, OpenMap, Pathway } from './lib/types';
+import {
+  isLocale,
+  localizePair,
+  translate,
+  type Locale,
+  type MessageKey,
+} from './i18n';
+import type { AtlasData, Category, OpenMap, Pathway, Subcategory } from './lib/types';
 
 const data = atlasJson as unknown as AtlasData;
 const BASE = import.meta.env.BASE_URL;
 const REPO_URL = 'https://github.com/DooYal/kegg-pathway-atlas';
-const BASE_TITLE = '人类通路图谱 · Human KEGG Pathway Atlas';
+const LOCALE_KEY = 'kegg-pathway-atlas.locale';
 
 function need<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -34,12 +41,12 @@ function categoryColor(categoryId: string): string {
 }
 
 const categoryById = new Map(data.categories.map((category) => [category.id, category]));
+const subcategoryById = new Map<string, Subcategory>();
 const subcategoryToCategory = new Map<string, string>();
-const subcategoryNameById = new Map<string, string>();
 for (const category of data.categories) {
   for (const subcategory of category.subcategories) {
     subcategoryToCategory.set(subcategory.id, category.id);
-    subcategoryNameById.set(subcategory.id, subcategory.name);
+    subcategoryById.set(subcategory.id, subcategory);
   }
 }
 const pathwayById = new Map(data.pathways.map((pathway) => [pathway.id, pathway]));
@@ -53,7 +60,7 @@ const legend = need<HTMLElement>('#category-legend');
 const centerButton = need<HTMLButtonElement>('#chart-center');
 const centerValue = need<HTMLElement>('#center-value');
 const centerLabel = need<HTMLElement>('#center-label');
-const centerEyebrow = need<HTMLElement>('.chart-center__eyebrow');
+const centerEyebrow = need<HTMLElement>('#center-eyebrow');
 const centerHint = need<HTMLElement>('#center-hint');
 const scopeNav = need<HTMLElement>('#scope-nav');
 const searchInput = need<HTMLInputElement>('#pathway-search');
@@ -83,6 +90,49 @@ let searchResults: Pathway[] = [];
 let activeSearchResult = -1;
 let noticeTimer: number | undefined;
 let copyResetTimer: number | undefined;
+let activeMap: OpenMap | null = null;
+
+function storedLocale(): string | null {
+  try {
+    return window.localStorage.getItem(LOCALE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function detectLocale(): Locale {
+  const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  if (isLocale(fromUrl)) return fromUrl;
+  const stored = storedLocale();
+  if (isLocale(stored)) return stored;
+  const browserLocales =
+    navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  return browserLocales.some((value) => value.toLowerCase().startsWith('zh')) ? 'zh' : 'en';
+}
+
+let locale: Locale = detectLocale();
+
+function t(key: MessageKey, params: Record<string, string | number> = {}): string {
+  return translate(locale, key, params);
+}
+
+function alternateLang(): string {
+  return locale === 'zh' ? 'en' : 'zh-CN';
+}
+
+function pathwayNames(pathway: Pathway): { primary: string; secondary: string } {
+  return localizePair(locale, pathway.name, pathway.nameZh);
+}
+
+function categoryNames(category: Category): { primary: string; secondary: string } {
+  return localizePair(locale, category.name, category.nameZh);
+}
+
+function subcategoryNames(subcategoryId: string): { primary: string; secondary: string } {
+  const subcategory = subcategoryById.get(subcategoryId);
+  if (!subcategory) return { primary: subcategoryId, secondary: '' };
+  return localizePair(locale, subcategory.name, subcategory.nameZh);
+}
 
 function announce(message: string): void {
   announcer.textContent = '';
@@ -105,26 +155,59 @@ function hideNotice(): void {
   window.clearTimeout(noticeTimer);
 }
 
+function syncDocumentTitle(): void {
+  const pathway = selectedId ? pathwayById.get(selectedId) : undefined;
+  document.title = pathway
+    ? t('docTitleSelected', { id: pathway.id, name: pathwayNames(pathway).primary })
+    : t('docTitleHome');
+}
+
+function applyStaticTranslations(): void {
+  document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((element) => {
+    element.textContent = t(element.dataset.i18n as MessageKey);
+  });
+  document.querySelectorAll<HTMLElement>('[data-i18n-html]').forEach((element) => {
+    element.innerHTML = t(element.dataset.i18nHtml as MessageKey);
+  });
+  document.querySelectorAll<HTMLElement>('[data-i18n-aria-label]').forEach((element) => {
+    element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel as MessageKey));
+  });
+  document.querySelectorAll<HTMLElement>('[data-i18n-placeholder]').forEach((element) => {
+    element.setAttribute('placeholder', t(element.dataset.i18nPlaceholder as MessageKey));
+  });
+  const description = document.querySelector<HTMLMetaElement>('#page-description');
+  if (description) description.setAttribute('content', t('metaDescription'));
+  document.querySelectorAll<HTMLButtonElement>('[data-locale]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.locale === locale));
+  });
+}
+
 function populateHeader(): void {
   need<HTMLElement>('#stat-pathways').textContent = String(data.meta.counts.pathways);
   need<HTMLElement>('#stat-open').textContent = String(data.meta.counts.openMaps);
-  need<HTMLElement>('#stat-open-note').textContent = `覆盖 ${data.meta.counts.mappedPathways} 条通路`;
+  need<HTMLElement>('#stat-open-note').textContent = t('statOpenNote', {
+    mapped: data.meta.counts.mappedPathways,
+  });
   need<HTMLElement>('#stat-snapshot').textContent = data.meta.snapshotDate.replaceAll('-', '.');
   need<HTMLElement>('#index-button-count').textContent = String(data.meta.counts.pathways);
-  need<HTMLElement>('#index-title').textContent = `把 ${data.meta.counts.pathways} 个 ID 摊开看`;
+  need<HTMLElement>('#index-title').textContent = t('indexTitle', {
+    count: data.meta.counts.pathways,
+  });
 }
 
 function buildLegend(): void {
   legend.innerHTML = data.categories
     .map((category) => {
       const color = categoryColor(category.id);
+      const names = categoryNames(category);
       return `<button class="category-button" type="button" data-category-id="${escapeHtml(
         category.id,
       )}" aria-pressed="false" style="--category-color: ${color}">
         <span class="category-button__swatch" aria-hidden="true"></span>
         <span>
-          <span class="category-button__name">${escapeHtml(category.nameZh ?? category.name)}</span>
-          <span class="category-button__en">${escapeHtml(category.name)}</span>
+          <span class="category-button__name">${escapeHtml(names.primary)}</span>
+          <span class="category-button__en" lang="${alternateLang()}">${escapeHtml(names.secondary)}</span>
         </span>
         <span class="category-button__count">${category.count}</span>
       </button>`;
@@ -153,40 +236,40 @@ function updateCenter(): void {
   if (selectedId) {
     const pathway = pathwayById.get(selectedId);
     if (!pathway) return;
-    centerEyebrow.textContent = 'SELECTED / 当前通路';
+    centerEyebrow.textContent = t('centerSelectedEyebrow');
     centerValue.textContent = selectedId;
-    centerLabel.textContent = pathway.name;
-    centerHint.textContent = 'Esc 取消选择';
+    centerLabel.textContent = pathwayNames(pathway).primary;
+    centerHint.textContent = t('centerSelectedHint');
     centerButton.disabled = false;
     return;
   }
   if (focusId) {
     const category = categoryById.get(focusId);
-    const subcategoryName = subcategoryNameById.get(focusId);
+    const subcategory = subcategoryById.get(focusId);
     if (category) {
-      centerEyebrow.textContent = 'CATEGORY / 当前分类';
+      centerEyebrow.textContent = t('centerCategoryEyebrow');
       centerValue.textContent = String(category.count);
-      centerLabel.textContent = `${category.nameZh ?? category.name} · ${category.name}`;
-      centerHint.textContent = '回到完整全景';
+      centerLabel.textContent = categoryNames(category).primary;
+      centerHint.textContent = t('centerFocusHint');
       centerButton.disabled = false;
       return;
     }
-    if (subcategoryName) {
+    if (subcategory) {
       const owner = categoryById.get(subcategoryToCategory.get(focusId) ?? '');
-      const count =
-        owner?.subcategories.find((subcategory) => subcategory.id === focusId)?.count ?? 0;
-      centerEyebrow.textContent = `FOCUS / ${owner?.nameZh ?? '分类'}`;
-      centerValue.textContent = String(count);
-      centerLabel.textContent = subcategoryName;
-      centerHint.textContent = '回到完整全景';
+      centerEyebrow.textContent = t('centerSubcategoryEyebrow', {
+        category: owner ? categoryNames(owner).primary : '',
+      });
+      centerValue.textContent = String(subcategory.count);
+      centerLabel.textContent = subcategoryNames(focusId).primary;
+      centerHint.textContent = t('centerFocusHint');
       centerButton.disabled = false;
       return;
     }
   }
-  centerEyebrow.textContent = 'HUMAN PATHWAYS';
+  centerEyebrow.textContent = t('centerRootEyebrow');
   centerValue.textContent = String(data.meta.counts.pathways);
-  centerLabel.textContent = '条人类 KEGG 通路';
-  centerHint.textContent = '点击分类放大';
+  centerLabel.textContent = t('centerRootLabel');
+  centerHint.textContent = t('centerRootHint');
   centerButton.disabled = true;
 }
 
@@ -198,30 +281,35 @@ function updateScopeNav(): void {
     (pathway ? pathway.subcategoryId : focusId && !categoryById.has(focusId) ? focusId : null) ?? null;
   const pieces: string[] = [];
   pieces.push(
-    `<button type="button" data-scope="root" title="返回完整全景">全部</button>`,
+    `<button type="button" data-scope="root" title="${escapeHtml(t('centerFocusHint'))}">${escapeHtml(
+      t('scopeAll'),
+    )}</button>`,
   );
   if (category) {
+    const names = categoryNames(category);
     pieces.push('<span class="scope-nav__sep" aria-hidden="true">/</span>');
     pieces.push(
       `<button type="button" data-scope="${escapeHtml(category.id)}" title="${escapeHtml(
-        category.name,
-      )}">${escapeHtml(category.nameZh ?? category.name)}</button>`,
+        `${names.primary} · ${names.secondary}`,
+      )}">${escapeHtml(names.primary)}</button>`,
     );
   }
   if (subcategoryId) {
+    const names = subcategoryNames(subcategoryId);
     pieces.push('<span class="scope-nav__sep" aria-hidden="true">/</span>');
     pieces.push(
       `<button type="button" data-scope="${escapeHtml(subcategoryId)}" title="${escapeHtml(
-        subcategoryNameById.get(subcategoryId) ?? '',
-      )}">${escapeHtml(subcategoryNameById.get(subcategoryId) ?? '')}</button>`,
+        `${names.primary} · ${names.secondary}`,
+      )}">${escapeHtml(names.primary)}</button>`,
     );
   }
   if (pathway) {
+    const names = pathwayNames(pathway);
     pieces.push('<span class="scope-nav__sep" aria-hidden="true">/</span>');
     pieces.push(
-      `<span class="scope-nav__current" title="${escapeHtml(pathway.name)}">${escapeHtml(
-        pathway.id,
-      )}</span>`,
+      `<span class="scope-nav__current" title="${escapeHtml(
+        `${names.primary} · ${names.secondary}`,
+      )}">${escapeHtml(pathway.id)}</span>`,
     );
   }
   scopeNav.innerHTML = pieces.join('');
@@ -229,33 +317,39 @@ function updateScopeNav(): void {
 
 function renderDetailHome(): void {
   detailContent.innerHTML = `<div class="detail-empty">
-    <p class="section-kicker">FIELD NOTES / 从这里开始</p>
-    <h2>从一条 ID 开始。</h2>
-    <p>把鼠标放在扇区上看名字，点一下进入它的分类；也可以把已知的 ID 直接敲进搜索框。</p>
+    <p class="section-kicker">${escapeHtml(t('homeKicker'))}</p>
+    <h2>${escapeHtml(t('homeTitle'))}</h2>
+    <p>${escapeHtml(t('homeIntro'))}</p>
     <ol class="howto">
       <li>
         <span class="howto__num">01</span>
-        <p><strong>输入一个 ID</strong>试试 <code>hsa04010</code>。选中的通路会留在原处，其余扇区退到纸面后面。</p>
+        <p><strong>${escapeHtml(t('homeStep1Title'))}</strong>${t('homeStep1Body')}</p>
       </li>
       <li>
         <span class="howto__num">02</span>
-        <p><strong>沿着分类漫游</strong>点击扇区放大一层；点击中心或“重置视图”回到完整的 ${data.meta.counts.pathways} 条通路。</p>
+        <p><strong>${escapeHtml(t('homeStep2Title'))}</strong>${escapeHtml(
+          t('homeStep2Body', { pathways: data.meta.counts.pathways }),
+        )}</p>
       </li>
       <li>
         <span class="howto__num">03</span>
-        <p><strong>继续看开放图谱</strong>目前有 ${data.meta.counts.mappedPathways} 条通路映射到 ${data.meta.counts.openMaps} 张经核验的 WikiPathways 图，其余仍可定位并提供 KEGG 外链。</p>
+        <p><strong>${escapeHtml(t('homeStep3Title'))}</strong>${escapeHtml(
+          t('homeStep3Body', {
+            mapped: data.meta.counts.mappedPathways,
+            openMaps: data.meta.counts.openMaps,
+          }),
+        )}</p>
       </li>
     </ol>
-    <p class="detail-note">
-      <strong>为什么不是 KEGG 原图？</strong>
-      KEGG 的图面不能再分发；这里只使用公开的 ID、名称与分类。站内图谱来自 WikiPathways 的 CC0 内容，可能是不同的模型，不宣称与 KEGG 逐节点等价。
-    </p>
+    <p class="detail-note">${t('homeNoteHtml')}</p>
   </div>`;
 }
 
 function renderDetail(pathway: Pathway): void {
   const category = categoryById.get(pathway.categoryId);
-  const subcategoryName = subcategoryNameById.get(pathway.subcategoryId) ?? '';
+  const names = pathwayNames(pathway);
+  const categoryName = category ? categoryNames(category).primary : '';
+  const subcategoryName = subcategoryNames(pathway.subcategoryId).primary;
   const mapsMarkup = pathway.openMaps.length
     ? `<div class="open-map-list">${pathway.openMaps
         .map(
@@ -267,24 +361,30 @@ function renderDetail(pathway: Pathway): void {
             >
               <img
                 src="${escapeHtml(assetUrl(map.previewPath))}"
-                alt="WikiPathways 通路图：${escapeHtml(map.title)}"
+                alt="${escapeHtml(t('mapImageAlt', { title: map.title }))}"
                 loading="lazy"
               />
-              <span class="map-preview-button__zoom" aria-hidden="true">⤢ 放大预览</span>
+              <span class="map-preview-button__zoom" aria-hidden="true">${escapeHtml(
+                t('zoomPreviewShort'),
+              )}</span>
             </button>
             <div class="open-map-caption">
               <div>
                 <p class="open-map-caption__title">${escapeHtml(map.title)}</p>
                 <div class="open-map-caption__meta">
                   <span class="mono">${escapeHtml(map.id)}</span>
-                  <span>修订 ${escapeHtml(map.revision)}</span>
-                  <span>WikiPathways · CC0</span>
+                  <span>${escapeHtml(t('revision', { revision: map.revision }))}</span>
+                  <span>${escapeHtml(t('mapFooterCredit'))}</span>
                 </div>
               </div>
               <div class="open-map-links">
-                <button class="text-button" type="button" data-open-map-preview="${escapeHtml(map.id)}">打开大图</button>
-                <a class="text-link" href="${escapeHtml(map.viewerUrl)}" target="_blank" rel="noopener noreferrer">
-                  交互查看 ↗
+                <button class="text-button" type="button" data-open-map-preview="${escapeHtml(
+                  map.id,
+                )}">${escapeHtml(t('openLargePreview'))}</button>
+                <a class="text-link" href="${escapeHtml(
+                  map.viewerUrl,
+                )}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(t('interactiveView'))}
                 </a>
               </div>
             </div>
@@ -294,41 +394,48 @@ function renderDetail(pathway: Pathway): void {
     : `<div class="open-map-empty">
         <span class="open-map-empty__glyph" aria-hidden="true">∅</span>
         <div>
-          <strong>暂无经验证的开放图谱</strong>
-          <p>这条通路仍可以在总览中定位。只有标题、物种与范围核对过之后才会展示 WikiPathways 的图，以免把相似模型误当成同一条通路。</p>
+          <strong>${escapeHtml(t('detailNoMapTitle'))}</strong>
+          <p>${escapeHtml(t('detailNoMapBody'))}</p>
         </div>
       </div>`;
 
   detailContent.innerHTML = `<article class="detail-pathway">
-    <p class="section-kicker">SELECTED PATHWAY / 当前通路</p>
+    <p class="section-kicker">${escapeHtml(t('detailKicker'))}</p>
     <div class="detail-pathway__idline">
       <span class="id-badge">${escapeHtml(pathway.id)}</span>
-      <span class="detail-pathway__category" style="--category-color: ${categoryColor(pathway.categoryId)}">
-        <span><i aria-hidden="true"></i>${escapeHtml(category?.nameZh ?? '')}</span>
-        <span aria-hidden="true">/</span>
-        <span>${escapeHtml(category?.name ?? '')}</span>
+      <span class="detail-pathway__category" style="--category-color: ${categoryColor(
+        pathway.categoryId,
+      )}">
+        <span><i aria-hidden="true"></i>${escapeHtml(categoryName)}</span>
         <span aria-hidden="true">/</span>
         <span>${escapeHtml(subcategoryName)}</span>
       </span>
     </div>
-    <h2>${escapeHtml(pathway.name)}</h2>
-    <p class="detail-pathway__lede">Homo sapiens · KEGG 参考通路 · 快照 ${escapeHtml(data.meta.snapshotDate)}</p>
+    <h2>${escapeHtml(names.primary)}</h2>
+    <p class="detail-pathway__alt" lang="${alternateLang()}">${escapeHtml(names.secondary)}</p>
+    <p class="detail-pathway__lede">${escapeHtml(
+      t('detailLede', { date: data.meta.snapshotDate }),
+    )}</p>
     <div class="detail-actions">
-      <a class="text-link" href="${escapeHtml(pathway.keggUrl)}" target="_blank" rel="noopener noreferrer">
-        在 KEGG 查看官方条目 <small>↗</small>
+      <a class="text-link" href="${escapeHtml(
+        pathway.keggUrl,
+      )}" target="_blank" rel="noopener noreferrer">
+        ${escapeHtml(t('detailKeggLink'))} <small>↗</small>
       </a>
-      <button class="text-button" type="button" data-action="copy-link">复制本页链接</button>
+      <button class="text-button" type="button" data-action="copy-link">${escapeHtml(
+        t('copyLink'),
+      )}</button>
     </div>
     <section class="detail-block" aria-labelledby="open-map-heading">
       <div class="detail-block__head">
-        <h3 id="open-map-heading">开放图谱</h3>
-        <span class="verified-label"><i aria-hidden="true"></i>${pathway.openMaps.length ? '已核验映射' : '不把相似当同名'}</span>
+        <h3 id="open-map-heading">${escapeHtml(t('detailOpenHeading'))}</h3>
+        <span class="verified-label"><i aria-hidden="true"></i>${escapeHtml(
+          t(pathway.openMaps.length ? 'detailVerified' : 'detailNoLooseMatch'),
+        )}</span>
       </div>
       ${mapsMarkup}
     </section>
-    <p class="detail-footnote">
-      KEGG 名称与 ID 仅作索引；站内地图是开放许可的替代视图，完整性和范围可能与 KEGG 原图不同。
-    </p>
+    <p class="detail-footnote">${escapeHtml(t('detailFootnote'))}</p>
   </article>`;
 }
 
@@ -360,10 +467,11 @@ function selectPathway(
   if (options.focus !== false) chart.focusTo(pathway.subcategoryId);
   if (options.history !== false) pushLocationForSelection(id);
   renderDetail(pathway);
-  document.title = `${id} · ${pathway.name} — 人类通路图谱`;
   syncSelectionUi();
-  document.body.dataset.selectedPathway = id;
-  if (options.announce !== false) announce(`${id}，${pathway.name}，已选中`);
+  syncDocumentTitle();
+  if (options.announce !== false) {
+    announce(t('announceSelected', { id, name: pathwayNames(pathway).primary }));
+  }
   return true;
 }
 
@@ -373,10 +481,9 @@ function clearSelection(options: { history?: boolean; announce?: boolean } = {})
   chart.setSelected(null);
   if (options.history !== false) pushLocationForSelection(null);
   renderDetailHome();
-  document.title = BASE_TITLE;
   syncSelectionUi();
-  document.body.dataset.selectedPathway = '';
-  if (options.announce !== false) announce('已取消选中');
+  syncDocumentTitle();
+  if (options.announce !== false) announce(t('announceCleared'));
 }
 
 function resetEverything(): void {
@@ -386,11 +493,10 @@ function resetEverything(): void {
   chart.setSelected(null);
   chart.resetView();
   renderDetailHome();
-  document.title = BASE_TITLE;
-  hideNotice();
   syncSelectionUi();
-  document.body.dataset.selectedPathway = '';
-  announce('已回到完整全景');
+  syncDocumentTitle();
+  hideNotice();
+  announce(t('announceReset'));
 }
 
 function focusScope(id: string | null): void {
@@ -433,12 +539,15 @@ function renderSearchResults(results: Pathway[], query: string): void {
   }
   activeSearchResult = results.length ? 0 : -1;
   if (!results.length) {
-    searchResultsElement.innerHTML = `<li class="search-empty" role="presentation">没有匹配的 pathway。试试完整 ID，如 hsa04010，或英文名称片段。</li>`;
-    searchStatus.textContent = `没有匹配“${query.trim()}”`;
+    searchResultsElement.innerHTML = `<li class="search-empty" role="presentation">${escapeHtml(
+      t('searchNoMatches', { query: query.trim() }),
+    )} ${escapeHtml(t('searchEmptyHint'))}</li>`;
+    searchStatus.textContent = t('searchNoMatches', { query: query.trim() });
   } else {
     searchResultsElement.innerHTML = results
       .map((pathway) => {
         const category = categoryById.get(pathway.categoryId);
+        const names = pathwayNames(pathway);
         return `<li
           class="search-result"
           id="search-option-${escapeHtml(pathway.id)}"
@@ -449,14 +558,19 @@ function renderSearchResults(results: Pathway[], query: string): void {
         >
           <span class="search-result__swatch" aria-hidden="true"></span>
           <span class="search-result__id">${escapeHtml(pathway.id)}</span>
-          <span class="search-result__name">${escapeHtml(pathway.name)}</span>
-          <span class="search-result__meta">${escapeHtml(category?.nameZh ?? '')}${
-            pathway.openMaps.length ? ' · 开放图谱' : ''
-          }</span>
+          <span class="search-result__names">
+            <span class="search-result__name">${escapeHtml(names.primary)}</span>
+            <span class="search-result__alt" lang="${alternateLang()}">${escapeHtml(
+              names.secondary,
+            )}</span>
+          </span>
+          <span class="search-result__meta">${escapeHtml(
+            category ? categoryNames(category).primary : '',
+          )}${pathway.openMaps.length ? escapeHtml(t('searchResultOpenMap')) : ''}</span>
         </li>`;
       })
       .join('');
-    searchStatus.textContent = `${results.length} 条匹配 · ↑↓ 选择 · Enter 打开`;
+    searchStatus.textContent = t('searchStatus', { count: results.length });
   }
   searchResultsElement.hidden = false;
   searchInput.setAttribute('aria-expanded', 'true');
@@ -578,29 +692,35 @@ function buildIndex(): void {
       (pathway) => pathway.categoryId === category.id && allowed.has(pathway.id),
     );
     if (!pathways.length) continue;
+    const categoryLabel = categoryNames(category);
     blocks.push(`<section class="index-group" aria-labelledby="index-${escapeHtml(category.id)}">
       <h3 class="index-group__heading" id="index-${escapeHtml(category.id)}" style="--category-color: ${categoryColor(category.id)}">
         <i aria-hidden="true"></i>
-        <span>${escapeHtml(category.nameZh ?? category.name)}</span>
-        <small>${escapeHtml(category.name)}</small>
+        <span>${escapeHtml(categoryLabel.primary)}</span>
+        <small lang="${alternateLang()}">${escapeHtml(categoryLabel.secondary)}</small>
         <span>${pathways.length}</span>
       </h3>
       <div class="index-items">
         ${pathways
-          .map(
-            (pathway) => `<button class="index-item${pathway.openMaps.length ? ' has-open' : ''}" type="button" data-index-pathway="${escapeHtml(pathway.id)}">
+          .map((pathway) => {
+            const names = pathwayNames(pathway);
+            return `<button class="index-item${pathway.openMaps.length ? ' has-open' : ''}" type="button" data-index-pathway="${escapeHtml(pathway.id)}" title="${escapeHtml(
+              `${names.primary} · ${names.secondary}`,
+            )}">
               <span class="index-item__id">${escapeHtml(pathway.id)}</span>
-              <span class="index-item__name">${escapeHtml(pathway.name)}</span>
+              <span class="index-item__name">${escapeHtml(names.primary)}</span>
               <span class="index-item__dot" aria-hidden="true"></span>
-            </button>`,
-          )
+            </button>`;
+          })
           .join('')}
       </div>
     </section>`);
   }
   indexList.innerHTML = blocks.length
     ? blocks.join('')
-    : `<p class="index-empty">没有匹配“${escapeHtml(query)}”的通路。再试一个更短的名称片段，或完整的 hsa ID。</p>`;
+    : `<p class="index-empty">${escapeHtml(t('searchNoMatches', { query }))} ${escapeHtml(
+        t('searchEmptyHint'),
+      )}</p>`;
   indexCount.textContent = `${matching.length} / ${data.meta.counts.pathways}`;
 }
 
@@ -620,17 +740,27 @@ function setupIndex(): void {
   });
 }
 
+function refreshMapDialogCopy(): void {
+  if (!activeMap) return;
+  const source = openMaps.find((entry) => entry.map.id === activeMap!.id);
+  mapTitle.textContent = activeMap.title;
+  mapMeta.textContent = t('mapMeta', {
+    wp: activeMap.id,
+    revision: activeMap.revision,
+    id: source?.pathway.id ?? '',
+    name: source ? pathwayNames(source.pathway).primary : '',
+  });
+  mapImage.alt = t('mapImageAlt', { title: activeMap.title });
+  const toggle = need<HTMLButtonElement>('#toggle-map-size');
+  toggle.textContent = t(mapViewport.classList.contains('is-actual') ? 'toggleMapFit' : 'toggleMapActual');
+}
+
 function showMapDialog(map: OpenMap): void {
-  const source = openMaps.find((entry) => entry.map.id === map.id);
-  mapTitle.textContent = map.title;
-  mapMeta.textContent = `${map.id} · 修订 ${map.revision}${
-    source ? ` · 对应 ${source.pathway.id} ${source.pathway.name}` : ''
-  }`;
+  activeMap = map;
   mapImage.src = assetUrl(map.previewPath);
-  mapImage.alt = `WikiPathways ${map.title}（${map.id}）通路预览图`;
   mapSourceLink.href = map.viewerUrl;
   mapViewport.classList.remove('is-actual');
-  need<HTMLButtonElement>('#toggle-map-size').textContent = '切换实际大小';
+  refreshMapDialogCopy();
   if (!mapDialog.open) mapDialog.showModal();
 }
 
@@ -646,56 +776,85 @@ function setupDetailActions(): void {
     const copy = target.closest<HTMLButtonElement>('[data-action="copy-link"]');
     if (copy) {
       const finish = (ok: boolean) => {
-        copy.textContent = ok ? '已复制 ✓' : '复制失败，请复制地址栏';
-        announce(ok ? '链接已复制' : '复制失败，请从地址栏复制');
+        copy.textContent = t(ok ? 'copied' : 'copyFailed');
+        announce(t(ok ? 'copySuccessAnnounce' : 'copyFailAnnounce'));
         window.clearTimeout(copyResetTimer);
         copyResetTimer = window.setTimeout(() => {
-          if (copy.isConnected) copy.textContent = '复制本页链接';
+          if (copy.isConnected) copy.textContent = t('copyLink');
         }, 2400);
       };
-      navigator.clipboard
-        ?.writeText(window.location.href)
-        .then(() => finish(true))
-        .catch(() => finish(false)) ?? finish(false);
+      const clipboard = navigator.clipboard;
+      if (clipboard?.writeText) {
+        clipboard.writeText(window.location.href).then(() => finish(true)).catch(() => finish(false));
+      } else {
+        finish(false);
+      }
     }
   });
 
   need<HTMLButtonElement>('#toggle-map-size').addEventListener('click', (event) => {
     const button = event.currentTarget as HTMLButtonElement;
     const actual = mapViewport.classList.toggle('is-actual');
-    button.textContent = actual ? '适应窗口大小' : '切换实际大小';
+    button.textContent = t(actual ? 'toggleMapFit' : 'toggleMapActual');
     if (actual) {
       mapViewport.scrollTo({ top: 0, left: 0 });
     }
   });
 }
 
-function showSources(): void {
+function sourceUseText(sourceUrl: string): string {
+  if (sourceUrl.includes('list/pathway/hsa')) return t('sourceUseKegg');
+  if (sourceUrl.includes('br:br08901')) return t('sourceUseBrite');
+  if (sourceUrl.includes('wikipathways')) return t('sourceUseWp');
+  return '';
+}
+
+function renderSourcesContent(): void {
   const sourcesMarkup = data.meta.sources
-    .map(
-      (source) => `<li>
+    .map((source) => {
+      const use = sourceUseText(source.url);
+      return `<li>
         <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.name)} ↗</a>
-        <span> · ${escapeHtml(source.use)}</span>
+        <span> · ${escapeHtml(use || source.use)}</span>
         <small>${escapeHtml(source.url)}<br />SHA-256 ${escapeHtml(source.sha256)}</small>
-      </li>`,
-    )
+      </li>`;
+    })
     .join('');
-  sourcesContent.innerHTML = `<h3>发布快照</h3>
-    <p>本页固定使用 ${escapeHtml(data.meta.snapshotDate)} 抓取的数据快照：${data.meta.counts.pathways} 条人类 KEGG pathway、${data.meta.counts.categories} 个一级分类、${data.meta.counts.subcategories} 个二级分类、${data.meta.counts.openMaps} 张开放图谱，覆盖 ${data.meta.counts.mappedPathways} 条通路。</p>
-    <h3>做了什么</h3>
+  const counts = data.meta.counts;
+  sourcesContent.innerHTML = `<h3>${escapeHtml(t('sourcesSnapshotHeading'))}</h3>
+    <p>${escapeHtml(
+      t('sourcesSnapshotBody', {
+        date: data.meta.snapshotDate,
+        pathways: counts.pathways,
+        categories: counts.categories,
+        subcategories: counts.subcategories,
+        openMaps: counts.openMaps,
+        mappedPathways: counts.mappedPathways,
+      }),
+    )}</p>
+    <h3>${escapeHtml(t('sourcesMadeHeading'))}</h3>
     <ul>
-      <li>从 KEGG PATHWAY 的 hsa 清单取全部 ID 与官方英文名；从 KEGG BRITE br08901 取官方分类。</li>
-      <li>用去重音、忽略大小写和标点后的同名标题找出 WikiPathways 候选；只有经过人工浏览核对的同名或明确别名才会进入映射。</li>
-      <li>把映射到的 WikiPathways 图（CC0）作为本地 SVG 快照存入站点，并显示其 ID 与修订日期。</li>
+      <li>${escapeHtml(t('sourcesMade1'))}</li>
+      <li>${escapeHtml(t('sourcesMade2'))}</li>
+      <li>${escapeHtml(t('sourcesMade3'))}</li>
     </ul>
-    <h3>没有做什么</h3>
-    <p>不复制或重绘 KEGG 通路原图、KGML、基因或反应条目，也不在浏览器里实时查询这些数据库。WikiPathways 图是开放许可的替代视图，不是 KEGG 原图的等价复刻；没有已验证映射的通路会明确标出，不能用模糊相似度冒充同一条通路。</p>
-    <h3>来源与校验和</h3>
+    <h3>${escapeHtml(t('sourcesNotHeading'))}</h3>
+    <p>${escapeHtml(t('sourcesNotBody'))}</p>
+    <h3>${escapeHtml(t('sourcesChecksHeading'))}</h3>
     <ul class="source-list">${sourcesMarkup}</ul>
-    <p>映射审阅日期：${escapeHtml(data.meta.crosswalkReviewedAt ?? '尚未审阅')}。人工映射文件与脚本都放在<a href="${REPO_URL}/blob/main/data/open-pathway-crosswalk.json" target="_blank" rel="noopener noreferrer">公开仓库</a>，可供复核和纠错。</p>
-    <h3>许可证</h3>
-    <p>KEGG 的名称与 ID 在索引与识别用途下引用，KEGG 的<a href="https://www.kegg.jp/kegg/legal.html" target="_blank" rel="noopener noreferrer">使用条款</a>仍适用于 KEGG。站内开放图谱来自 <a href="https://www.wikipathways.org/" target="_blank" rel="noopener noreferrer">WikiPathways</a>，按其<a href="https://www.wikipathways.org/terms.html" target="_blank" rel="noopener noreferrer">条款</a>以 CC0 再分发；引用 WikiPathways 是社区规范，不表示其背书。</p>
-    <p>发现问题或有更准确的开放图谱对应，欢迎在<a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">仓库 issue</a> 提出。这个站点与 KEGG 或 WikiPathways 都没有隶属或背书关系。</p>`;
+    <p>${t('sourcesReview', {
+      repo: REPO_URL,
+      crosswalkDate: escapeHtml(data.meta.crosswalkReviewedAt ?? '—'),
+      zhDate: escapeHtml(data.meta.zhNamesReviewedAt ?? '—'),
+    })}</p>
+    <h3>${escapeHtml(t('sourcesLicenceHeading'))}</h3>
+    <p>${t('sourcesLicenceKegg')}</p>
+    <p>${t('sourcesLicenceWp')}</p>
+    <p>${t('sourcesIssue', { repo: REPO_URL })}</p>`;
+}
+
+function showSources(): void {
+  renderSourcesContent();
   sourcesDialog.showModal();
 }
 
@@ -711,6 +870,7 @@ function setupDialogs(): void {
   mapDialog.addEventListener('close', () => {
     mapViewport.classList.remove('is-actual');
     mapImage.removeAttribute('src');
+    activeMap = null;
   });
   need<HTMLButtonElement>('#open-sources').addEventListener('click', showSources);
 }
@@ -738,6 +898,50 @@ function setupControls(): void {
   });
 }
 
+function switchLanguage(next: Locale): void {
+  if (next === locale) return;
+  locale = next;
+  try {
+    window.localStorage.setItem(LOCALE_KEY, locale);
+  } catch {
+    // Storage can be unavailable in strict privacy contexts; the switch still works.
+  }
+  const url = new URL(window.location.href);
+  url.searchParams.set('lang', locale);
+  window.history.replaceState(
+    window.history.state,
+    '',
+    `${url.pathname}${url.search}${url.hash}`,
+  );
+  applyStaticTranslations();
+  chart.setLanguage();
+  populateHeader();
+  buildLegend();
+  buildIndex();
+  if (selectedId) {
+    const pathway = pathwayById.get(selectedId);
+    if (pathway) renderDetail(pathway);
+  } else {
+    renderDetailHome();
+  }
+  if (!searchResultsElement.hidden) {
+    renderSearchResults(searchPathways(data, searchInput.value), searchInput.value);
+  }
+  if (sourcesDialog.open) renderSourcesContent();
+  if (mapDialog.open) refreshMapDialogCopy();
+  syncSelectionUi();
+  syncDocumentTitle();
+}
+
+function setupLanguageSwitch(): void {
+  document.querySelectorAll<HTMLButtonElement>('[data-locale]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = button.dataset.locale;
+      if (isLocale(next ?? null)) switchLanguage(next as Locale);
+    });
+  });
+}
+
 function applyLocationState(): void {
   const state = parsePathwayHash(window.location.hash, knownIds);
   if (state.valid) {
@@ -754,7 +958,7 @@ function applyLocationState(): void {
   }
   if (selectedId) clearSelection({ history: false, announce: false });
   chart.focusTo('root');
-  showNotice(`没有找到通路“${state.raw}”。它可能已从本次快照中移除，或链接拼写有误。`);
+  showNotice(t('noticeUnknown', { raw: state.raw }));
 }
 
 function setupRouting(): void {
@@ -766,6 +970,7 @@ function setupRouting(): void {
 function setupChart(): void {
   const stage = need<HTMLElement>('#chart-stage');
   chart = createSunburst(stage, data, {
+    getLocale: () => locale,
     onFocusChange(id) {
       focusId = id;
       syncSelectionUi();
@@ -780,8 +985,10 @@ function setupChart(): void {
 }
 
 function start(): void {
+  applyStaticTranslations();
   populateHeader();
   buildLegend();
+  buildIndex();
   renderDetailHome();
   setupChart();
   setupSearch();
@@ -789,8 +996,10 @@ function start(): void {
   setupDetailActions();
   setupDialogs();
   setupControls();
+  setupLanguageSwitch();
   setupRouting();
   syncSelectionUi();
+  syncDocumentTitle();
 }
 
 start();

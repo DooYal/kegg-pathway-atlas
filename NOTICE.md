@@ -20,6 +20,11 @@ official entry. The [KEGG copyright and disclaimer](https://www.kegg.jp/kegg/leg
 applies to KEGG. This site is independent and is not affiliated with or endorsed
 by Kanehisa Laboratories.
 
+The Chinese pathway, category, and subcategory display names in
+`data/zh-names.json` are editorial translations maintained for this project;
+they are not official KEGG translations and do not alter the official English
+source names in the snapshot.
+
 If you plan to reuse this project in a commercial or service-provider context,
 review KEGG's terms yourself or contact Pathway Solutions.
 

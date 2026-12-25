@@ -8,7 +8,7 @@ function fold(value: string): string {
 }
 
 function compact(value: string): string {
-  return fold(value).replace(/[^a-z0-9]+/g, '');
+  return fold(value).replace(/[^\p{L}\p{N}]+/gu, '');
 }
 
 /**
@@ -25,8 +25,10 @@ export function searchPathways(data: AtlasData, query: string): Pathway[] {
       category.id,
       {
         categoryName: category.name,
-        categoryNameZh: category.nameZh ?? '',
-        subcategories: new Map(category.subcategories.map((sub) => [sub.id, sub.name])),
+        categoryNameZh: category.nameZh,
+        subcategories: new Map(
+          category.subcategories.map((sub) => [sub.id, { name: sub.name, nameZh: sub.nameZh }]),
+        ),
       },
     ]),
   );
@@ -34,9 +36,12 @@ export function searchPathways(data: AtlasData, query: string): Pathway[] {
   const scored = data.pathways.flatMap((pathway) => {
     const id = fold(pathway.id);
     const name = fold(pathway.name);
+    const nameZh = fold(pathway.nameZh);
     const category = categories.get(pathway.categoryId);
-    const haystack = `${id} ${name} ${category?.categoryName ?? ''} ${category?.categoryNameZh ?? ''} ${
-      category?.subcategories.get(pathway.subcategoryId) ?? ''
+    const subcategory = category?.subcategories.get(pathway.subcategoryId);
+    const haystack = `${id} ${name} ${nameZh} ${category?.categoryName ?? ''} ${
+      category?.categoryNameZh ?? ''
+    } ${subcategory?.name ?? ''} ${subcategory?.nameZh ?? ''
     } ${pathway.openMaps.map((map) => `${map.id} ${map.title}`).join(' ')}`.toLowerCase();
     if (!tokens.every((token) => haystack.includes(token))) return [];
     let score = 10;
@@ -44,7 +49,10 @@ export function searchPathways(data: AtlasData, query: string): Pathway[] {
     else if (id.startsWith(q) || compact(pathway.id).startsWith(qCompact)) score = 800;
     else if (name.startsWith(q)) score = 600;
     else if (name.includes(q)) score = 400;
-    else if (compact(pathway.name).includes(qCompact)) score = 350;
+    else if (nameZh.startsWith(q)) score = 600;
+    else if (nameZh.includes(q)) score = 400;
+    else if (qCompact && compact(pathway.name).includes(qCompact)) score = 350;
+    else if (qCompact && compact(pathway.nameZh).includes(qCompact)) score = 350;
     else if (pathway.openMaps.some((map) => fold(map.id) === q || fold(map.title).includes(q))) {
       score = 300;
     }
@@ -55,4 +63,3 @@ export function searchPathways(data: AtlasData, query: string): Pathway[] {
     .sort((a, b) => b.score - a.score || a.pathway.id.localeCompare(b.pathway.id))
     .map((entry) => entry.pathway);
 }
-
