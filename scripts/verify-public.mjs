@@ -72,6 +72,32 @@ check(
     'https://pathway-viewer.toolforge.org/?id=WP5473',
   'Official WikiPathways viewer link is present',
 );
+await page.waitForFunction(
+  () => {
+    const image = document.querySelector('#map-full-image');
+    return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
+  },
+);
+check(
+  (await page.locator('#map-zoom-value').textContent())?.trim() === '100%',
+  'Open map starts fitted at 100%',
+);
+const fittedTransform = await page.locator('#map-full-image').evaluate((element) => element.style.transform);
+await page.locator('#map-zoom-in').click();
+check(
+  (await page.locator('#map-zoom-value').textContent())?.trim() === '125%',
+  'Open map zoom-in changes the displayed scale',
+);
+check(
+  (await page.locator('#map-full-image').evaluate((element) => element.style.transform)) !==
+    fittedTransform,
+  'Open map zoom-in changes the rendered image',
+);
+await page.locator('#map-zoom-reset').click();
+check(
+  (await page.locator('#map-zoom-value').textContent())?.trim() === '100%',
+  'Fit button restores the fitted view',
+);
 await page.keyboard.press('Escape');
 
 await page.locator('[data-locale="en"]').click();
@@ -107,5 +133,5 @@ check(external.length === 0, `No third-party requests on initial load: ${externa
 check(errors.length === 0, `No browser errors: ${errors.join(' | ')}`);
 await browser.close();
 console.log(
-  'Public bilingual atlas OK: 200, 373 slices, #hsa04060 selection, Chinese and English switch, CC0 preview, unknown-hash message, no external requests.',
+  'Public bilingual atlas OK: 200, 373 slices, #hsa04060 selection, Chinese and English switch, CC0 preview with zoom/reset, unknown-hash message, no external requests.',
 );

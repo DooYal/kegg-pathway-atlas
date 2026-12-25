@@ -223,16 +223,70 @@
         </div>
         <button class="dialog-close" type="button" data-close-dialog aria-label="关闭开放图谱" data-i18n-aria-label="closeMapAria">×</button>
       </div>
-      <div class="map-dialog__viewport" id="map-viewport" tabindex="0" aria-label="开放图谱，可滚动查看" data-i18n-aria-label="mapViewportAria">
-        <img id="map-full-image" src="" alt="" />
+      <div
+        class="map-dialog__viewport"
+        id="map-viewport"
+        tabindex="0"
+        aria-label="开放图谱交互查看区，可拖动平移、缩放"
+        aria-describedby="map-zoom-hint"
+        data-i18n-aria-label="mapViewportAria"
+      >
+        <img id="map-full-image" src="" alt="" draggable="false" />
+        <p class="map-dialog__error" id="map-error" role="status" hidden data-i18n="mapLoadError">
+          开放图谱加载失败。请使用下方的 WikiPathways 链接查看。
+        </p>
       </div>
       <div class="map-dialog__footer">
-        <p data-i18n-html="mapFooterHtml">
-          <span class="license-mark">CC0</span>
-          WikiPathways 内容可再分发；这不是 KEGG 原图。实际图面的节点可交互查看请打开 WikiPathways。
-        </p>
+        <div class="map-dialog__copy">
+          <p data-i18n-html="mapFooterHtml">
+            <span class="license-mark">CC0</span>
+            WikiPathways 内容可再分发；这不是 KEGG 原图。需要节点级信息或 WikiPathways 原生交互时，请打开 WikiPathways。
+          </p>
+          <p class="map-dialog__hint" id="map-zoom-hint" data-i18n="mapZoomHint">
+            拖动平移 · Ctrl/⌘ + 滚轮缩放 · +/− 键缩放 · 0 适应窗口 · 方向键平移
+          </p>
+        </div>
         <div class="map-dialog__actions">
-          <button class="button button--text" id="toggle-map-size" type="button" data-i18n="toggleMapActual">切换实际大小</button>
+          <div
+            class="map-zoom"
+            role="group"
+            aria-label="开放图谱缩放"
+            data-i18n-aria-label="mapZoomGroupAria"
+          >
+            <button
+              class="map-zoom__button"
+              id="map-zoom-out"
+              type="button"
+              aria-label="缩小开放图谱"
+              data-i18n-aria-label="mapZoomOut"
+              aria-controls="map-viewport"
+              disabled
+            >−</button>
+            <output
+              class="map-zoom__value"
+              id="map-zoom-value"
+              aria-label="当前缩放比例"
+              data-i18n-aria-label="mapZoomValueAria"
+              aria-live="polite"
+            >—</output>
+            <button
+              class="map-zoom__button"
+              id="map-zoom-in"
+              type="button"
+              aria-label="放大开放图谱"
+              data-i18n-aria-label="mapZoomIn"
+              aria-controls="map-viewport"
+              disabled
+            >＋</button>
+            <button
+              class="button button--text"
+              id="map-zoom-reset"
+              type="button"
+              data-i18n="mapZoomFit"
+              aria-controls="map-viewport"
+              disabled
+            >适应窗口大小</button>
+          </div>
           <a class="button button--text" id="map-source-link" href="#" target="_blank" rel="noopener noreferrer">
             <span data-i18n="mapSourceLink">在 WikiPathways 查看 ↗</span>
           </a>

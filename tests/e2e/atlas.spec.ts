@@ -155,6 +155,93 @@ test('a verified open map previews locally and opens in the accessible dialog', 
   await expect(dialog).toBeHidden();
 });
 
+test('an open map supports in-site zoom, pan, keyboard reset, and a clean reopen', async ({
+  page,
+}) => {
+  const errors = capturePageErrors(page);
+  await page.goto('/#hsa04060');
+  await page.locator('.map-preview-button').click();
+  const dialog = page.locator('#map-dialog');
+  const viewport = page.locator('#map-viewport');
+  const image = page.locator('#map-full-image');
+  const zoomValue = page.locator('#map-zoom-value');
+  await expect(dialog).toBeVisible();
+  await expect
+    .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(zoomValue).toHaveText('100%');
+  await expect(page.locator('#map-zoom-out')).toBeDisabled();
+
+  const initialTransform = await image.evaluate((element) => element.style.transform);
+  await page.locator('#map-zoom-in').click();
+  await expect(zoomValue).toHaveText('125%');
+  await expect(page.locator('#map-zoom-out')).toBeEnabled();
+  const zoomedTransform = await image.evaluate((element) => element.style.transform);
+  expect(zoomedTransform).not.toBe(initialTransform);
+
+  const box = await viewport.boundingBox();
+  if (!box) throw new Error('Map viewport has no layout box');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 60, box.y + box.height / 2 - 40, { steps: 5 });
+  await page.mouse.up();
+  await expect
+    .poll(() => image.evaluate((element) => element.style.transform))
+    .not.toBe(zoomedTransform);
+
+  await viewport.focus();
+  await page.keyboard.press('0');
+  await expect(zoomValue).toHaveText('100%');
+  await expect(page.locator('#map-zoom-out')).toBeDisabled();
+  expect(await image.evaluate((element) => element.style.transform)).toBe(initialTransform);
+
+  await page.keyboard.press('+');
+  await expect(zoomValue).toHaveText('125%');
+  const beforeKeyboardPan = await image.evaluate((element) => element.style.transform);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  expect(await image.evaluate((element) => element.style.transform)).not.toBe(beforeKeyboardPan);
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await page.locator('.map-preview-button').click();
+  await expect(dialog).toBeVisible();
+  await expect
+    .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(zoomValue).toHaveText('100%');
+  await expect(page.locator('#map-zoom-out')).toBeDisabled();
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await page.locator('[data-locale="en"]').click();
+  await page.locator('.map-preview-button').click();
+  await expect(dialog).toBeVisible();
+  await expect(page.locator('#map-zoom-in')).toHaveAttribute('aria-label', 'Zoom into open map');
+  await expect(page.locator('#map-zoom-hint')).toContainText('Drag to pan');
+  expect(errors).toEqual([]);
+});
+
+test('an unavailable open map shows a fallback message and keeps its source link', async ({
+  page,
+}) => {
+  await page.route('**/open-maps/WP5473.svg', (route) =>
+    route.fulfill({ status: 404, contentType: 'text/plain', body: '' }),
+  );
+  await page.goto('/#hsa04060');
+  await page.locator('.map-preview-button').click();
+  await expect(page.locator('#map-dialog')).toBeVisible();
+  await expect(page.locator('#map-error')).toBeVisible();
+  await expect(page.locator('#map-error')).toContainText('开放图谱加载失败');
+  await expect(page.locator('#map-zoom-value')).toHaveText('—');
+  await expect(page.locator('#map-zoom-in')).toBeDisabled();
+  await expect(page.locator('#map-zoom-out')).toBeDisabled();
+  await expect(page.locator('#map-source-link')).toHaveAttribute(
+    'href',
+    'https://pathway-viewer.toolforge.org/?id=WP5473',
+  );
+});
+
 test('the complete index filters and selects a pathway with the keyboard', async ({ page }) => {
   await page.goto('/');
   await page.locator('#open-index').click();
@@ -302,6 +389,17 @@ test('the page has no serious or critical automated accessibility violations', a
     selected.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? '')),
     JSON.stringify(selected.violations, null, 2),
   ).toEqual([]);
+
+  await page.locator('.map-preview-button').click();
+  await expect(page.locator('#map-dialog')).toBeVisible();
+  const openMap = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    openMap.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? '')),
+    JSON.stringify(openMap.violations, null, 2),
+  ).toEqual([]);
+  await page.keyboard.press('Escape');
 
   await page.locator('[data-locale="en"]').click();
   await expect(page.locator('#detail-content h2')).toHaveText(

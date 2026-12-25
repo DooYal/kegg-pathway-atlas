@@ -3,6 +3,7 @@ import atlasJson from './generated/atlas.json';
 import { searchPathways } from './lib/search';
 import { hashForPathway, parsePathwayHash } from './lib/hash-state';
 import { CATEGORY_COLORS, createSunburst, type SunburstController } from './ui/sunburst';
+import { createMapViewer, type MapViewerController } from './ui/map-viewer';
 import {
   isLocale,
   localizePair,
@@ -75,6 +76,11 @@ const indexCount = need<HTMLElement>('#index-count');
 const mapDialog = need<HTMLDialogElement>('#map-dialog');
 const mapViewport = need<HTMLElement>('#map-viewport');
 const mapImage = need<HTMLImageElement>('#map-full-image');
+const mapError = need<HTMLElement>('#map-error');
+const mapZoomIn = need<HTMLButtonElement>('#map-zoom-in');
+const mapZoomOut = need<HTMLButtonElement>('#map-zoom-out');
+const mapZoomReset = need<HTMLButtonElement>('#map-zoom-reset');
+const mapZoomValue = need<HTMLOutputElement>('#map-zoom-value');
 const mapTitle = need<HTMLElement>('#map-title');
 const mapMeta = need<HTMLElement>('#map-meta');
 const mapSourceLink = need<HTMLAnchorElement>('#map-source-link');
@@ -91,6 +97,7 @@ let activeSearchResult = -1;
 let noticeTimer: number | undefined;
 let copyResetTimer: number | undefined;
 let activeMap: OpenMap | null = null;
+let mapViewer: MapViewerController;
 
 function storedLocale(): string | null {
   try {
@@ -751,17 +758,14 @@ function refreshMapDialogCopy(): void {
     name: source ? pathwayNames(source.pathway).primary : '',
   });
   mapImage.alt = t('mapImageAlt', { title: activeMap.title });
-  const toggle = need<HTMLButtonElement>('#toggle-map-size');
-  toggle.textContent = t(mapViewport.classList.contains('is-actual') ? 'toggleMapFit' : 'toggleMapActual');
 }
 
 function showMapDialog(map: OpenMap): void {
   activeMap = map;
-  mapImage.src = assetUrl(map.previewPath);
   mapSourceLink.href = map.viewerUrl;
-  mapViewport.classList.remove('is-actual');
   refreshMapDialogCopy();
   if (!mapDialog.open) mapDialog.showModal();
+  mapViewer.setImage(assetUrl(map.previewPath), t('mapImageAlt', { title: map.title }));
 }
 
 function setupDetailActions(): void {
@@ -789,15 +793,6 @@ function setupDetailActions(): void {
       } else {
         finish(false);
       }
-    }
-  });
-
-  need<HTMLButtonElement>('#toggle-map-size').addEventListener('click', (event) => {
-    const button = event.currentTarget as HTMLButtonElement;
-    const actual = mapViewport.classList.toggle('is-actual');
-    button.textContent = t(actual ? 'toggleMapFit' : 'toggleMapActual');
-    if (actual) {
-      mapViewport.scrollTo({ top: 0, left: 0 });
     }
   });
 }
@@ -868,8 +863,7 @@ function setupDialogs(): void {
     });
   });
   mapDialog.addEventListener('close', () => {
-    mapViewport.classList.remove('is-actual');
-    mapImage.removeAttribute('src');
+    mapViewer.clear();
     activeMap = null;
   });
   need<HTMLButtonElement>('#open-sources').addEventListener('click', showSources);
@@ -984,6 +978,18 @@ function setupChart(): void {
   });
 }
 
+function setupMapViewer(): void {
+  mapViewer = createMapViewer({
+    viewport: mapViewport,
+    image: mapImage,
+    zoomIn: mapZoomIn,
+    zoomOut: mapZoomOut,
+    reset: mapZoomReset,
+    zoomValue: mapZoomValue,
+    error: mapError,
+  });
+}
+
 function start(): void {
   applyStaticTranslations();
   populateHeader();
@@ -991,6 +997,7 @@ function start(): void {
   buildIndex();
   renderDetailHome();
   setupChart();
+  setupMapViewer();
   setupSearch();
   setupIndex();
   setupDetailActions();

@@ -15,7 +15,7 @@
 - **完整双语**：中文 / English 切换会更新界面、一级和二级分类、全部 373 条通路显示名、搜索、提示、弹层、错误信息、ARIA 文案和页面标题；两种语言的名称都可以用于搜索。开关在页面右上角，选择会记住并写入 `?lang=`。
 - 点击扇区放大，点击通路或搜索 `hsa04010` 这样的 ID 高亮，其余扇区自动压暗。
 - 每个通路有可分享的 `#hsa04010` 链接、KEGG 官方英文名、中文显示名、分类路径和 KEGG 官方条目入口。
-- **40 条通路**映射到 **40 张**经过人工核对标题与范围的 WikiPathways CC0 开放图。可在站内看预览，也可在 WikiPathways 官方查看器里交互查看；没有可靠对应的通路会明确说明，不用模糊匹配凑数。
+- **40 条通路**映射到 **40 张**经过人工核对标题与范围的 WikiPathways CC0 开放图。可在站内放大、缩小、拖动查看，也可在 WikiPathways 官方查看器里做节点级交互；没有可靠对应的通路会明确说明，不用模糊匹配凑数。
 - 移动端、键盘搜索、完整 ID 索引、URL 后退/前进、无动画偏好和印刷级静态导出都可用。页面没有登录、追踪脚本或后端。
 
 ![选中一条通路并查看开放图谱](docs/screenshots/atlas-selected.png)
@@ -32,7 +32,7 @@ Search accepts either language: try `hsa04010`, `MAPK`, `glycolysis`, `糖酵解
 2. **搜索**：输入完整 ID、ID 片段或名称，例如 `hsa04010`、`04010`、`MAPK`、`glycolysis`、`糖酵解`。按 `/` 可直接跳到搜索框。
 3. **选中**：在搜索结果中按 `↑` `↓` 和 `Enter`，或点击一条结果；也可以在图里点击通路扇区。
 4. **放大分类**：点击图上的分类扇区或下方六个图例按钮；点击中心的圆、左上角的“全部 / All”或“重置视图 / Reset view”回到全景。
-5. **查看开放图谱**：选中带映射的通路后，右侧会出现 WikiPathways 的本地 SVG 预览；点击预览打开可滚动、可切换实际大小的大图，或到 WikiPathways 官方查看器继续交互。
+5. **查看开放图谱**：选中带映射的通路后，右侧会出现 WikiPathways 的本地 SVG 预览；点击预览打开站内查看器，可用按钮、拖动、`Ctrl/⌘ + 滚轮`、`+` / `−` / `0` 和方向键缩放、平移或复位。节点级信息仍到 WikiPathways 官方查看器继续看。
 6. **分享**：选中后复制地址，例如 <https://dooyal.github.io/kegg-pathway-atlas/#hsa04060> 或 <https://dooyal.github.io/kegg-pathway-atlas/?lang=en#hsa04060>。未知或已移除的 ID 会给出说明而不会白屏。
 7. **完整索引**：点击“全部索引 / Full index”查看按分类排列的全部 373 个 ID，支持筛选。
 
@@ -44,6 +44,8 @@ Search accepts either language: try `hsa04010`, `MAPK`, `glycolysis`, `糖酵解
 - **开放图谱层**：来自 [WikiPathways](https://www.wikipathways.org/) 的 CC0 内容。其[条款](https://www.wikipathways.org/terms.html)允许再分发。它们是可能有用的替代模型，**不是** KEGG 原图的复刻，完整性与范围可能不同。
 
 本仓库**不包含** KEGG 的图、KGML、基因、反应或化合物条目，也不在浏览器实时请求 KEGG。页面与 KEGG、WikiPathways 都没有隶属或背书关系。逐项说明见 [NOTICE.md](NOTICE.md)。
+
+我们比较过 KEGG API 查看器、KEGGemUP、BioEMMA、kegg-map-kit 与 Escher/BiGG 资源；为什么没有直接部署它们、代码许可与图面许可的区别，记录在 [docs/source-selection.md](docs/source-selection.md)。
 
 > 关于 R 的 `pathview` 包：`pathview()` 可以下载 KEGG 图并在本地渲染，但下载工具本身不会改变 KEGG 对数据和图面的许可，也不能据此主张可公开再分发。若只做个人或学术分析，可在相应条款下使用它；若要把这些图公开放到网站上，仍应先取得 KEGG 的许可。拿到许可后，完全可以用 `pathview` 产物替换或补充开放图谱层。
 
@@ -141,6 +143,7 @@ npm run build
 data/open-pathway-crosswalk.json   人工审阅的 KEGG → WikiPathways 对应
 data/zh-names.json                 人工维护的中文分类与通路显示名
 data/                             快照与审阅说明
+docs/source-selection.md          候选来源、许可与选型依据
 scripts/build-data.ts             抓取来源、生成快照、下载 CC0 预览
 scripts/validate-data.ts          快照与预览完整性校验
 scripts/propose-crosswalk.ts      只读候选生成器

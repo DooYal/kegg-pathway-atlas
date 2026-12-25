@@ -29,7 +29,10 @@ await page.screenshot({ path: `${output}/atlas-index.png` });
 await page.keyboard.press('Escape');
 
 await page.locator('.map-preview-button').click();
-await page.waitForTimeout(300);
+await page.waitForFunction(() => {
+  const image = document.querySelector('#map-full-image');
+  return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
+});
 await page.screenshot({ path: `${output}/atlas-open-map.png` });
 await page.keyboard.press('Escape');
 await desktop.close();
