@@ -37,6 +37,7 @@ test('loads one map of all 373 pathways without third-party requests', async ({ 
   await expect(page.locator('#chart-center')).toContainText('373');
   await expect(page.locator('#chart-center')).toBeDisabled();
   await expect(page.locator('#detail-content h2')).toHaveText('从一条 ID 开始。');
+  await expect(page.locator('.site-footer')).not.toContainText('不收门票');
   expect(external).toEqual([]);
   expect(errors).toEqual([]);
 });
@@ -253,6 +254,7 @@ test('switches the complete interface, names and dialogs between Chinese and Eng
   );
   await expect(page.locator('#open-index')).toContainText('Full index');
   await expect(page.locator('#open-sources')).toContainText('Methods & data');
+  await expect(page.locator('.site-footer')).not.toContainText('No ticket');
   await expect(page).toHaveURL(/\?lang=en#hsa04060$/);
 
   await page.locator('#open-index').click();

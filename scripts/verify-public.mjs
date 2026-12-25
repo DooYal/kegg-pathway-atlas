@@ -35,6 +35,10 @@ check(
   (await page.locator('#chart-center').textContent())?.includes('373'),
   'Center shows the total',
 );
+check(
+  !(await page.locator('body').innerText()).includes('不收门票'),
+  'The removed footer copy is absent in Chinese',
+);
 
 await page.goto('about:blank');
 const linked = await page.goto(`${base}#hsa04060`, { waitUntil: 'networkidle' });
@@ -85,6 +89,10 @@ check(
   'English switch updates the document language',
 );
 check(page.url().includes('lang=en#hsa04060'), 'Language is carried in the shareable URL');
+check(
+  !(await page.locator('body').innerText()).includes('No ticket'),
+  'The removed footer copy is absent in English',
+);
 
 await page.goto('about:blank');
 const bad = await page.goto(`${base}#hsa99999`, { waitUntil: 'networkidle' });
