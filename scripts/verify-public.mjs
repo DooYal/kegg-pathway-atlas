@@ -39,6 +39,13 @@ check(
   !(await page.locator('body').innerText()).includes('不收门票'),
   'The removed footer copy is absent in Chinese',
 );
+const previewResponse = await page.request.get(new URL('previews/hsa04110.png', base).href);
+check(previewResponse.status() === 200, 'The generated pathway preview responds with 200');
+check(
+  (previewResponse.headers()['content-type'] ?? '').startsWith('image/png'),
+  'The generated pathway preview is served as image/png',
+);
+check((await previewResponse.body()).length > 10_000, 'The generated pathway preview is not empty');
 
 await page.goto('about:blank');
 const linked = await page.goto(`${base}#hsa04060`, { waitUntil: 'networkidle' });

@@ -109,6 +109,19 @@ npm run test:e2e
 ATLAS_URL=http://127.0.0.1:4174/kegg-pathway-atlas/ node scripts/capture-previews.mjs
 ```
 
+### 部署时自动生成的 ID 预览
+
+部署工作流在 `vite build` 之后启动本地 `vite preview`，再运行 `scripts/capture-pathway-preview.mjs`：访问 `#hsa04110`，点击开放图预览并等待 WikiPathways `WP179` 加载完成后截图。结果写入 `dist/previews/hsa04110.png`，随 Pages artifact 一起发布；GitHub 个人主页 README 使用固定地址 `https://dooyal.github.io/kegg-pathway-atlas/previews/hsa04110.png` 展示它。
+
+它只适用于已有经核验开放图的 ID。没有映射、ID 不存在或图片加载失败时脚本会直接失败，不会发布占位图或误标图。预览随每次部署刷新，不需要把截图回写仓库，也不需要定时提交。本地复现时先执行 `npm run build`，在一个终端运行 `npm run preview -- --host 127.0.0.1 --port 4174 --strictPort`，再运行：
+
+```bash
+ATLAS_URL=http://127.0.0.1:4174/kegg-pathway-atlas/ \
+ATLAS_PATHWAY_ID=hsa04110 \
+ATLAS_OUTPUT=dist/previews/hsa04110.png \
+node scripts/capture-pathway-preview.mjs
+```
+
 ## 更新数据
 
 数据更新是显式步骤，不是 CI 自动写回：
@@ -147,6 +160,7 @@ docs/source-selection.md          候选来源、许可与选型依据
 scripts/build-data.ts             抓取来源、生成快照、下载 CC0 预览
 scripts/validate-data.ts          快照与预览完整性校验
 scripts/propose-crosswalk.ts      只读候选生成器
+scripts/capture-pathway-preview.mjs  部署时为已核验的 ID 生成单张预览
 src/generated/atlas.json          冻结并提交的页面数据
 src/i18n.ts                       中英文界面文案与模板
 src/lib/                          纯函数：搜索、hash 状态、层次、校验

@@ -48,6 +48,30 @@ jobs:
       - name: Build the static site
         run: npx vite build
 
+      - name: Generate the hsa04110 pathway preview
+        env:
+          ATLAS_URL: http://127.0.0.1:4174/kegg-pathway-atlas/
+          ATLAS_PATHWAY_ID: hsa04110
+          ATLAS_OUTPUT: dist/previews/hsa04110.png
+        run: |
+          set -euo pipefail
+          node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4174 --strictPort >/tmp/kegg-atlas-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl -fsS "$ATLAS_URL" >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/kegg-atlas-preview.log
+            exit 1
+          fi
+          node scripts/capture-pathway-preview.mjs
+
       - name: Upload the Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
