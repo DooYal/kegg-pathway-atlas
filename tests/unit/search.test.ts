@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import atlasJson from '../../src/generated/atlas.json';
-import { searchPathways } from '../../src/lib/search';
+import { matchingGeneSymbols, searchPathways } from '../../src/lib/search';
 import type { AtlasData } from '../../src/lib/types';
 
 const data = atlasJson as unknown as AtlasData;
@@ -38,6 +38,28 @@ describe('searchPathways', () => {
 
   it('finds pathways by a verified open-map ID', () => {
     expect(searchPathways(data, 'WP5473').some((pathway) => pathway.id === 'hsa04060')).toBe(true);
+  });
+
+  it('finds multiple reviewed pathways by an exact HGNC symbol', () => {
+    const results = searchPathways(data, 'tp53');
+    expect(results).toHaveLength(8);
+    expect(results[0]?.id).toBe('hsa04110');
+    expect(results.map((pathway) => pathway.id)).toContain('hsa04210');
+  });
+
+  it('finds the expected small set of pathways for CDK2', () => {
+    expect(searchPathways(data, 'CDK2').map((pathway) => pathway.id)).toEqual([
+      'hsa03030',
+      'hsa04110',
+      'hsa05222',
+    ]);
+  });
+
+  it('reports which open-map genes produced a hit', () => {
+    const cellCycle = data.pathways.find((pathway) => pathway.id === 'hsa04110');
+    if (!cellCycle) throw new Error('Missing hsa04110 fixture');
+    expect(matchingGeneSymbols(cellCycle, 'tp53')).toEqual(['TP53']);
+    expect(matchingGeneSymbols(cellCycle, 'not-a-gene')).toEqual([]);
   });
 
   it('returns an empty list for an empty or unknown query', () => {

@@ -5,6 +5,7 @@ export const SOURCE_URLS = {
   keggList: 'https://rest.kegg.jp/list/pathway/hsa',
   keggBrite: 'https://rest.kegg.jp/get/br:br08901/json',
   wikipathwaysInfo: 'https://www.wikipathways.org/json/getPathwayInfo.json',
+  wikipathwaysXrefs: 'https://www.wikipathways.org/json/findPathwaysByXref.json',
 } as const;
 
 export interface KeggPathway {
@@ -34,6 +35,7 @@ export interface RawSources {
   keggText: string;
   briteText: string;
   wpText: string;
+  wpXrefsText: string;
 }
 
 export function sha256(value: string): string {
@@ -124,6 +126,32 @@ export function parseWikipathwaysInfo(text: string): WikipathwaysPathway[] {
   return json.pathwayInfo.filter((row) => row.species === 'Homo sapiens');
 }
 
+/**
+ * Extract the HGNC gene symbols WikiPathways records for each human pathway.
+ * Only the explicit `hgnc.symbol:` xrefs are authoritative; free-text
+ * `datanodes` labels can describe complexes or carry display typos.
+ */
+export function parseWikipathwaysGeneSymbols(text: string): Map<string, string[]> {
+  const json = JSON.parse(text) as {
+    pathwayInfo?: Array<{ id: string; species: string; hgnc?: string }>;
+  };
+  if (!Array.isArray(json.pathwayInfo)) {
+    throw new Error('WikiPathways xrefs have no pathwayInfo array');
+  }
+  const byPathway = new Map<string, string[]>();
+  for (const row of json.pathwayInfo) {
+    if (row.species !== 'Homo sapiens' || !/^WP\d+$/.test(row.id)) continue;
+    const symbols = new Set<string>();
+    for (const match of (row.hgnc ?? '').matchAll(/hgnc\.symbol:([^,;\s]+)/g)) {
+      const symbol = match[1].trim();
+      if (symbol) symbols.add(symbol);
+    }
+    if (symbols.size) byPathway.set(row.id, [...symbols].sort());
+  }
+  if (byPathway.size === 0) throw new Error('WikiPathways xrefs contain no human HGNC symbols');
+  return byPathway;
+}
+
 export function parseCrosswalk(text: string): CrosswalkFile {
   const parsed = JSON.parse(text.replace(/^\uFEFF/, '')) as CrosswalkFile;
   if (!Array.isArray(parsed.entries)) throw new Error('Crosswalk file has no entries array');
@@ -172,12 +200,13 @@ export async function fetchText(url: string, attempts = 3): Promise<string> {
 }
 
 export async function fetchSources(): Promise<RawSources> {
-  const [keggText, briteText, wpText] = await Promise.all([
+  const [keggText, briteText, wpText, wpXrefsText] = await Promise.all([
     fetchText(SOURCE_URLS.keggList),
     fetchText(SOURCE_URLS.keggBrite),
     fetchText(SOURCE_URLS.wikipathwaysInfo),
+    fetchText(SOURCE_URLS.wikipathwaysXrefs),
   ]);
-  return { keggText, briteText, wpText };
+  return { keggText, briteText, wpText, wpXrefsText };
 }
 
 export function localDate(date = new Date()): string {

@@ -16,25 +16,29 @@
 - 点击扇区放大，点击通路或搜索 `hsa04010` 这样的 ID 高亮，其余扇区自动压暗。
 - 每个通路有可分享的 `#hsa04010` 链接、KEGG 官方英文名、中文显示名、分类路径和 KEGG 官方条目入口。
 - **40 条通路**映射到 **40 张**经过人工核对标题与范围的 WikiPathways CC0 开放图。可在站内放大、缩小、拖动查看，也可在 WikiPathways 官方查看器里做节点级交互；没有可靠对应的通路会明确说明，不用模糊匹配凑数。
+- **1,830 个 HGNC 基因符号**来自这 40 张 WikiPathways 开放图的 HGNC 注释，可以直接搜索，例如 `TP53`、`CDK2`。展开详情中的基因列表并点一个符号，也能查看含该基因的其他开放图通路；这些是开放图的基因注释，不是 KEGG 官方基因成员表。
 - 移动端、键盘搜索、完整 ID 索引、URL 后退/前进、无动画偏好和印刷级静态导出都可用。页面没有登录、追踪脚本或后端。
 
 ![选中一条通路并查看开放图谱](docs/screenshots/atlas-selected.png)
+
+![输入 TP53 查找包含该基因的已核验开放图通路](docs/screenshots/atlas-gene-search.png)
 
 ## English
 
 The atlas is fully bilingual. Use the **中文 / English** switch at the top right; the page remembers your choice and writes it to `?lang=en` so a shared link opens in the same language. The switch covers the interface, top-level and subcategory names, all 373 pathway display names, search, tooltips, dialogs, errors, ARIA copy, and the document title.
 
-Search accepts either language: try `hsa04010`, `MAPK`, `glycolysis`, `糖酵解`, or `细胞因子`. KEGG's official English name remains the canonical source field; Chinese names are editorial display translations. Diagrams still use WikiPathways' original titles. Deep links such as <https://dooyal.github.io/kegg-pathway-atlas/?lang=en#hsa04060> restore the selected pathway and language.
+Search accepts either language: try `hsa04010`, `MAPK`, `glycolysis`, `糖酵解`, or `细胞因子`. You can also search the HGNC symbols from the 40 reviewed open maps, such as `TP53` or `CDK2`, and select a gene in the map details to look for other mapped pathways. KEGG's official English name remains the canonical source field; Chinese names are editorial display translations. Deep links such as <https://dooyal.github.io/kegg-pathway-atlas/?lang=en#hsa04060> restore the selected pathway and language.
 
 ## 怎么用
 
 1. **切换语言**：右上角选“中文”或“English”。选择会记住，也会写进链接的 `?lang=` 参数；两种语言的名字都可以直接搜索。
-2. **搜索**：输入完整 ID、ID 片段或名称，例如 `hsa04010`、`04010`、`MAPK`、`glycolysis`、`糖酵解`。按 `/` 可直接跳到搜索框。
+2. **搜索**：输入完整 ID、ID 片段、名称或开放图中的基因符号，例如 `hsa04010`、`04010`、`MAPK`、`glycolysis`、`糖酵解`、`TP53`。按 `/` 可直接跳到搜索框。
 3. **选中**：在搜索结果中按 `↑` `↓` 和 `Enter`，或点击一条结果；也可以在图里点击通路扇区。
 4. **放大分类**：点击图上的分类扇区或下方六个图例按钮；点击中心的圆、左上角的“全部 / All”或“重置视图 / Reset view”回到全景。
 5. **查看开放图谱**：选中带映射的通路后，右侧会出现 WikiPathways 的本地 SVG 预览；点击预览打开站内查看器，可用按钮、拖动、`Ctrl/⌘ + 滚轮`、`+` / `−` / `0` 和方向键缩放、平移或复位。节点级信息仍到 WikiPathways 官方查看器继续看。
 6. **分享**：选中后复制地址，例如 <https://dooyal.github.io/kegg-pathway-atlas/#hsa04060> 或 <https://dooyal.github.io/kegg-pathway-atlas/?lang=en#hsa04060>。未知或已移除的 ID 会给出说明而不会白屏。
 7. **完整索引**：点击“全部索引 / Full index”查看按分类排列的全部 373 个 ID，支持筛选。
+8. **按基因查找**：选中一条有开放图的通路，展开“开放图中的基因”，点击基因符号就会把它设为搜索词，列出其他包含该符号的开放图通路。基因符号只覆盖有已核验开放图的通路，不是 KEGG 官方基因集。
 
 ## 数据的边界
 
@@ -43,7 +47,7 @@ Search accepts either language: try `hsa04010`, `MAPK`, `glycolysis`, `糖酵解
 - **索引层**：KEGG pathway 的 ID、官方英文名与分类。中文显示名是本站的编辑性译文，不是 KEGG 官方译名。KEGG 是 Kanehisa Laboratories 的数据库产品，名称和 ID 仅用于识别与链接；其[使用条款](https://www.kegg.jp/kegg/legal.html)仍然适用。
 - **开放图谱层**：来自 [WikiPathways](https://www.wikipathways.org/) 的 CC0 内容。其[条款](https://www.wikipathways.org/terms.html)允许再分发。它们是可能有用的替代模型，**不是** KEGG 原图的复刻，完整性与范围可能不同。
 
-本仓库**不包含** KEGG 的图、KGML、基因、反应或化合物条目，也不在浏览器实时请求 KEGG。页面与 KEGG、WikiPathways 都没有隶属或背书关系。逐项说明见 [NOTICE.md](NOTICE.md)。
+本仓库**不包含** KEGG 的图、KGML、基因、反应或化合物条目，也不在浏览器实时请求 KEGG。站内可搜索的基因符号只来自 40 张 WikiPathways 开放图的 HGNC 注释，不是 KEGG 官方基因集。页面与 KEGG、WikiPathways 都没有隶属或背书关系。逐项说明见 [NOTICE.md](NOTICE.md)。
 
 我们比较过 KEGG API 查看器、KEGGemUP、BioEMMA、kegg-map-kit 与 Escher/BiGG 资源；为什么没有直接部署它们、代码许可与图面许可的区别，记录在 [docs/source-selection.md](docs/source-selection.md)。
 
@@ -54,6 +58,7 @@ Search accepts either language: try `hsa04010`, `MAPK`, `glycolysis`, `糖酵解
 - 所有页面数据来自 `src/generated/atlas.json` 这一份冻结快照，不在运行时抓取数据库。
 - `data/open-pathway-crosswalk.json` 是唯一的 KEGG → WikiPathways 对应表。首版先用规范化标题找候选（忽略大小写、重音与标点），再人工浏览核对；`basis` 只有 `exact_title` 和 `reviewed_alias`。模糊相似度不会进入正式映射。
 - `data/zh-names.json` 是人工维护的中文显示名表，覆盖全部 373 条通路、6 个一级分类和 46 个二级分类；它不替换 KEGG / WikiPathways 的官方英文名称字段。
+- 开放图里的 `geneSymbols` 取自 WikiPathways `findPathwaysByXref.json` 的 `hgnc` 字段（`hgnc.symbol:*`）。只保留 `WP*` 的人类 HGNC 符号，不使用自由文本 `datanodes` 或错写到 HGNC 字段里的非符号 xref。基因只属于对应的开放图，不会自动把这个关系扩展成 KEGG 官方基因集。
 - 一个 KEGG 通路未来可以对应多个开放图；当前没有一对多条目。
 - 每张预览的 SHA-256 存在快照中。`npm run data:check` 会核对总数、分类、去重、ID 形状、预览文件与校验和。
 - 来源 URL、抓取日期与校验和都在 `src/generated/atlas.json` 的 `meta.sources`。
@@ -68,6 +73,7 @@ Search accepts either language: try `hsa04010`, `MAPK`, `glycolysis`, `糖酵解
 | 二级分类 | 46 |
 | 有经验证的开放图谱的通路 | 40 |
 | WikiPathways CC0 预览 | 40 |
+| 开放图中的 HGNC 基因符号（去重） | 1,830 |
 | 中文显示名 | 373 条通路 + 46 个子分类 |
 
 </details>

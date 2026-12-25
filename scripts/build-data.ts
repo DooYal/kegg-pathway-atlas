@@ -8,6 +8,7 @@ import {
   parseCrosswalk,
   parseKeggPathways,
   parseWikipathwaysInfo,
+  parseWikipathwaysGeneSymbols,
   parseZhNames,
   sha256,
   slugify,
@@ -76,6 +77,7 @@ async function main(): Promise<void> {
   const brite = parseBritePathways(sources.briteText);
   const humanWp = parseWikipathwaysInfo(sources.wpText);
   const wpById = new Map(humanWp.map((row) => [row.id, row]));
+  const wpGenes = parseWikipathwaysGeneSymbols(sources.wpXrefsText);
 
   const briteByCode = new Map(brite.map((row) => [row.code, row]));
   const missing = kegg.filter((row) => !briteByCode.has(row.code));
@@ -98,6 +100,9 @@ async function main(): Promise<void> {
       throw new Error(
         `Crosswalk references ${entry.wikipathwaysId}, which is not a current human WikiPathways entry`,
       );
+    }
+    if (!wpGenes.get(wpRow.id)?.length) {
+      throw new Error(`WikiPathways gene xrefs are missing HGNC symbols for ${wpRow.id}`);
     }
     if (!/^WP\d+$/.test(wpRow.id)) throw new Error(`Unexpected WikiPathways id ${wpRow.id}`);
     const pair = `${entry.keggId}:${entry.wikipathwaysId}`;
@@ -137,6 +142,7 @@ async function main(): Promise<void> {
       viewerUrl: `https://pathway-viewer.toolforge.org/?id=${wpRow.id}`,
       previewPath: `open-maps/${wpRow.id}.svg`,
       svgSha256: svgHashes.get(wpRow.id) ?? '',
+      geneSymbols: wpGenes.get(wpRow.id) ?? [],
     });
     openMapsByKegg.set(entry.keggId, sheet);
   }
@@ -245,6 +251,13 @@ async function main(): Promise<void> {
           sha256: sha256(sources.wpText),
           use: 'Human open-map titles, identifiers and revision dates for the reviewed crosswalk.',
         },
+        {
+          name: 'WikiPathways gene xrefs',
+          url: SOURCE_URLS.wikipathwaysXrefs,
+          retrievedAt,
+          sha256: sha256(sources.wpXrefsText),
+          use: 'HGNC gene symbols for the reviewed human WikiPathways maps only.',
+        },
       ],
     },
     categories,
@@ -260,9 +273,13 @@ async function main(): Promise<void> {
     }
   }
 
+  const uniqueGenes = new Set(
+    pathways.flatMap((pathway) => pathway.openMaps.flatMap((map) => map.geneSymbols)),
+  );
   console.log(
     `Wrote ${path.relative(ROOT, GENERATED)}: ${pathways.length} pathways, ${categories.length} categories, ` +
-      `${atlas.meta.counts.mappedPathways} mapped pathways, ${atlas.meta.counts.openMaps} open maps.`,
+      `${atlas.meta.counts.mappedPathways} mapped pathways, ${atlas.meta.counts.openMaps} open maps, ` +
+      `${uniqueGenes.size} HGNC gene symbols.`,
   );
 }
 

@@ -11,9 +11,29 @@ function compact(value: string): string {
   return fold(value).replace(/[^\p{L}\p{N}]+/gu, '');
 }
 
+export function geneSymbolsForPathway(pathway: Pathway): string[] {
+  return [...new Set(pathway.openMaps.flatMap((map) => map.geneSymbols))];
+}
+
+/** Gene symbols from the reviewed open maps that match the query tokens. */
+export function matchingGeneSymbols(pathway: Pathway, query: string): string[] {
+  const tokens = fold(query)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!tokens.length) return [];
+  return geneSymbolsForPathway(pathway)
+    .filter((symbol) => {
+      const folded = fold(symbol);
+      return tokens.every((token) => folded.includes(token));
+    })
+    .sort();
+}
+
 /**
- * Rank by exact IDs first, then prefixes, then free-text matches.
- * The ranking is deterministic so keyboard results never reshuffle between renders.
+ * Rank by exact IDs, exact HGNC symbols, prefixes, then free-text matches.
+ * Gene matches come only from reviewed open maps. The ranking is deterministic
+ * so keyboard results never reshuffle between renders.
  */
 export function searchPathways(data: AtlasData, query: string): Pathway[] {
   const q = fold(query).trim();
@@ -39,18 +59,21 @@ export function searchPathways(data: AtlasData, query: string): Pathway[] {
     const nameZh = fold(pathway.nameZh);
     const category = categories.get(pathway.categoryId);
     const subcategory = category?.subcategories.get(pathway.subcategoryId);
+    const genes = geneSymbolsForPathway(pathway).map(fold);
     const haystack = `${id} ${name} ${nameZh} ${category?.categoryName ?? ''} ${
       category?.categoryNameZh ?? ''
     } ${subcategory?.name ?? ''} ${subcategory?.nameZh ?? ''
-    } ${pathway.openMaps.map((map) => `${map.id} ${map.title}`).join(' ')}`.toLowerCase();
+    } ${pathway.openMaps.map((map) => `${map.id} ${map.title}`).join(' ')} ${genes.join(' ')}`.toLowerCase();
     if (!tokens.every((token) => haystack.includes(token))) return [];
+    const exactGene = genes.includes(q);
+    const genePrefix = q.length >= 2 && genes.some((symbol) => symbol.startsWith(q));
     let score = 10;
     if (id === q || compact(pathway.id) === qCompact) score = 1000;
+    else if (exactGene) score = 900;
     else if (id.startsWith(q) || compact(pathway.id).startsWith(qCompact)) score = 800;
-    else if (name.startsWith(q)) score = 600;
-    else if (name.includes(q)) score = 400;
-    else if (nameZh.startsWith(q)) score = 600;
-    else if (nameZh.includes(q)) score = 400;
+    else if (name.startsWith(q) || nameZh.startsWith(q)) score = 600;
+    else if (genePrefix) score = 550;
+    else if (name.includes(q) || nameZh.includes(q)) score = 400;
     else if (qCompact && compact(pathway.name).includes(qCompact)) score = 350;
     else if (qCompact && compact(pathway.nameZh).includes(qCompact)) score = 350;
     else if (pathway.openMaps.some((map) => fold(map.id) === q || fold(map.title).includes(q))) {

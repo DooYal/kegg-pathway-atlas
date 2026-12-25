@@ -47,6 +47,11 @@ The SVGs' current sources, pathway revisions, and SHA-256 checksums are in
 `src/generated/atlas.json`; the reviewed crosswalk is
 `data/open-pathway-crosswalk.json`.
 
+The `geneSymbols` attached to those reviewed open maps are HGNC symbols parsed
+from WikiPathways' `findPathwaysByXref.json` (`hgnc.symbol:*`), also CC0.
+They describe genes recorded by the WikiPathways open map, not KEGG's official
+gene membership; no KEGG gene–pathway links are used.
+
 ## Sources in this snapshot
 
 | Source | URL | Use |
@@ -54,6 +59,7 @@ The SVGs' current sources, pathway revisions, and SHA-256 checksums are in
 | KEGG PATHWAY human list | <https://rest.kegg.jp/list/pathway/hsa> | IDs and official names |
 | KEGG BRITE br08901 | <https://rest.kegg.jp/get/br:br08901/json> | Official category and subcategory names |
 | WikiPathways pathway metadata | <https://www.wikipathways.org/json/getPathwayInfo.json> | Human open-map titles, IDs, and revisions |
+| WikiPathways gene xrefs | <https://www.wikipathways.org/json/findPathwaysByXref.json> | HGNC gene symbols for the reviewed open maps only |
 
 The exact retrieval timestamp and checksums for this snapshot are in the
 generated atlas metadata. That metadata is the authoritative record if the live

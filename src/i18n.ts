@@ -23,14 +23,17 @@ const zh = {
   statSnapshotUnit: '数据快照',
   explorerHeading: '交互式通路全景图',
   searchLabel: '搜索通路',
-  searchPlaceholder: '输入 hsa04010 或通路名称',
+  searchPlaceholder: '输入 hsa04010、通路名或 TP53',
   searchClearAria: '清空搜索',
-  searchHint: '也可以输入名称，例如 “MAPK” 或 “glycolysis”；中文名也可以，如 “糖酵解”',
+  searchHint:
+    '也可以输入名称，或开放图里的基因符号（如 TP53、CDK2）；中文名也可以，如 “糖酵解”',
   searchResultsAria: '搜索匹配的通路',
   searchNoMatches: '没有匹配“{query}”',
-  searchEmptyHint: '试试完整 ID，如 hsa04010，或英文、中文名称片段。',
+  searchEmptyHint:
+    '试试完整 ID，如 hsa04010，或英文、中文名称片段。基因符号只覆盖已核验的开放图。',
   searchStatus: '{count} 条匹配 · ↑↓ 选择 · Enter 打开',
   searchResultOpenMap: ' · 开放图谱',
+  searchResultGeneMatch: '基因匹配 {genes}',
   openIndex: '全部索引',
   resetView: '重置视图',
   chartTitle: '人类 KEGG 通路层次关系图',
@@ -76,6 +79,10 @@ const zh = {
   mapFooterHtml:
     '<span class="license-mark">CC0</span> WikiPathways 内容可再分发；这不是 KEGG 原图。需要节点级信息或 WikiPathways 原生交互时，请打开 WikiPathways。',
   mapSourceLink: '在 WikiPathways 查看 ↗',
+  geneListSummary: '开放图中的基因 · {count}',
+  geneListNote:
+    '基因符号来自 WikiPathways 开放图的 HGNC 注释，不是 KEGG 官方基因集。点击一个基因可查找其他含它的开放图通路。',
+  geneSearchAria: '用基因 {gene} 搜索开放图谱',
   sourcesKicker: 'METHODS / 数据与方法',
   sourcesTitle: '这张图是怎么来的',
   sourcesSub: '数据快照、映射规则和再分发边界。',
@@ -158,6 +165,7 @@ const zh = {
   sourceUseKegg: '仅取通路 ID 与官方英文名。',
   sourceUseBrite: '仅取官方分类（一级与二级分类名称）。',
   sourceUseWp: '取通路标题、ID 与修订日期，供人工复核的对应表。',
+  sourceUseWpGenes: '仅取已核验开放图的 HGNC 基因符号。',
   sourcesLicenceHeading: '许可证',
   sourcesLicenceKegg:
     'KEGG 的名称与 ID 在索引与识别用途下引用，KEGG 的<a href="https://www.kegg.jp/kegg/legal.html" target="_blank" rel="noopener noreferrer">使用条款</a>仍适用于 KEGG。',
@@ -187,14 +195,17 @@ const en: Record<MessageKey, string> = {
   statSnapshotUnit: 'snapshot',
   explorerHeading: 'Interactive pathway atlas',
   searchLabel: 'Search pathways',
-  searchPlaceholder: 'Try hsa04010 or a pathway name',
+  searchPlaceholder: 'Try hsa04010, a pathway, or TP53',
   searchClearAria: 'Clear search',
-  searchHint: 'Chinese names work too—try “糖酵解”, or type “MAPK” or “glycolysis”',
+  searchHint:
+    'Names work too—try “MAPK” or “glycolysis”. In open maps you can also search gene symbols such as TP53 or CDK2.',
   searchResultsAria: 'Matching pathways',
   searchNoMatches: 'No matches for “{query}”',
-  searchEmptyHint: 'Try a complete ID such as hsa04010, or part of an English or Chinese name.',
+  searchEmptyHint:
+    'Try a complete ID such as hsa04010, or part of an English or Chinese name. Gene symbols cover only reviewed open maps.',
   searchStatus: '{count} matches · ↑↓ to choose · Enter to open',
   searchResultOpenMap: ' · open map',
+  searchResultGeneMatch: 'gene match {genes}',
   openIndex: 'Full index',
   resetView: 'Reset view',
   chartTitle: 'Human KEGG pathway hierarchy',
@@ -240,6 +251,10 @@ const en: Record<MessageKey, string> = {
   mapFooterHtml:
     '<span class="license-mark">CC0</span> WikiPathways content may be redistributed; this is not a KEGG map. For node-level information or native WikiPathways interaction, open the original viewer.',
   mapSourceLink: 'View on WikiPathways ↗',
+  geneListSummary: 'Genes in this open map · {count}',
+  geneListNote:
+    'Gene symbols come from the HGNC annotations in the WikiPathways map, not from KEGG’s official gene set. Select a gene to find other mapped pathways that contain it.',
+  geneSearchAria: 'Search open maps for gene {gene}',
   sourcesKicker: 'METHODS / data & methods',
   sourcesTitle: 'How this map was made',
   sourcesSub: 'Snapshot, matching rules, and redistribution boundaries.',
@@ -322,6 +337,7 @@ const en: Record<MessageKey, string> = {
   sourceUseKegg: 'Pathway identifiers and official English names only.',
   sourceUseBrite: 'Official pathway classification (category and subcategory names).',
   sourceUseWp: 'Pathway titles, identifiers, and revision dates used by the reviewed crosswalk.',
+  sourceUseWpGenes: 'HGNC symbols for the reviewed open maps only.',
   sourcesLicenceHeading: 'Licences',
   sourcesLicenceKegg:
     'KEGG names and identifiers are cited for indexing and identification. The <a href="https://www.kegg.jp/kegg/legal.html" target="_blank" rel="noopener noreferrer">KEGG terms</a> still apply.',

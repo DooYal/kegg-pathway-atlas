@@ -1,6 +1,6 @@
 import './style.css';
 import atlasJson from './generated/atlas.json';
-import { searchPathways } from './lib/search';
+import { matchingGeneSymbols, searchPathways } from './lib/search';
 import { hashForPathway, parsePathwayHash } from './lib/hash-state';
 import { CATEGORY_COLORS, createSunburst, type SunburstController } from './ui/sunburst';
 import { createMapViewer, type MapViewerController } from './ui/map-viewer';
@@ -395,6 +395,26 @@ function renderDetail(pathway: Pathway): void {
                 </a>
               </div>
             </div>
+            ${
+              map.geneSymbols.length
+                ? `<details class="gene-index">
+                    <summary>${escapeHtml(t('geneListSummary', { count: map.geneSymbols.length }))}</summary>
+                    <p class="gene-index__note">${escapeHtml(t('geneListNote'))}</p>
+                    <div class="gene-chips">
+                      ${map.geneSymbols
+                        .map(
+                          (gene) => `<button
+                            class="gene-chip"
+                            type="button"
+                            data-gene-query="${escapeHtml(gene)}"
+                            aria-label="${escapeHtml(t('geneSearchAria', { gene }))}"
+                          >${escapeHtml(gene)}</button>`,
+                        )
+                        .join('')}
+                    </div>
+                  </details>`
+                : ''
+            }
           </article>`,
         )
         .join('')}</div>`
@@ -555,6 +575,14 @@ function renderSearchResults(results: Pathway[], query: string): void {
       .map((pathway) => {
         const category = categoryById.get(pathway.categoryId);
         const names = pathwayNames(pathway);
+        const matchedGenes = matchingGeneSymbols(pathway, query);
+        const geneLabel = matchedGenes.length
+          ? t('searchResultGeneMatch', {
+              genes: `${matchedGenes.slice(0, 3).join(', ')}${
+                matchedGenes.length > 3 ? ` +${matchedGenes.length - 3}` : ''
+              }`,
+            })
+          : '';
         return `<li
           class="search-result"
           id="search-option-${escapeHtml(pathway.id)}"
@@ -570,6 +598,7 @@ function renderSearchResults(results: Pathway[], query: string): void {
             <span class="search-result__alt" lang="${alternateLang()}">${escapeHtml(
               names.secondary,
             )}</span>
+            ${geneLabel ? `<span class="search-result__gene">${escapeHtml(geneLabel)}</span>` : ''}
           </span>
           <span class="search-result__meta">${escapeHtml(
             category ? categoryNames(category).primary : '',
@@ -777,6 +806,14 @@ function setupDetailActions(): void {
       if (match) showMapDialog(match.map);
       return;
     }
+    const gene = target.closest<HTMLElement>('[data-gene-query]');
+    if (gene?.dataset.geneQuery) {
+      searchInput.value = gene.dataset.geneQuery;
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      searchInput.focus({ preventScroll: true });
+      searchInput.scrollIntoView({ block: 'center' });
+      return;
+    }
     const copy = target.closest<HTMLButtonElement>('[data-action="copy-link"]');
     if (copy) {
       const finish = (ok: boolean) => {
@@ -800,6 +837,7 @@ function setupDetailActions(): void {
 function sourceUseText(sourceUrl: string): string {
   if (sourceUrl.includes('list/pathway/hsa')) return t('sourceUseKegg');
   if (sourceUrl.includes('br:br08901')) return t('sourceUseBrite');
+  if (sourceUrl.includes('findPathwaysByXref')) return t('sourceUseWpGenes');
   if (sourceUrl.includes('wikipathways')) return t('sourceUseWp');
   return '';
 }

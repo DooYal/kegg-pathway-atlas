@@ -6,6 +6,7 @@ export interface OpenMap {
   viewerUrl: string;
   previewPath: string;
   svgSha256: string;
+  geneSymbols: string[];
 }
 
 export interface Pathway {

@@ -22,6 +22,20 @@ export function validateAtlasData(data: AtlasData): string[] {
       if (!/^WP\d+$/.test(map.id)) errors.push(`Bad WikiPathways id: ${map.id}`);
       if (!map.title.trim()) errors.push(`Blank WikiPathways title: ${map.id}`);
       if (!map.previewPath.endsWith(`/${map.id}.svg`)) errors.push(`Bad preview path: ${map.id}`);
+      if (!Array.isArray(map.geneSymbols) || map.geneSymbols.length === 0) {
+        errors.push(`Open map has no HGNC gene symbols: ${map.id}`);
+      } else {
+        const uniqueGenes = new Set(map.geneSymbols);
+        if (uniqueGenes.size !== map.geneSymbols.length) {
+          errors.push(`Duplicate gene symbol on open map: ${map.id}`);
+        }
+        if (map.geneSymbols.some((symbol) => !symbol.trim() || /\s/.test(symbol))) {
+          errors.push(`Invalid gene symbol on open map: ${map.id}`);
+        }
+        if (map.geneSymbols.some((symbol, index) => index > 0 && map.geneSymbols[index - 1] > symbol)) {
+          errors.push(`Unsorted gene symbols on open map: ${map.id}`);
+        }
+      }
       if (openMapIds.has(map.id)) errors.push(`Open map shown twice: ${map.id}`);
       openMapIds.add(map.id);
     }

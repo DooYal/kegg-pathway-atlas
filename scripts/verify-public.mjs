@@ -136,9 +136,34 @@ check(
   'Unknown hash explains the problem',
 );
 
+await page.goto('about:blank');
+const geneLinked = await page.goto(`${base}?lang=zh#hsa04110`, { waitUntil: 'networkidle' });
+check(geneLinked?.status() === 200, 'Gene preview deep link responds with 200');
+await page.waitForFunction(
+  () => document.querySelector('#detail-content h2')?.textContent === '细胞周期',
+);
+check(
+  (await page.locator('#detail-content .gene-index summary').first().textContent())?.includes('120'),
+  'The reviewed Cell cycle map exposes its 120 HGNC gene symbols',
+);
+await page.locator('#pathway-search').fill('tp53');
+await page.locator('.search-result').first().waitFor();
+check((await page.locator('.search-result').count()) === 8, 'TP53 finds eight reviewed pathways');
+check(
+  (await page.locator('.search-result').first().textContent())?.includes('hsa04110') &&
+    (await page.locator('.search-result').first().textContent())?.includes('基因匹配 TP53'),
+  'TP53 marks the Cell cycle pathway as a gene match',
+);
+await page.locator('#pathway-search').fill('cdk2');
+await page.waitForFunction(() => document.querySelectorAll('.search-result').length === 3);
+check(
+  (await page.locator('.search-result').first().textContent())?.includes('基因匹配 CDK2'),
+  'CDK2 finds its three reviewed pathways',
+);
+
 check(external.length === 0, `No third-party requests on initial load: ${external.join(', ')}`);
 check(errors.length === 0, `No browser errors: ${errors.join(' | ')}`);
 await browser.close();
 console.log(
-  'Public bilingual atlas OK: 200, 373 slices, #hsa04060 selection, Chinese and English switch, CC0 preview with zoom/reset, unknown-hash message, no external requests.',
+  'Public bilingual atlas OK: 200, 373 slices, #hsa04060 selection, Chinese and English switch, CC0 preview with zoom/reset, TP53/CDK2 gene search, unknown-hash message, no external requests.',
 );

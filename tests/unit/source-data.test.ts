@@ -3,6 +3,7 @@ import {
   normalizeTitle,
   parseBritePathways,
   parseKeggPathways,
+  parseWikipathwaysGeneSymbols,
   sha256,
   slugify,
 } from '../../scripts/source-data';
@@ -63,5 +64,22 @@ describe('source parsing', () => {
     expect(sha256('atlas')).toHaveLength(64);
     expect(sha256('atlas')).not.toBe(sha256('Atlas'));
   });
-});
 
+  it('extracts only explicit human HGNC symbols from WikiPathways xrefs', () => {
+    const genes = parseWikipathwaysGeneSymbols(
+      JSON.stringify({
+        pathwayInfo: [
+          {
+            id: 'WP179',
+            species: 'Homo sapiens',
+            hgnc: 'hgnc.symbol:TP53, hgnc.symbol:CDK2, ncbigene:5580, hgnc.symbol:TP53',
+          },
+          { id: 'WP1', species: 'Mus musculus', hgnc: 'hgnc.symbol:Trp53' },
+        ],
+      }),
+    );
+    expect(genes.get('WP179')).toEqual(['CDK2', 'TP53']);
+    expect(genes.has('WP1')).toBe(false);
+    expect(() => parseWikipathwaysGeneSymbols(JSON.stringify({ pathwayInfo: [] }))).toThrow();
+  });
+});

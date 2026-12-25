@@ -64,6 +64,30 @@ test('searching an ID selects, highlights, updates the URL and survives reload',
   expect(errors).toEqual([]);
 });
 
+test('a gene symbol finds reviewed pathways and exposes the matching genes', async ({ page }) => {
+  const errors = capturePageErrors(page);
+  await page.goto('/');
+  await page.locator('#pathway-search').fill('tp53');
+  await expect(page.locator('.search-result')).toHaveCount(8);
+  await expect(page.locator('.search-result').first()).toContainText('hsa04110');
+  await expect(page.locator('.search-result').first()).toContainText('基因匹配 TP53');
+  await page.locator('#pathway-search').press('Enter');
+  await expect(page.locator('#detail-content h2')).toHaveText('细胞周期');
+
+  const genes = page.locator('#detail-content .gene-index').first();
+  await expect(genes.locator('summary')).toContainText('开放图中的基因 · 120');
+  await genes.locator('summary').click();
+  await expect(genes.locator('[data-gene-query="TP53"]')).toBeVisible();
+  await expect(genes.locator('[data-gene-query="CDK2"]')).toBeVisible();
+  await genes.locator('[data-gene-query="CDK2"]').click();
+
+  await expect(page.locator('#pathway-search')).toHaveValue('CDK2');
+  await expect(page.locator('#pathway-search')).toBeFocused();
+  await expect(page.locator('.search-result')).toHaveCount(3);
+  await expect(page.locator('.search-result').first()).toContainText('基因匹配 CDK2');
+  expect(errors).toEqual([]);
+});
+
 test('history moves between selected pathways and Escape clears the selection', async ({ page }) => {
   await page.goto('/');
   await selectBySearch(page, 'hsa04010', 'MAPK 信号通路');
@@ -294,6 +318,9 @@ test('slash focuses search and arrow keys choose a result', async ({ page }) => 
   await page.keyboard.type('mapk');
   await expect(page.locator('.search-result').first()).toBeVisible();
   await page.keyboard.press('ArrowDown');
+  await expect(page.locator('.search-result').nth(1)).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowUp');
+  await expect(page.locator('.search-result').first()).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Enter');
   await expect(page.locator('#detail-content h2')).toHaveText('MAPK 信号通路');
   await expect(page).toHaveURL(/#hsa04010$/);
@@ -388,6 +415,17 @@ test('the page has no serious or critical automated accessibility violations', a
   expect(
     selected.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? '')),
     JSON.stringify(selected.violations, null, 2),
+  ).toEqual([]);
+
+  await page.locator('#detail-content .gene-index summary').first().click();
+  const expandedGenes = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    expandedGenes.violations.filter((violation) =>
+      ['serious', 'critical'].includes(violation.impact ?? ''),
+    ),
+    JSON.stringify(expandedGenes.violations, null, 2),
   ).toEqual([]);
 
   await page.locator('.map-preview-button').click();

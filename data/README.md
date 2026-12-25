@@ -22,6 +22,12 @@ Reviewing a candidate means checking:
 4. If a figure is accepted, the page's `open-map` section actually opens and
    the WikiPathways viewer URL resolves.
 
+For each accepted WikiPathways map, `scripts/build-data.ts` also stores the
+`hgnc` symbols from `findPathwaysByXref.json` as `geneSymbols` on that map.
+Only explicit `hgnc.symbol:*` values are used; free-text `datanodes` labels and
+other xrefs are ignored. These are WikiPathways' HGNC annotations, not KEGG's
+official gene membership, and are available only for the 40 reviewed open maps.
+
 Reviewers should reject candidates that are only related (for example
 ancestor-descendant or same-gene-overlap maps) and record why in the issue or
 pull request. Fuzzy similarity, shared gene fraction, and language-model

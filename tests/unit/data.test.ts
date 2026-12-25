@@ -53,4 +53,24 @@ describe('frozen atlas snapshot', () => {
     expect(mapped.every((map) => map.svgSha256.length === 64)).toBe(true);
     expect(mapped.every((map) => map.viewerUrl.includes('pathway-viewer.toolforge.org'))).toBe(true);
   });
+
+  it('stores sorted HGNC symbols for every reviewed open map', () => {
+    const maps = data.pathways.flatMap((pathway) => pathway.openMaps);
+    expect(maps.every((map) => map.geneSymbols.length > 0)).toBe(true);
+    expect(
+      maps.every((map) =>
+        map.geneSymbols.every(
+          (symbol, index) => index === 0 || map.geneSymbols[index - 1] < symbol,
+        ),
+      ),
+    ).toBe(true);
+    const cellCycle = data.pathways.find((pathway) => pathway.id === 'hsa04110')?.openMaps[0];
+    const cytokine = data.pathways.find((pathway) => pathway.id === 'hsa04060')?.openMaps[0];
+    expect(cellCycle?.geneSymbols).toHaveLength(120);
+    expect(cellCycle?.geneSymbols).toContain('TP53');
+    expect(cytokine?.geneSymbols).toContain('IL6');
+    const unique = new Set(maps.flatMap((map) => map.geneSymbols));
+    expect(unique.size).toBe(1830);
+    expect(unique.has('ncbigene:5580')).toBe(false);
+  });
 });

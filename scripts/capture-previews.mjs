@@ -18,6 +18,13 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.screenshot({ path: `${output}/atlas-overview.png`, fullPage: true });
 await page.locator('#chart-stage').screenshot({ path: `${output}/atlas-chart.png` });
 
+await page.locator('#pathway-search').fill('TP53');
+await page.locator('.search-result').first().waitFor();
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(250);
+await page.screenshot({ path: `${output}/atlas-gene-search.png` });
+await page.locator('#pathway-search').fill('');
+
 await page.goto(`${base}#hsa04060`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(950);
 await page.evaluate(() => window.scrollTo(0, 0));
