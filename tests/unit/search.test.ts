@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import atlasJson from '../../src/generated/atlas.json';
+import { searchPathways } from '../../src/lib/search';
+import type { AtlasData } from '../../src/lib/types';
+
+const data = atlasJson as unknown as AtlasData;
+
+describe('searchPathways', () => {
+  it('puts an exact ID first', () => {
+    const results = searchPathways(data, 'hsa04010');
+    expect(results[0]?.id).toBe('hsa04010');
+    expect(results[0]?.name).toBe('MAPK signaling pathway');
+  });
+
+  it('finds a pathway by an English name fragment', () => {
+    const results = searchPathways(data, 'glycolysis');
+    expect(results.some((pathway) => pathway.id === 'hsa00010')).toBe(true);
+  });
+
+  it('accepts short ID fragments and case-insensitive names', () => {
+    expect(searchPathways(data, '04010')[0]?.id).toBe('hsa04010');
+    expect(searchPathways(data, 'mApK')[0]?.id).toBe('hsa04010');
+  });
+
+  it('can search across Chinese category names', () => {
+    const results = searchPathways(data, '代谢');
+    expect(results.length).toBeGreaterThan(50);
+    expect(results.every((pathway) => pathway.categoryId === 'metabolism')).toBe(true);
+  });
+
+  it('finds pathways by a verified open-map ID', () => {
+    expect(searchPathways(data, 'WP5473').some((pathway) => pathway.id === 'hsa04060')).toBe(true);
+  });
+
+  it('returns an empty list for an empty or unknown query', () => {
+    expect(searchPathways(data, '   ')).toEqual([]);
+    expect(searchPathways(data, 'definitely not a pathway')).toEqual([]);
+  });
+
+  it('returns every match without duplicates', () => {
+    const results = searchPathways(data, 'human');
+    expect(new Set(results.map((pathway) => pathway.id)).size).toBe(results.length);
+  });
+});
+

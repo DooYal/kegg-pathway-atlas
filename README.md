@@ -1,0 +1,142 @@
+# 人类通路图谱 · Human KEGG Pathway Atlas
+
+把人类 KEGG pathway 的 ID、名称和官方分类收进一张可放大的层次图。点一个扇区或搜索一个 ID，就能高亮那条通路、看到它所在的脉络；有经过人工核验的开放替代图谱时，还可以继续读图。
+
+**在线使用：<https://dooyal.github.io/kegg-pathway-atlas/>**
+
+![桌面版全景图](docs/screenshots/atlas-overview.png)
+
+## 它是什么
+
+- 一张包含全部 **373 条人类 KEGG pathway** 的径向层次图（2026-12-25 快照）。
+- **6 个一级分类、46 个二级分类**；从内到外依次是分类、子分类、通路。
+- 点击扇区放大，点击通路或搜索 `hsa04010` 这样的 ID 高亮，其余扇区自动压暗。
+- 每个通路有可分享的 `#hsa04010` 链接、官方名称、分类路径和 KEGG 官方条目入口。
+- **40 条通路**映射到 **40 张**经过人工核对标题与范围的 WikiPathways CC0 开放图。可在站内看预览，也可在 WikiPathways 官方查看器里交互查看；没有可靠对应的通路会明确说明，不用模糊匹配凑数。
+- 移动端、键盘搜索、完整 ID 索引、URL 后退/前进、无动画偏好和印刷级静态导出都可用。页面没有登录、追踪脚本或后端。
+
+![选中一条通路并查看开放图谱](docs/screenshots/atlas-selected.png)
+
+## 怎么用
+
+1. **搜索**：输入完整 ID、ID 片段或名称，例如 `hsa04010`、`04010`、`MAPK`、`glycolysis`。按 `/` 可直接跳到搜索框。
+2. **选中**：在搜索结果中按 `↑` `↓` 和 `Enter`，或点击一条结果；也可以在图里点击通路扇区。
+3. **放大分类**：点击图上的分类扇区或下方六个图例按钮；点击中心的圆、左上角的“全部”或“重置视图”回到全景。
+4. **查看开放图谱**：选中带映射的通路后，右侧会出现 WikiPathways 的本地 SVG 预览；点击预览打开可滚动、可切换实际大小的大图，或到 WikiPathways 官方查看器继续交互。
+5. **分享**：选中后复制地址，例如 <https://dooyal.github.io/kegg-pathway-atlas/#hsa04060>。未知或已移除的 ID 会给出说明而不会白屏。
+6. **完整索引**：点击“全部索引”查看按分类排列的全部 373 个 ID，支持筛选。
+
+## 数据的边界
+
+这个站有两个不同的层次：
+
+- **索引层**：KEGG pathway 的 ID、英文名称与分类。KEGG 是 Kanehisa Laboratories 的数据库产品，名称和 ID 仅用于识别与链接；其[使用条款](https://www.kegg.jp/kegg/legal.html)仍然适用。
+- **开放图谱层**：来自 [WikiPathways](https://www.wikipathways.org/) 的 CC0 内容。其[条款](https://www.wikipathways.org/terms.html)允许再分发。它们是可能有用的替代模型，**不是** KEGG 原图的复刻，完整性与范围可能不同。
+
+本仓库**不包含** KEGG 的图、KGML、基因、反应或化合物条目，也不在浏览器实时请求 KEGG。页面与 KEGG、WikiPathways 都没有隶属或背书关系。逐项说明见 [NOTICE.md](NOTICE.md)。
+
+### 数据快照与核验
+
+- 所有页面数据来自 `src/generated/atlas.json` 这一份冻结快照，不在运行时抓取数据库。
+- `data/open-pathway-crosswalk.json` 是唯一的 KEGG → WikiPathways 对应表。首版先用规范化标题找候选（忽略大小写、重音与标点），再人工浏览核对；`basis` 只有 `exact_title` 和 `reviewed_alias`。模糊相似度不会进入正式映射。
+- 一个 KEGG 通路未来可以对应多个开放图；当前没有一对多条目。
+- 每张预览的 SHA-256 存在快照中。`npm run data:check` 会核对总数、分类、去重、ID 形状、预览文件与校验和。
+- 来源 URL、抓取日期与校验和都在 `src/generated/atlas.json` 的 `meta.sources`。
+
+<details>
+<summary>当前快照数字</summary>
+
+| 项目 | 数量 |
+| --- | ---: |
+| 人类 KEGG pathway | 373 |
+| 一级分类 | 6 |
+| 二级分类 | 46 |
+| 有经验证的开放图谱的通路 | 40 |
+| WikiPathways CC0 预览 | 40 |
+
+</details>
+
+## 本地运行
+
+需要 Node.js 22 或更新版本（本项目用 Node 24 构建）。
+
+```bash
+npm ci
+npm run dev
+# http://127.0.0.1:5173/kegg-pathway-atlas/
+
+npm run data:check
+npm test
+npm run typecheck
+npm run build
+npm run preview
+```
+
+浏览器测试：
+
+```bash
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
+
+也可只跑一个引擎：`npx playwright test --project=chromium`。End-to-end 测试覆盖搜索、键盘、深链接、历史、索引、开放图谱弹层、移动视口、减弱动画，以及 Chromium 下的 axe 严重/严重级以上问题为零。
+
+本机在 Windows 上运行 Playwright 的 WebKit 需要额外的系统 DLL；默认的本地命令在 Windows 上跳过 WebKit，在 Linux CI 中则运行 Chromium、Firefox、WebKit 三套。若本机已具备 WebKit 依赖，可用 `ATLAS_TEST_WEBKIT=1 npm run test:e2e` 强制包含。
+
+### 截图 / README 预览
+
+截图是 `docs/screenshots/` 下的真实站点截图。重新截取时先在一个终端运行 `npm run dev -- --host 127.0.0.1 --port 4174 --strictPort`，再运行：
+
+```bash
+ATLAS_URL=http://127.0.0.1:4174/kegg-pathway-atlas/ node scripts/capture-previews.mjs
+```
+
+## 更新数据
+
+数据更新是显式步骤，不是 CI 自动写回：
+
+```bash
+npm run data:candidates   # 只读打印当前标题正则化后的同名候选，供人工审阅
+# 按需修改 data/open-pathway-crosswalk.json；拒绝/接受都给出理由
+npm run data:refresh      # 重新抓取三个来源和已批准映射的 CC0 SVG
+npm run data:check
+npm test
+npm run build
+```
+
+刷新会重写 `src/generated/atlas.json` 与 `public/open-maps/*.svg`。如果 KEGG 新条目在 BRITE 分类里找不到、映射引用了不存在的 WikiPathways ID，或有 SVG 下载不完整，构建会失败，不能静默丢条目。更新后请人工看一次 `git diff`，尤其是映射和快照日期。
+
+如果要增加开放图谱对应：
+
+1. 在 `data/open-pathway-crosswalk.json` 加入 KEGG ID、WikiPathways ID 和依据；
+2. 至少核对物种（只接受人源）、标题与范围，并查看图或描述确认不是只是词面相似；
+3. 运行 `npm run data:refresh && npm run data:check`，确认新预览与校验和一致；
+4. 在页面里搜索那条通路，实际打开预览与官方交互链接。
+
+## 发布
+
+仓库：<https://github.com/DooYal/kegg-pathway-atlas>。每 push 到 `main`，[.github/workflows/deploy.yml](.github/workflows/deploy.yml) 会先做数据校验、类型检查、单元测试、三浏览器 E2E 与可访问性测试，再构建并通过 GitHub Pages 发布。仓库 Settings → Pages 的 Source 需设为 **GitHub Actions**。
+
+站点是纯静态的 Vite 构建，`base` 固定为 `/kegg-pathway-atlas/`。因为使用 hash 状态，不需要服务端重写规则。
+
+## 项目结构
+
+```text
+data/open-pathway-crosswalk.json   人工审阅的 KEGG → WikiPathways 对应
+data/                             快照与审阅说明
+scripts/build-data.ts             抓取来源、生成快照、下载 CC0 预览
+scripts/validate-data.ts          快照与预览完整性校验
+scripts/propose-crosswalk.ts      只读候选生成器
+src/generated/atlas.json          冻结并提交的页面数据
+src/lib/                          纯函数：搜索、hash 状态、层次、校验
+src/ui/sunburst.ts                D3 层次图与缩放交互
+src/main.ts                       页面状态、路由和可访问控件
+src/style.css                     视觉与响应式布局
+public/open-maps/                 WikiPathways CC0 SVG 预览
+tests/unit/                       Vitest
+tests/e2e/                        Playwright + axe
+```
+
+## 许可
+
+站点代码以 [MIT](LICENSE) 发布。KEGG 与 WikiPathways 的内容各有自己的许可和归属，详见 [NOTICE.md](NOTICE.md)。发现映射错误、预览失效或无障碍问题，欢迎在 [Issues](https://github.com/DooYal/kegg-pathway-atlas/issues) 提出。

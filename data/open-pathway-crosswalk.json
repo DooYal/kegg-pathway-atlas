@@ -1,0 +1,245 @@
+﻿{
+    "reviewedAt":  "2026-12-25",
+    "entries":  [
+                    {
+                        "keggId":  "hsa01232",
+                        "wikipathwaysId":  "WP404",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00190",
+                        "wikipathwaysId":  "WP623",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00061",
+                        "wikipathwaysId":  "WP357",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00100",
+                        "wikipathwaysId":  "WP496",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00230",
+                        "wikipathwaysId":  "WP4792",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00240",
+                        "wikipathwaysId":  "WP4022",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00380",
+                        "wikipathwaysId":  "WP465",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00480",
+                        "wikipathwaysId":  "WP100",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00510",
+                        "wikipathwaysId":  "WP5153",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00531",
+                        "wikipathwaysId":  "WP4815",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa00830",
+                        "wikipathwaysId":  "WP5188",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa03030",
+                        "wikipathwaysId":  "WP466",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa03410",
+                        "wikipathwaysId":  "WP4752",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa03420",
+                        "wikipathwaysId":  "WP4753",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa03440",
+                        "wikipathwaysId":  "WP186",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa03450",
+                        "wikipathwaysId":  "WP438",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04060",
+                        "wikipathwaysId":  "WP5473",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04110",
+                        "wikipathwaysId":  "WP179",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04210",
+                        "wikipathwaysId":  "WP254",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04216",
+                        "wikipathwaysId":  "WP4313",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04510",
+                        "wikipathwaysId":  "WP306",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04810",
+                        "wikipathwaysId":  "WP51",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04610",
+                        "wikipathwaysId":  "WP558",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04623",
+                        "wikipathwaysId":  "WP4655",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04979",
+                        "wikipathwaysId":  "WP5304",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04962",
+                        "wikipathwaysId":  "WP5085",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04360",
+                        "wikipathwaysId":  "WP5289",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04714",
+                        "wikipathwaysId":  "WP4321",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05221",
+                        "wikipathwaysId":  "WP5293",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05218",
+                        "wikipathwaysId":  "WP4685",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05219",
+                        "wikipathwaysId":  "WP2828",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05213",
+                        "wikipathwaysId":  "WP4155",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05222",
+                        "wikipathwaysId":  "WP4658",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05223",
+                        "wikipathwaysId":  "WP4255",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05130",
+                        "wikipathwaysId":  "WP2272",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05330",
+                        "wikipathwaysId":  "WP2328",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa05412",
+                        "wikipathwaysId":  "WP2118",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04930",
+                        "wikipathwaysId":  "WP1584",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa04932",
+                        "wikipathwaysId":  "WP4396",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    },
+                    {
+                        "keggId":  "hsa01521",
+                        "wikipathwaysId":  "WP4806",
+                        "basis":  "exact_title",
+                        "note":  "Reviewed 2026-12-25: human, same normalized title and pathway scope at candidate check."
+                    }
+                ]
+}

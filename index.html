@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2ede2" />
+    <meta
+      name="description"
+      content="一张可探索的人类 KEGG 通路全景图。按 ID 搜索或点击扇区高亮通路，并查看经核验的 WikiPathways 开放图谱。"
+    />
+    <title>人类通路图谱 · Human KEGG Pathway Atlas</title>
+    <link rel="icon" type="image/svg+xml" href="/kegg-pathway-atlas/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div id="app">
+      <header class="masthead">
+        <div class="masthead__lede">
+          <p class="eyebrow" aria-label="Human Pathway Atlas">
+            <span>Human</span><i></i><span>Pathway</span><i></i><span>Atlas</span>
+          </p>
+          <h1>人类<span>通路</span>图谱</h1>
+          <p class="dek">
+            所有人类 KEGG 通路，在一张可以放大的图里。点一条 ID，看它所在的脉络，再沿着开放图谱继续读下去。
+          </p>
+        </div>
+        <dl class="ledger" aria-label="数据概览">
+          <div class="ledger__item ledger__item--paths">
+            <dt>Pathways</dt>
+            <dd><span id="stat-pathways">—</span><small>条通路</small></dd>
+          </div>
+          <div class="ledger__item">
+            <dt>Open maps</dt>
+            <dd><span id="stat-open">—</span><small id="stat-open-note">张开放图谱</small></dd>
+          </div>
+          <div class="ledger__item ledger__item--date">
+            <dt>Snapshot</dt>
+            <dd><span id="stat-snapshot">—</span><small>数据快照</small></dd>
+          </div>
+        </dl>
+      </header>
+
+      <main id="main">
+        <div class="workspace">
+          <section class="explorer" aria-labelledby="explorer-heading">
+            <h2 id="explorer-heading" class="sr-only">交互式通路全景图</h2>
+
+            <div class="explorer__toolbar">
+              <div class="search-shell" id="search-shell">
+                <label class="search-label" for="pathway-search">搜索通路</label>
+                <div class="search-box">
+                  <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.8" cy="10.8" r="6.7"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                  </svg>
+                  <input
+                    id="pathway-search"
+                    type="search"
+                    placeholder="输入 hsa04010 或通路名称"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="search-results"
+                    aria-describedby="search-hint"
+                  />
+                  <kbd class="search-kbd">/</kbd>
+                  <button class="search-clear" id="search-clear" type="button" hidden aria-label="清空搜索">
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+                <p class="search-hint" id="search-hint">
+                  也可以输入名称，例如 “MAPK” 或 “glycolysis”
+                </p>
+                <p class="search-status" id="search-status" role="status"></p>
+                <ul class="search-results" id="search-results" role="listbox" aria-label="搜索匹配的通路" hidden></ul>
+              </div>
+
+              <div class="toolbar-actions">
+                <button class="button button--ink" id="open-index" type="button">
+                  <span>全部索引</span>
+                  <span class="button__count" id="index-button-count">—</span>
+                </button>
+                <button class="button button--text" id="reset-view" type="button">重置视图</button>
+              </div>
+            </div>
+
+            <figure class="atlas-figure" aria-labelledby="figure-caption">
+              <div class="stage" id="chart-stage">
+                <svg
+                  id="atlas-chart"
+                  class="atlas-svg"
+                  viewBox="-480 -480 960 960"
+                  role="img"
+                  aria-labelledby="chart-accessible-title chart-accessible-desc"
+                >
+                  <title id="chart-accessible-title">人类 KEGG 通路层次关系图</title>
+                  <desc id="chart-accessible-desc">
+                    以圆心向外分为一级分类、二级分类和通路三层扇区。可用旁边的搜索框或全部索引进行键盘操作。
+                  </desc>
+                </svg>
+
+                <nav class="scope-nav" id="scope-nav" aria-label="当前图谱层级"></nav>
+
+                <button class="chart-center" id="chart-center" type="button">
+                  <span class="chart-center__eyebrow">HUMAN PATHWAYS</span>
+                  <strong class="chart-center__value" id="center-value">—</strong>
+                  <span class="chart-center__label" id="center-label">条通路</span>
+                  <span class="chart-center__hint" id="center-hint">点击分类放大</span>
+                </button>
+
+                <div class="chart-toolbar" role="group" aria-label="图谱缩放控制">
+                  <button class="icon-button" id="zoom-in" type="button" aria-label="放大图谱">
+                    <span aria-hidden="true">+</span>
+                  </button>
+                  <button class="icon-button" id="zoom-out" type="button" aria-label="缩小图谱">
+                    <span aria-hidden="true">−</span>
+                  </button>
+                  <button class="icon-button icon-button--wide" id="reset-zoom" type="button" aria-label="恢复图谱缩放">
+                    <span aria-hidden="true">↺</span>
+                  </button>
+                </div>
+
+                <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+                <p class="chart-gesture-note">拖动平移 · 滚轮缩放 · 点击扇区放大</p>
+              </div>
+
+              <figcaption id="figure-caption" class="atlas-caption">
+                <span class="atlas-caption__index">FIG. 01</span>
+                <span>从内到外依次是一级分类、二级分类与通路。<b>外缘墨线</b>标记已有经验证开放图谱的通路。</span>
+              </figcaption>
+            </figure>
+
+            <div class="legend-block">
+              <div class="legend-block__head">
+                <h3>六类脉络 <small>／ top-level categories</small></h3>
+                <span class="legend-key"><i aria-hidden="true"></i>外缘墨线＝有开放图谱</span>
+              </div>
+              <div class="category-legend" id="category-legend"></div>
+            </div>
+          </section>
+
+          <aside class="detail" id="detail-panel" aria-label="当前通路详情">
+            <div id="detail-content"></div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__mark">
+          <span class="eyebrow">END MATTER</span>
+          <p>一张公开的科学索引，<br />不收门票，也不要求登录。</p>
+        </div>
+        <div class="site-footer__columns">
+          <div>
+            <h3>数据边界</h3>
+            <p>
+              KEGG 只用于 pathway ID、名称与官方分类。原图、KGML、基因与反应均不在此站再分发。
+            </p>
+            <button class="text-button" id="open-sources" type="button">数据与方法 ↗</button>
+          </div>
+          <div>
+            <h3>开放图谱</h3>
+            <p>站内通路图来自 WikiPathways，内容采用 CC0。它们是可能有用的替代视图，不是 KEGG 原图的等价复刻。</p>
+            <a class="footer-link" href="https://www.wikipathways.org/" target="_blank" rel="noopener noreferrer">
+              wikipathways.org ↗
+            </a>
+          </div>
+          <div>
+            <h3>关于</h3>
+            <p>为所有对生命网络好奇的人而作。由 DooYal 维护，与 KEGG 或 WikiPathways 均无隶属或背书关系。</p>
+            <a
+              class="footer-link"
+              href="https://github.com/DooYal/kegg-pathway-atlas"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/DooYal ↗
+            </a>
+          </div>
+        </div>
+        <p class="site-footer__colophon">
+          <span>HUMAN KEGG PATHWAY ATLAS</span>
+          <span>Public edition · built by DooYal</span>
+        </p>
+      </footer>
+    </div>
+
+    <dialog class="sheet" id="index-dialog" aria-labelledby="index-title">
+      <div class="sheet__head">
+        <div>
+          <span class="section-kicker">INDEX / 全部通路</span>
+          <h2 id="index-title">把 373 个 ID 摊开看</h2>
+          <p class="sheet__sub">按分类排列。点击任意一条即可回到图谱并定位。</p>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭全部索引">×</button>
+      </div>
+      <div class="index-tools">
+        <label for="index-filter">筛选索引</label>
+        <div class="index-search">
+          <input id="index-filter" type="search" autocomplete="off" placeholder="ID、名称或分类" />
+          <span id="index-count" role="status"></span>
+        </div>
+      </div>
+      <div class="index-list" id="index-list"></div>
+    </dialog>
+
+    <dialog class="sheet sheet--map" id="map-dialog" aria-labelledby="map-title">
+      <div class="sheet__head">
+        <div>
+          <span class="section-kicker">OPEN MAP / WikiPathways CC0</span>
+          <h2 id="map-title">开放图谱预览</h2>
+          <p class="sheet__sub" id="map-meta"></p>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭开放图谱">×</button>
+      </div>
+      <div class="map-dialog__viewport" id="map-viewport" tabindex="0" aria-label="开放图谱，可滚动查看">
+        <img id="map-full-image" src="" alt="" />
+      </div>
+      <div class="map-dialog__footer">
+        <p>
+          <span class="license-mark">CC0</span>
+          WikiPathways 内容可再分发；这不是 KEGG 原图。实际图面的节点可交互查看请打开 WikiPathways。
+        </p>
+        <div class="map-dialog__actions">
+          <button class="button button--text" id="toggle-map-size" type="button">切换实际大小</button>
+          <a class="button button--text" id="map-source-link" href="#" target="_blank" rel="noopener noreferrer">
+            在 WikiPathways 查看 ↗
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="sheet sheet--sources" id="sources-dialog" aria-labelledby="sources-title">
+      <div class="sheet__head">
+        <div>
+          <span class="section-kicker">METHODS / 数据与方法</span>
+          <h2 id="sources-title">这张图是怎么来的</h2>
+          <p class="sheet__sub">数据快照、映射规则和再分发边界。</p>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭数据与方法">×</button>
+      </div>
+      <div class="sources-copy" id="sources-content"></div>
+    </dialog>
+
+    <div class="notice" id="notice" role="status" hidden></div>
+    <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+    <noscript>
+      <div class="noscript">这张交互图谱需要启用 JavaScript。数据快照与来源在仓库的 README 中。</div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

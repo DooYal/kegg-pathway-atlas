@@ -1,0 +1,4077 @@
+{
+  "meta": {
+    "title": "Human KEGG Pathway Atlas",
+    "snapshotDate": "2026-12-25",
+    "generatedAt": "2026-12-25T07:18:18.392Z",
+    "counts": {
+      "pathways": 373,
+      "categories": 6,
+      "subcategories": 46,
+      "openMaps": 40,
+      "mappedPathways": 40
+    },
+    "crosswalkReviewedAt": "2026-12-25",
+    "sources": [
+      {
+        "name": "KEGG PATHWAY — human entries",
+        "url": "https://rest.kegg.jp/list/pathway/hsa",
+        "retrievedAt": "2026-12-25T07:18:18.392Z",
+        "sha256": "9f7233e5aeb75087a33a265905992ca580f83f263985e5d289559aa089851c3a",
+        "use": "KEGG pathway identifiers and official English names only."
+      },
+      {
+        "name": "KEGG BRITE br08901",
+        "url": "https://rest.kegg.jp/get/br:br08901/json",
+        "retrievedAt": "2026-12-25T07:18:18.392Z",
+        "sha256": "91c9d7ae171c7f2600df9e423c85dc82b33d494dc88efb4e907fb8ad53043671",
+        "use": "Official pathway classification (category and subcategory names)."
+      },
+      {
+        "name": "WikiPathways pathway metadata",
+        "url": "https://www.wikipathways.org/json/getPathwayInfo.json",
+        "retrievedAt": "2026-12-25T07:18:18.392Z",
+        "sha256": "3e61318d9d85c66b996dddf4f792a625202bf412138f2c63f64db97b2e27b6eb",
+        "use": "Human open-map titles, identifiers and revision dates for the reviewed crosswalk."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "metabolism",
+      "name": "Metabolism",
+      "nameZh": "代谢",
+      "count": 95,
+      "subcategories": [
+        {
+          "id": "metabolism--global-and-overview-maps",
+          "name": "Global and overview maps",
+          "count": 9
+        },
+        {
+          "id": "metabolism--carbohydrate-metabolism",
+          "name": "Carbohydrate metabolism",
+          "count": 14
+        },
+        {
+          "id": "metabolism--energy-metabolism",
+          "name": "Energy metabolism",
+          "count": 3
+        },
+        {
+          "id": "metabolism--lipid-metabolism",
+          "name": "Lipid metabolism",
+          "count": 14
+        },
+        {
+          "id": "metabolism--nucleotide-metabolism",
+          "name": "Nucleotide metabolism",
+          "count": 2
+        },
+        {
+          "id": "metabolism--amino-acid-metabolism",
+          "name": "Amino acid metabolism",
+          "count": 13
+        },
+        {
+          "id": "metabolism--metabolism-of-other-amino-acids",
+          "name": "Metabolism of other amino acids",
+          "count": 6
+        },
+        {
+          "id": "metabolism--glycan-biosynthesis-and-metabolism",
+          "name": "Glycan biosynthesis and metabolism",
+          "count": 16
+        },
+        {
+          "id": "metabolism--metabolism-of-cofactors-and-vitamins",
+          "name": "Metabolism of cofactors and vitamins",
+          "count": 12
+        },
+        {
+          "id": "metabolism--metabolism-of-terpenoids-and-polyketides",
+          "name": "Metabolism of terpenoids and polyketides",
+          "count": 1
+        },
+        {
+          "id": "metabolism--biosynthesis-of-other-secondary-metabolites",
+          "name": "Biosynthesis of other secondary metabolites",
+          "count": 2
+        },
+        {
+          "id": "metabolism--xenobiotics-biodegradation-and-metabolism",
+          "name": "Xenobiotics biodegradation and metabolism",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "genetic-information-processing",
+      "name": "Genetic Information Processing",
+      "nameZh": "遗传信息处理",
+      "count": 33,
+      "subcategories": [
+        {
+          "id": "genetic-information-processing--transcription",
+          "name": "Transcription",
+          "count": 3
+        },
+        {
+          "id": "genetic-information-processing--translation",
+          "name": "Translation",
+          "count": 5
+        },
+        {
+          "id": "genetic-information-processing--folding-sorting-and-degradation",
+          "name": "Folding, sorting and degradation",
+          "count": 7
+        },
+        {
+          "id": "genetic-information-processing--replication-and-repair",
+          "name": "Replication and repair",
+          "count": 7
+        },
+        {
+          "id": "genetic-information-processing--chromosome",
+          "name": "Chromosome",
+          "count": 2
+        },
+        {
+          "id": "genetic-information-processing--information-processing-in-viruses",
+          "name": "Information processing in viruses",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "id": "environmental-information-processing",
+      "name": "Environmental Information Processing",
+      "nameZh": "环境信息处理",
+      "count": 37,
+      "subcategories": [
+        {
+          "id": "environmental-information-processing--membrane-transport",
+          "name": "Membrane transport",
+          "count": 1
+        },
+        {
+          "id": "environmental-information-processing--signal-transduction",
+          "name": "Signal transduction",
+          "count": 26
+        },
+        {
+          "id": "environmental-information-processing--signaling-molecules-and-interaction",
+          "name": "Signaling molecules and interaction",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "cellular-processes",
+      "name": "Cellular Processes",
+      "nameZh": "细胞过程",
+      "count": 25,
+      "subcategories": [
+        {
+          "id": "cellular-processes--transport-and-catabolism",
+          "name": "Transport and catabolism",
+          "count": 8
+        },
+        {
+          "id": "cellular-processes--cell-growth-and-death",
+          "name": "Cell growth and death",
+          "count": 9
+        },
+        {
+          "id": "cellular-processes--cellular-community-eukaryotes",
+          "name": "Cellular community - eukaryotes",
+          "count": 5
+        },
+        {
+          "id": "cellular-processes--cell-motility",
+          "name": "Cell motility",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "organismal-systems",
+      "name": "Organismal Systems",
+      "nameZh": "机体系统",
+      "count": 87,
+      "subcategories": [
+        {
+          "id": "organismal-systems--immune-system",
+          "name": "Immune system",
+          "count": 21
+        },
+        {
+          "id": "organismal-systems--endocrine-system",
+          "name": "Endocrine system",
+          "count": 24
+        },
+        {
+          "id": "organismal-systems--circulatory-system",
+          "name": "Circulatory system",
+          "count": 3
+        },
+        {
+          "id": "organismal-systems--digestive-system",
+          "name": "Digestive system",
+          "count": 12
+        },
+        {
+          "id": "organismal-systems--excretory-system",
+          "name": "Excretory system",
+          "count": 5
+        },
+        {
+          "id": "organismal-systems--nervous-system",
+          "name": "Nervous system",
+          "count": 10
+        },
+        {
+          "id": "organismal-systems--sensory-system",
+          "name": "Sensory system",
+          "count": 4
+        },
+        {
+          "id": "organismal-systems--development-and-regeneration",
+          "name": "Development and regeneration",
+          "count": 3
+        },
+        {
+          "id": "organismal-systems--aging",
+          "name": "Aging",
+          "count": 2
+        },
+        {
+          "id": "organismal-systems--environmental-adaptation",
+          "name": "Environmental adaptation",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "human-diseases",
+      "name": "Human Diseases",
+      "nameZh": "人类疾病",
+      "count": 96,
+      "subcategories": [
+        {
+          "id": "human-diseases--cancer-overview",
+          "name": "Cancer: overview",
+          "count": 11
+        },
+        {
+          "id": "human-diseases--cancer-specific-types",
+          "name": "Cancer: specific types",
+          "count": 17
+        },
+        {
+          "id": "human-diseases--infectious-disease-viral",
+          "name": "Infectious disease: viral",
+          "count": 12
+        },
+        {
+          "id": "human-diseases--infectious-disease-bacterial",
+          "name": "Infectious disease: bacterial",
+          "count": 11
+        },
+        {
+          "id": "human-diseases--infectious-disease-parasitic",
+          "name": "Infectious disease: parasitic",
+          "count": 6
+        },
+        {
+          "id": "human-diseases--immune-disease",
+          "name": "Immune disease",
+          "count": 8
+        },
+        {
+          "id": "human-diseases--neurodegenerative-disease",
+          "name": "Neurodegenerative disease",
+          "count": 7
+        },
+        {
+          "id": "human-diseases--substance-dependence",
+          "name": "Substance dependence",
+          "count": 5
+        },
+        {
+          "id": "human-diseases--cardiovascular-disease",
+          "name": "Cardiovascular disease",
+          "count": 7
+        },
+        {
+          "id": "human-diseases--endocrine-and-metabolic-disease",
+          "name": "Endocrine and metabolic disease",
+          "count": 8
+        },
+        {
+          "id": "human-diseases--drug-resistance-antineoplastic",
+          "name": "Drug resistance: antineoplastic",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "pathways": [
+    {
+      "id": "hsa00010",
+      "name": "Glycolysis / Gluconeogenesis",
+      "code": "00010",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00010",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00020",
+      "name": "Citrate cycle (TCA cycle)",
+      "code": "00020",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00020",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00030",
+      "name": "Pentose phosphate pathway",
+      "code": "00030",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00030",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00040",
+      "name": "Pentose and glucuronate interconversions",
+      "code": "00040",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00040",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00051",
+      "name": "Fructose and mannose metabolism",
+      "code": "00051",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00051",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00052",
+      "name": "Galactose metabolism",
+      "code": "00052",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00052",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00053",
+      "name": "Ascorbate and aldarate metabolism",
+      "code": "00053",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00053",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00061",
+      "name": "Fatty acid biosynthesis",
+      "code": "00061",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00061",
+      "openMaps": [
+        {
+          "id": "WP357",
+          "title": "Fatty acid biosynthesis",
+          "revision": "2025-11-23",
+          "url": "https://www.wikipathways.org/instance/WP357",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP357",
+          "previewPath": "open-maps/WP357.svg",
+          "svgSha256": "83e23e1aef0034b0f284f5bd958faa3a74ab2fa3451b9741b93542833febffaf"
+        }
+      ]
+    },
+    {
+      "id": "hsa00062",
+      "name": "Fatty acid elongation",
+      "code": "00062",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00062",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00071",
+      "name": "Fatty acid degradation",
+      "code": "00071",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00071",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00100",
+      "name": "Steroid biosynthesis",
+      "code": "00100",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00100",
+      "openMaps": [
+        {
+          "id": "WP496",
+          "title": "Steroid biosynthesis",
+          "revision": "2025-03-04",
+          "url": "https://www.wikipathways.org/instance/WP496",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP496",
+          "previewPath": "open-maps/WP496.svg",
+          "svgSha256": "13f3d0a44cafc92c662b13ac5535ec2d515477b3d2c1e656591c38ef2b47fd42"
+        }
+      ]
+    },
+    {
+      "id": "hsa00120",
+      "name": "Primary bile acid biosynthesis",
+      "code": "00120",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00120",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00130",
+      "name": "Ubiquinone and other terpenoid-quinone biosynthesis",
+      "code": "00130",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00130",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00140",
+      "name": "Steroid hormone biosynthesis",
+      "code": "00140",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00140",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00190",
+      "name": "Oxidative phosphorylation",
+      "code": "00190",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--energy-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00190",
+      "openMaps": [
+        {
+          "id": "WP623",
+          "title": "Oxidative phosphorylation",
+          "revision": "2025-03-05",
+          "url": "https://www.wikipathways.org/instance/WP623",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP623",
+          "previewPath": "open-maps/WP623.svg",
+          "svgSha256": "4e85e7868164db799fd9610437b0fdf59165485e72413aeaf4a25ed625459c08"
+        }
+      ]
+    },
+    {
+      "id": "hsa00220",
+      "name": "Arginine biosynthesis",
+      "code": "00220",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00220",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00230",
+      "name": "Purine metabolism",
+      "code": "00230",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--nucleotide-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00230",
+      "openMaps": [
+        {
+          "id": "WP4792",
+          "title": "Purine metabolism",
+          "revision": "2025-03-11",
+          "url": "https://www.wikipathways.org/instance/WP4792",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4792",
+          "previewPath": "open-maps/WP4792.svg",
+          "svgSha256": "3ccb5c98dd3fbfa41a0fba1cac1be694a378286941801bfb4c757e84964a73f0"
+        }
+      ]
+    },
+    {
+      "id": "hsa00232",
+      "name": "Caffeine metabolism",
+      "code": "00232",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--biosynthesis-of-other-secondary-metabolites",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00232",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00240",
+      "name": "Pyrimidine metabolism",
+      "code": "00240",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--nucleotide-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00240",
+      "openMaps": [
+        {
+          "id": "WP4022",
+          "title": "Pyrimidine metabolism",
+          "revision": "2025-03-07",
+          "url": "https://www.wikipathways.org/instance/WP4022",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4022",
+          "previewPath": "open-maps/WP4022.svg",
+          "svgSha256": "9f273fde5aff3224cda835051c415d453a1ebce6469a580be57d184f4a515929"
+        }
+      ]
+    },
+    {
+      "id": "hsa00250",
+      "name": "Alanine, aspartate and glutamate metabolism",
+      "code": "00250",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00250",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00260",
+      "name": "Glycine, serine and threonine metabolism",
+      "code": "00260",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00260",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00270",
+      "name": "Cysteine and methionine metabolism",
+      "code": "00270",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00270",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00280",
+      "name": "Valine, leucine and isoleucine degradation",
+      "code": "00280",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00280",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00290",
+      "name": "Valine, leucine and isoleucine biosynthesis",
+      "code": "00290",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00290",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00310",
+      "name": "Lysine degradation",
+      "code": "00310",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00310",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00330",
+      "name": "Arginine and proline metabolism",
+      "code": "00330",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00330",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00340",
+      "name": "Histidine metabolism",
+      "code": "00340",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00340",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00350",
+      "name": "Tyrosine metabolism",
+      "code": "00350",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00350",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00360",
+      "name": "Phenylalanine metabolism",
+      "code": "00360",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00360",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00380",
+      "name": "Tryptophan metabolism",
+      "code": "00380",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00380",
+      "openMaps": [
+        {
+          "id": "WP465",
+          "title": "Tryptophan metabolism",
+          "revision": "2026-07-07",
+          "url": "https://www.wikipathways.org/instance/WP465",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP465",
+          "previewPath": "open-maps/WP465.svg",
+          "svgSha256": "697d399a40b3e09ebcfd7121ccb9555b9d0d91897953e5ba0a2c3bb09750323c"
+        }
+      ]
+    },
+    {
+      "id": "hsa00400",
+      "name": "Phenylalanine, tyrosine and tryptophan biosynthesis",
+      "code": "00400",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--amino-acid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00400",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00410",
+      "name": "beta-Alanine metabolism",
+      "code": "00410",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00410",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00430",
+      "name": "Taurine and hypotaurine metabolism",
+      "code": "00430",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00430",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00440",
+      "name": "Phosphonate and phosphinate metabolism",
+      "code": "00440",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00440",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00450",
+      "name": "Selenocompound metabolism",
+      "code": "00450",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00450",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00470",
+      "name": "D-Amino acid metabolism",
+      "code": "00470",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00470",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00480",
+      "name": "Glutathione metabolism",
+      "code": "00480",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-other-amino-acids",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00480",
+      "openMaps": [
+        {
+          "id": "WP100",
+          "title": "Glutathione metabolism",
+          "revision": "2025-11-07",
+          "url": "https://www.wikipathways.org/instance/WP100",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP100",
+          "previewPath": "open-maps/WP100.svg",
+          "svgSha256": "f4e26952bc941055609bcdbbac42067b0fb72ecf6cac18fe2128de46815548f3"
+        }
+      ]
+    },
+    {
+      "id": "hsa00500",
+      "name": "Starch and sucrose metabolism",
+      "code": "00500",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00500",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00510",
+      "name": "N-Glycan biosynthesis",
+      "code": "00510",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00510",
+      "openMaps": [
+        {
+          "id": "WP5153",
+          "title": "N-glycan biosynthesis",
+          "revision": "2025-03-08",
+          "url": "https://www.wikipathways.org/instance/WP5153",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP5153",
+          "previewPath": "open-maps/WP5153.svg",
+          "svgSha256": "876f9cb25e66a99189ca0f62118d62816d63123cb44bd2ab8e5945ce59db8d21"
+        }
+      ]
+    },
+    {
+      "id": "hsa00511",
+      "name": "Other glycan degradation",
+      "code": "00511",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00511",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00512",
+      "name": "Mucin type O-glycan biosynthesis",
+      "code": "00512",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00512",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00513",
+      "name": "Various types of N-glycan biosynthesis",
+      "code": "00513",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00513",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00514",
+      "name": "Other types of O-glycan biosynthesis",
+      "code": "00514",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00514",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00515",
+      "name": "Mannose type O-glycan biosynthesis",
+      "code": "00515",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00515",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00520",
+      "name": "Amino sugar and nucleotide sugar metabolism",
+      "code": "00520",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00520",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00524",
+      "name": "Neomycin, kanamycin and gentamicin biosynthesis",
+      "code": "00524",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--biosynthesis-of-other-secondary-metabolites",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00524",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00531",
+      "name": "Glycosaminoglycan degradation",
+      "code": "00531",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00531",
+      "openMaps": [
+        {
+          "id": "WP4815",
+          "title": "Glycosaminoglycan degradation",
+          "revision": "2025-11-25",
+          "url": "https://www.wikipathways.org/instance/WP4815",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4815",
+          "previewPath": "open-maps/WP4815.svg",
+          "svgSha256": "9da1fd9009348ae91a3a73299febc3d0e37d5db0693e2d747dbab202e65924ea"
+        }
+      ]
+    },
+    {
+      "id": "hsa00532",
+      "name": "Glycosaminoglycan biosynthesis - chondroitin sulfate / dermatan sulfate",
+      "code": "00532",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00532",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00533",
+      "name": "Glycosaminoglycan biosynthesis - keratan sulfate",
+      "code": "00533",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00533",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00534",
+      "name": "Glycosaminoglycan biosynthesis - heparan sulfate / heparin",
+      "code": "00534",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00534",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00541",
+      "name": "Biosynthesis of various nucleotide sugars",
+      "code": "00541",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00541",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00561",
+      "name": "Glycerolipid metabolism",
+      "code": "00561",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00561",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00562",
+      "name": "Inositol phosphate metabolism",
+      "code": "00562",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00562",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00563",
+      "name": "Glycosylphosphatidylinositol (GPI)-anchor biosynthesis",
+      "code": "00563",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00563",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00564",
+      "name": "Glycerophospholipid metabolism",
+      "code": "00564",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00564",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00565",
+      "name": "Ether lipid metabolism",
+      "code": "00565",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00565",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00590",
+      "name": "Arachidonic acid metabolism",
+      "code": "00590",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00590",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00591",
+      "name": "Linoleic acid metabolism",
+      "code": "00591",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00591",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00592",
+      "name": "alpha-Linolenic acid metabolism",
+      "code": "00592",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00592",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00600",
+      "name": "Sphingolipid metabolism",
+      "code": "00600",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00600",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00601",
+      "name": "Glycosphingolipid biosynthesis - lacto and neolacto series",
+      "code": "00601",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00601",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00603",
+      "name": "Glycosphingolipid biosynthesis - globo and isoglobo series",
+      "code": "00603",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00603",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00604",
+      "name": "Glycosphingolipid biosynthesis - ganglio series",
+      "code": "00604",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--glycan-biosynthesis-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00604",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00620",
+      "name": "Pyruvate metabolism",
+      "code": "00620",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00620",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00630",
+      "name": "Glyoxylate and dicarboxylate metabolism",
+      "code": "00630",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00630",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00640",
+      "name": "Propanoate metabolism",
+      "code": "00640",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00640",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00650",
+      "name": "Butanoate metabolism",
+      "code": "00650",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00650",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00660",
+      "name": "C5-Branched dibasic acid metabolism",
+      "code": "00660",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--carbohydrate-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00660",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00670",
+      "name": "One carbon pool by folate",
+      "code": "00670",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00670",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00730",
+      "name": "Thiamine metabolism",
+      "code": "00730",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00730",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00740",
+      "name": "Riboflavin metabolism",
+      "code": "00740",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00740",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00750",
+      "name": "Vitamin B6 metabolism",
+      "code": "00750",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00750",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00760",
+      "name": "Nicotinate and nicotinamide metabolism",
+      "code": "00760",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00760",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00770",
+      "name": "Pantothenate and CoA biosynthesis",
+      "code": "00770",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00770",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00780",
+      "name": "Biotin metabolism",
+      "code": "00780",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00780",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00785",
+      "name": "Lipoic acid metabolism",
+      "code": "00785",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00785",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00790",
+      "name": "Folate biosynthesis",
+      "code": "00790",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00790",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00830",
+      "name": "Retinol metabolism",
+      "code": "00830",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00830",
+      "openMaps": [
+        {
+          "id": "WP5188",
+          "title": "Retinol metabolism",
+          "revision": "2023-02-14",
+          "url": "https://www.wikipathways.org/instance/WP5188",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP5188",
+          "previewPath": "open-maps/WP5188.svg",
+          "svgSha256": "ee0c1af36bf2b331e992761fcc9c0ff31ed26f0e5cc495f74effa2c069e52fd5"
+        }
+      ]
+    },
+    {
+      "id": "hsa00860",
+      "name": "Porphyrin metabolism",
+      "code": "00860",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-cofactors-and-vitamins",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00860",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00900",
+      "name": "Terpenoid backbone biosynthesis",
+      "code": "00900",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--metabolism-of-terpenoids-and-polyketides",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00900",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00910",
+      "name": "Nitrogen metabolism",
+      "code": "00910",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--energy-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00910",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00920",
+      "name": "Sulfur metabolism",
+      "code": "00920",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--energy-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00920",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00970",
+      "name": "Aminoacyl-tRNA biosynthesis",
+      "code": "00970",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--translation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00970",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00980",
+      "name": "Metabolism of xenobiotics by cytochrome P450",
+      "code": "00980",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--xenobiotics-biodegradation-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00980",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00982",
+      "name": "Drug metabolism - cytochrome P450",
+      "code": "00982",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--xenobiotics-biodegradation-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00982",
+      "openMaps": []
+    },
+    {
+      "id": "hsa00983",
+      "name": "Drug metabolism - other enzymes",
+      "code": "00983",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--xenobiotics-biodegradation-and-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa00983",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01040",
+      "name": "Biosynthesis of unsaturated fatty acids",
+      "code": "01040",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--lipid-metabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01040",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01100",
+      "name": "Metabolic pathways",
+      "code": "01100",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01100",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01200",
+      "name": "Carbon metabolism",
+      "code": "01200",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01200",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01210",
+      "name": "2-Oxocarboxylic acid metabolism",
+      "code": "01210",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01210",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01212",
+      "name": "Fatty acid metabolism",
+      "code": "01212",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01212",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01230",
+      "name": "Biosynthesis of amino acids",
+      "code": "01230",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01230",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01232",
+      "name": "Nucleotide metabolism",
+      "code": "01232",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01232",
+      "openMaps": [
+        {
+          "id": "WP404",
+          "title": "Nucleotide metabolism",
+          "revision": "2025-08-09",
+          "url": "https://www.wikipathways.org/instance/WP404",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP404",
+          "previewPath": "open-maps/WP404.svg",
+          "svgSha256": "e29dddb73f38ce36ea546427e1bd201525b46098db0f7e85b1356803071ceece"
+        }
+      ]
+    },
+    {
+      "id": "hsa01240",
+      "name": "Biosynthesis of cofactors",
+      "code": "01240",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01240",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01250",
+      "name": "Biosynthesis of nucleotide sugars",
+      "code": "01250",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01250",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01320",
+      "name": "Sulfur cycle",
+      "code": "01320",
+      "categoryId": "metabolism",
+      "subcategoryId": "metabolism--global-and-overview-maps",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01320",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01521",
+      "name": "EGFR tyrosine kinase inhibitor resistance",
+      "code": "01521",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--drug-resistance-antineoplastic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01521",
+      "openMaps": [
+        {
+          "id": "WP4806",
+          "title": "EGFR tyrosine kinase inhibitor resistance",
+          "revision": "2025-11-26",
+          "url": "https://www.wikipathways.org/instance/WP4806",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4806",
+          "previewPath": "open-maps/WP4806.svg",
+          "svgSha256": "51c1f31088aa7995a245b849f6f0ac374fe37210d7f3815d91b4d3e9d5a47e03"
+        }
+      ]
+    },
+    {
+      "id": "hsa01522",
+      "name": "Endocrine resistance",
+      "code": "01522",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--drug-resistance-antineoplastic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01522",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01523",
+      "name": "Antifolate resistance",
+      "code": "01523",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--drug-resistance-antineoplastic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01523",
+      "openMaps": []
+    },
+    {
+      "id": "hsa01524",
+      "name": "Platinum drug resistance",
+      "code": "01524",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--drug-resistance-antineoplastic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa01524",
+      "openMaps": []
+    },
+    {
+      "id": "hsa02010",
+      "name": "ABC transporters",
+      "code": "02010",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--membrane-transport",
+      "keggUrl": "https://www.kegg.jp/entry/hsa02010",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03008",
+      "name": "Ribosome biogenesis in eukaryotes",
+      "code": "03008",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--translation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03008",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03010",
+      "name": "Ribosome",
+      "code": "03010",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--translation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03010",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03013",
+      "name": "Nucleocytoplasmic transport",
+      "code": "03013",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--translation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03013",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03015",
+      "name": "mRNA surveillance pathway",
+      "code": "03015",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--translation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03015",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03018",
+      "name": "RNA degradation",
+      "code": "03018",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03018",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03020",
+      "name": "RNA polymerase",
+      "code": "03020",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--transcription",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03020",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03022",
+      "name": "Basal transcription factors",
+      "code": "03022",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--transcription",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03022",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03030",
+      "name": "DNA replication",
+      "code": "03030",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--replication-and-repair",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03030",
+      "openMaps": [
+        {
+          "id": "WP466",
+          "title": "DNA replication",
+          "revision": "2025-11-04",
+          "url": "https://www.wikipathways.org/instance/WP466",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP466",
+          "previewPath": "open-maps/WP466.svg",
+          "svgSha256": "3f6046ac205341586a64fd82aeea50a4caaf9414ecc0246de75d43bbeee49f1b"
+        }
+      ]
+    },
+    {
+      "id": "hsa03040",
+      "name": "Spliceosome",
+      "code": "03040",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--transcription",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03040",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03050",
+      "name": "Proteasome",
+      "code": "03050",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03050",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03060",
+      "name": "Protein export",
+      "code": "03060",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03060",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03082",
+      "name": "ATP-dependent chromatin remodeling",
+      "code": "03082",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--chromosome",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03082",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03083",
+      "name": "Polycomb repressive complex",
+      "code": "03083",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--chromosome",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03083",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03250",
+      "name": "Viral life cycle - HIV-1",
+      "code": "03250",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03250",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03260",
+      "name": "Virion - Human immunodeficiency virus",
+      "code": "03260",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03260",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03264",
+      "name": "Virion - Flavivirus and Alphavirus",
+      "code": "03264",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03264",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03265",
+      "name": "Virion - Ebolavirus, Lyssavirus and Morbillivirus",
+      "code": "03265",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03265",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03266",
+      "name": "Virion - Herpesvirus",
+      "code": "03266",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03266",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03267",
+      "name": "Virion - Adenovirus",
+      "code": "03267",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03267",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03271",
+      "name": "Virion - Rotavirus",
+      "code": "03271",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03271",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03272",
+      "name": "Virion - Hepatitis viruses",
+      "code": "03272",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03272",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03273",
+      "name": "Virion - Lassa virus and SFTS virus",
+      "code": "03273",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--information-processing-in-viruses",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03273",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03320",
+      "name": "PPAR signaling pathway",
+      "code": "03320",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03320",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03410",
+      "name": "Base excision repair",
+      "code": "03410",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--replication-and-repair",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03410",
+      "openMaps": [
+        {
+          "id": "WP4752",
+          "title": "Base excision repair",
+          "revision": "2026-02-21",
+          "url": "https://www.wikipathways.org/instance/WP4752",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4752",
+          "previewPath": "open-maps/WP4752.svg",
+          "svgSha256": "a3399fd845eff29f7aa07ad167c5db333503cecdf32c9412642f3ec15b0cc4d2"
+        }
+      ]
+    },
+    {
+      "id": "hsa03420",
+      "name": "Nucleotide excision repair",
+      "code": "03420",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--replication-and-repair",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03420",
+      "openMaps": [
+        {
+          "id": "WP4753",
+          "title": "Nucleotide excision repair",
+          "revision": "2025-02-12",
+          "url": "https://www.wikipathways.org/instance/WP4753",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4753",
+          "previewPath": "open-maps/WP4753.svg",
+          "svgSha256": "5f50c86d1c9bb606eb0fc13369a6b84f98329dfd1fd19a341b6ef6dfaf12efa0"
+        }
+      ]
+    },
+    {
+      "id": "hsa03430",
+      "name": "Mismatch repair",
+      "code": "03430",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--replication-and-repair",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03430",
+      "openMaps": []
+    },
+    {
+      "id": "hsa03440",
+      "name": "Homologous recombination",
+      "code": "03440",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--replication-and-repair",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03440",
+      "openMaps": [
+        {
+          "id": "WP186",
+          "title": "Homologous recombination",
+          "revision": "2025-11-30",
+          "url": "https://www.wikipathways.org/instance/WP186",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP186",
+          "previewPath": "open-maps/WP186.svg",
+          "svgSha256": "f173ed5b6bc3ace2b43925c1179c02e1537c9159ac28124601d8dbe6e867bd05"
+        }
+      ]
+    },
+    {
+      "id": "hsa03450",
+      "name": "Non-homologous end-joining",
+      "code": "03450",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--replication-and-repair",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03450",
+      "openMaps": [
+        {
+          "id": "WP438",
+          "title": "Non-homologous end joining",
+          "revision": "2025-03-03",
+          "url": "https://www.wikipathways.org/instance/WP438",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP438",
+          "previewPath": "open-maps/WP438.svg",
+          "svgSha256": "399863feb996f497854d5283e064690e03491b2293165f670e54c5416a0dacda"
+        }
+      ]
+    },
+    {
+      "id": "hsa03460",
+      "name": "Fanconi anemia pathway",
+      "code": "03460",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--replication-and-repair",
+      "keggUrl": "https://www.kegg.jp/entry/hsa03460",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04010",
+      "name": "MAPK signaling pathway",
+      "code": "04010",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04010",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04012",
+      "name": "ErbB signaling pathway",
+      "code": "04012",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04012",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04014",
+      "name": "Ras signaling pathway",
+      "code": "04014",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04014",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04015",
+      "name": "Rap1 signaling pathway",
+      "code": "04015",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04015",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04020",
+      "name": "Calcium signaling pathway",
+      "code": "04020",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04020",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04022",
+      "name": "cGMP-PKG signaling pathway",
+      "code": "04022",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04022",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04024",
+      "name": "cAMP signaling pathway",
+      "code": "04024",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04024",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04060",
+      "name": "Cytokine-cytokine receptor interaction",
+      "code": "04060",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04060",
+      "openMaps": [
+        {
+          "id": "WP5473",
+          "title": "Cytokine-cytokine receptor interaction",
+          "revision": "2025-10-31",
+          "url": "https://www.wikipathways.org/instance/WP5473",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP5473",
+          "previewPath": "open-maps/WP5473.svg",
+          "svgSha256": "3336722bd5650b23a008fc4c15dd8e49120f581cb806fb28d9bfb17f85541229"
+        }
+      ]
+    },
+    {
+      "id": "hsa04061",
+      "name": "Viral protein interaction with cytokine and cytokine receptor",
+      "code": "04061",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04061",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04062",
+      "name": "Chemokine signaling pathway",
+      "code": "04062",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04062",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04064",
+      "name": "NF-kappa B signaling pathway",
+      "code": "04064",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04064",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04066",
+      "name": "HIF-1 signaling pathway",
+      "code": "04066",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04066",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04068",
+      "name": "FoxO signaling pathway",
+      "code": "04068",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04068",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04070",
+      "name": "Phosphatidylinositol signaling system",
+      "code": "04070",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04070",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04071",
+      "name": "Sphingolipid signaling pathway",
+      "code": "04071",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04071",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04072",
+      "name": "Phospholipase D signaling pathway",
+      "code": "04072",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04072",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04080",
+      "name": "Neuroactive ligand-receptor interaction",
+      "code": "04080",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04080",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04081",
+      "name": "Hormone signaling",
+      "code": "04081",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04081",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04082",
+      "name": "Neuroactive ligand signaling",
+      "code": "04082",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04082",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04110",
+      "name": "Cell cycle",
+      "code": "04110",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04110",
+      "openMaps": [
+        {
+          "id": "WP179",
+          "title": "Cell cycle",
+          "revision": "2025-08-19",
+          "url": "https://www.wikipathways.org/instance/WP179",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP179",
+          "previewPath": "open-maps/WP179.svg",
+          "svgSha256": "7c8703362356214785908654dd19b903ab5f1a7d912b4177badeb075822e6a9f"
+        }
+      ]
+    },
+    {
+      "id": "hsa04114",
+      "name": "Oocyte meiosis",
+      "code": "04114",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04114",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04115",
+      "name": "p53 signaling pathway",
+      "code": "04115",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04115",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04120",
+      "name": "Ubiquitin mediated proteolysis",
+      "code": "04120",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04120",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04122",
+      "name": "Sulfur relay system",
+      "code": "04122",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04122",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04130",
+      "name": "SNARE interactions in vesicular transport",
+      "code": "04130",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04130",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04136",
+      "name": "Autophagy - other",
+      "code": "04136",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--transport-and-catabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04136",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04137",
+      "name": "Mitophagy - animal",
+      "code": "04137",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--transport-and-catabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04137",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04140",
+      "name": "Autophagy - animal",
+      "code": "04140",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--transport-and-catabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04140",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04141",
+      "name": "Protein processing in endoplasmic reticulum",
+      "code": "04141",
+      "categoryId": "genetic-information-processing",
+      "subcategoryId": "genetic-information-processing--folding-sorting-and-degradation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04141",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04142",
+      "name": "Lysosome biogenesis",
+      "code": "04142",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--transport-and-catabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04142",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04144",
+      "name": "Endocytosis",
+      "code": "04144",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--transport-and-catabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04144",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04145",
+      "name": "Phagocytosis",
+      "code": "04145",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--transport-and-catabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04145",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04146",
+      "name": "Peroxisome",
+      "code": "04146",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--transport-and-catabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04146",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04148",
+      "name": "Efferocytosis",
+      "code": "04148",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--transport-and-catabolism",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04148",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04150",
+      "name": "mTOR signaling pathway",
+      "code": "04150",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04150",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04151",
+      "name": "PI3K-Akt signaling pathway",
+      "code": "04151",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04151",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04152",
+      "name": "AMPK signaling pathway",
+      "code": "04152",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04152",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04156",
+      "name": "Integrated stress response (ISR) signaling pathway",
+      "code": "04156",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04156",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04210",
+      "name": "Apoptosis",
+      "code": "04210",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04210",
+      "openMaps": [
+        {
+          "id": "WP254",
+          "title": "Apoptosis",
+          "revision": "2025-10-31",
+          "url": "https://www.wikipathways.org/instance/WP254",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP254",
+          "previewPath": "open-maps/WP254.svg",
+          "svgSha256": "d484d1b99555892a54c99567f795c1d06ec44728fde263228b07657ae30b6741"
+        }
+      ]
+    },
+    {
+      "id": "hsa04211",
+      "name": "Longevity regulating pathway",
+      "code": "04211",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--aging",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04211",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04213",
+      "name": "Longevity regulating pathway - multiple species",
+      "code": "04213",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--aging",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04213",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04215",
+      "name": "Apoptosis - multiple species",
+      "code": "04215",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04215",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04216",
+      "name": "Ferroptosis",
+      "code": "04216",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04216",
+      "openMaps": [
+        {
+          "id": "WP4313",
+          "title": "Ferroptosis",
+          "revision": "2026-02-02",
+          "url": "https://www.wikipathways.org/instance/WP4313",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4313",
+          "previewPath": "open-maps/WP4313.svg",
+          "svgSha256": "feec4d84a893d2699879d7f1599bf9b1079b250a904376b14fd7400997826ad6"
+        }
+      ]
+    },
+    {
+      "id": "hsa04217",
+      "name": "Necroptosis",
+      "code": "04217",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04217",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04218",
+      "name": "Cellular senescence",
+      "code": "04218",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-growth-and-death",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04218",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04260",
+      "name": "Cardiac muscle contraction",
+      "code": "04260",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--circulatory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04260",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04261",
+      "name": "Adrenergic signaling in cardiomyocytes",
+      "code": "04261",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--circulatory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04261",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04270",
+      "name": "Vascular smooth muscle contraction",
+      "code": "04270",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--circulatory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04270",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04310",
+      "name": "Wnt signaling pathway",
+      "code": "04310",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04310",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04330",
+      "name": "Notch signaling pathway",
+      "code": "04330",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04330",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04340",
+      "name": "Hedgehog signaling pathway",
+      "code": "04340",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04340",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04350",
+      "name": "TGF-beta signaling pathway",
+      "code": "04350",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04350",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04360",
+      "name": "Axon guidance",
+      "code": "04360",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--development-and-regeneration",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04360",
+      "openMaps": [
+        {
+          "id": "WP5289",
+          "title": "Axon guidance",
+          "revision": "2025-07-28",
+          "url": "https://www.wikipathways.org/instance/WP5289",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP5289",
+          "previewPath": "open-maps/WP5289.svg",
+          "svgSha256": "61ae2737a5bff95ed31793fa07fa26932d7368e36148dbd49822dfa8fd997d59"
+        }
+      ]
+    },
+    {
+      "id": "hsa04370",
+      "name": "VEGF signaling pathway",
+      "code": "04370",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04370",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04371",
+      "name": "Apelin signaling pathway",
+      "code": "04371",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04371",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04380",
+      "name": "Osteoclast differentiation",
+      "code": "04380",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--development-and-regeneration",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04380",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04382",
+      "name": "Cornified envelope formation",
+      "code": "04382",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--development-and-regeneration",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04382",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04390",
+      "name": "Hippo signaling pathway",
+      "code": "04390",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04390",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04392",
+      "name": "Hippo signaling pathway - multiple species",
+      "code": "04392",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04392",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04510",
+      "name": "Focal adhesion",
+      "code": "04510",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04510",
+      "openMaps": [
+        {
+          "id": "WP306",
+          "title": "Focal adhesion",
+          "revision": "2025-08-30",
+          "url": "https://www.wikipathways.org/instance/WP306",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP306",
+          "previewPath": "open-maps/WP306.svg",
+          "svgSha256": "0456e3c228390bcbb18cfc54bf3b6c8ef119d205809b181d41af46019041baee"
+        }
+      ]
+    },
+    {
+      "id": "hsa04512",
+      "name": "ECM-receptor interaction",
+      "code": "04512",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04512",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04514",
+      "name": "Cell adhesion molecule (CAM) interaction",
+      "code": "04514",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04514",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04517",
+      "name": "IgSF CAM signaling",
+      "code": "04517",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04517",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04518",
+      "name": "Integrin signaling",
+      "code": "04518",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04518",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04519",
+      "name": "Cadherin signaling",
+      "code": "04519",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signaling-molecules-and-interaction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04519",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04520",
+      "name": "Adherens junction",
+      "code": "04520",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04520",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04530",
+      "name": "Tight junction",
+      "code": "04530",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04530",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04540",
+      "name": "Gap junction",
+      "code": "04540",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04540",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04550",
+      "name": "Signaling pathways regulating pluripotency of stem cells",
+      "code": "04550",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cellular-community-eukaryotes",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04550",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04610",
+      "name": "Complement and coagulation cascades",
+      "code": "04610",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04610",
+      "openMaps": [
+        {
+          "id": "WP558",
+          "title": "Complement and coagulation cascades",
+          "revision": "2025-11-07",
+          "url": "https://www.wikipathways.org/instance/WP558",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP558",
+          "previewPath": "open-maps/WP558.svg",
+          "svgSha256": "ba7596c1dfb01bd111246bfaf7135cc09f549d3d805aef54b5b9190c97218509"
+        }
+      ]
+    },
+    {
+      "id": "hsa04611",
+      "name": "Platelet activation",
+      "code": "04611",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04611",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04612",
+      "name": "Antigen processing and presentation",
+      "code": "04612",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04612",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04613",
+      "name": "Neutrophil extracellular trap formation",
+      "code": "04613",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04613",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04614",
+      "name": "Renin-angiotensin system",
+      "code": "04614",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04614",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04620",
+      "name": "Toll-like receptor signaling pathway",
+      "code": "04620",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04620",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04621",
+      "name": "NOD-like receptor signaling pathway",
+      "code": "04621",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04621",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04622",
+      "name": "RIG-I-like receptor signaling pathway",
+      "code": "04622",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04622",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04623",
+      "name": "Cytosolic DNA-sensing pathway",
+      "code": "04623",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04623",
+      "openMaps": [
+        {
+          "id": "WP4655",
+          "title": "Cytosolic DNA-sensing pathway",
+          "revision": "2019-07-15",
+          "url": "https://www.wikipathways.org/instance/WP4655",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4655",
+          "previewPath": "open-maps/WP4655.svg",
+          "svgSha256": "1677d90b8f238d9fda1d653955197958b6343a86160222e2de734c4aeacde625"
+        }
+      ]
+    },
+    {
+      "id": "hsa04625",
+      "name": "C-type lectin receptor signaling pathway",
+      "code": "04625",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04625",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04630",
+      "name": "JAK-STAT signaling pathway",
+      "code": "04630",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04630",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04640",
+      "name": "Hematopoietic cell lineage",
+      "code": "04640",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04640",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04650",
+      "name": "Natural killer cell mediated cytotoxicity",
+      "code": "04650",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04650",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04657",
+      "name": "IL-17 signaling pathway",
+      "code": "04657",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04657",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04658",
+      "name": "Th1 and Th2 cell differentiation",
+      "code": "04658",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04658",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04659",
+      "name": "Th17 cell differentiation",
+      "code": "04659",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04659",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04660",
+      "name": "T cell receptor signaling pathway",
+      "code": "04660",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04660",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04662",
+      "name": "B cell receptor signaling pathway",
+      "code": "04662",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04662",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04664",
+      "name": "Fc epsilon RI signaling pathway",
+      "code": "04664",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04664",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04666",
+      "name": "Fc gamma R-mediated phagosome formation",
+      "code": "04666",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04666",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04668",
+      "name": "TNF signaling pathway",
+      "code": "04668",
+      "categoryId": "environmental-information-processing",
+      "subcategoryId": "environmental-information-processing--signal-transduction",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04668",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04670",
+      "name": "Leukocyte transendothelial migration",
+      "code": "04670",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04670",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04672",
+      "name": "Intestinal immune network for IgA production",
+      "code": "04672",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--immune-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04672",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04710",
+      "name": "Circadian rhythm",
+      "code": "04710",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--environmental-adaptation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04710",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04713",
+      "name": "Circadian entrainment",
+      "code": "04713",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--environmental-adaptation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04713",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04714",
+      "name": "Thermogenesis",
+      "code": "04714",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--environmental-adaptation",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04714",
+      "openMaps": [
+        {
+          "id": "WP4321",
+          "title": "Thermogenesis",
+          "revision": "2025-09-30",
+          "url": "https://www.wikipathways.org/instance/WP4321",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4321",
+          "previewPath": "open-maps/WP4321.svg",
+          "svgSha256": "ae9d42ee72aedfe95280b3aa36d423f0fda6caa3e6ef58cbb6fc1051eb6ff0c0"
+        }
+      ]
+    },
+    {
+      "id": "hsa04720",
+      "name": "Long-term potentiation",
+      "code": "04720",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04720",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04721",
+      "name": "Synaptic vesicle cycle",
+      "code": "04721",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04721",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04722",
+      "name": "Neurotrophin signaling pathway",
+      "code": "04722",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04722",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04723",
+      "name": "Retrograde endocannabinoid signaling",
+      "code": "04723",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04723",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04724",
+      "name": "Glutamatergic synapse",
+      "code": "04724",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04724",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04725",
+      "name": "Cholinergic synapse",
+      "code": "04725",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04725",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04726",
+      "name": "Serotonergic synapse",
+      "code": "04726",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04726",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04727",
+      "name": "GABAergic synapse",
+      "code": "04727",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04727",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04728",
+      "name": "Dopaminergic synapse",
+      "code": "04728",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04728",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04730",
+      "name": "Long-term depression",
+      "code": "04730",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--nervous-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04730",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04740",
+      "name": "Olfactory transduction",
+      "code": "04740",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--sensory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04740",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04742",
+      "name": "Taste transduction",
+      "code": "04742",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--sensory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04742",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04744",
+      "name": "Phototransduction",
+      "code": "04744",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--sensory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04744",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04750",
+      "name": "Inflammatory mediator regulation of TRP channels",
+      "code": "04750",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--sensory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04750",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04810",
+      "name": "Regulation of actin cytoskeleton",
+      "code": "04810",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-motility",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04810",
+      "openMaps": [
+        {
+          "id": "WP51",
+          "title": "Regulation of actin cytoskeleton",
+          "revision": "2025-12-01",
+          "url": "https://www.wikipathways.org/instance/WP51",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP51",
+          "previewPath": "open-maps/WP51.svg",
+          "svgSha256": "b4b94ee0f232ef5fb688217e90fc56a98791d39f8df902915852ec38c8cc131c"
+        }
+      ]
+    },
+    {
+      "id": "hsa04814",
+      "name": "Motor proteins",
+      "code": "04814",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-motility",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04814",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04820",
+      "name": "Cytoskeleton in muscle cells",
+      "code": "04820",
+      "categoryId": "cellular-processes",
+      "subcategoryId": "cellular-processes--cell-motility",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04820",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04900",
+      "name": "Neuroendocrine signaling pathway of hypothalamus-pituitary axis",
+      "code": "04900",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04900",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04910",
+      "name": "Insulin signaling pathway",
+      "code": "04910",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04910",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04911",
+      "name": "Insulin secretion",
+      "code": "04911",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04911",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04912",
+      "name": "GnRH signaling pathway",
+      "code": "04912",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04912",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04913",
+      "name": "Ovarian steroidogenesis",
+      "code": "04913",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04913",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04914",
+      "name": "Progesterone-mediated oocyte maturation",
+      "code": "04914",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04914",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04915",
+      "name": "Estrogen signaling pathway",
+      "code": "04915",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04915",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04916",
+      "name": "Melanogenesis",
+      "code": "04916",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04916",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04917",
+      "name": "Prolactin signaling pathway",
+      "code": "04917",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04917",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04918",
+      "name": "Thyroid hormone synthesis",
+      "code": "04918",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04918",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04919",
+      "name": "Thyroid hormone signaling pathway",
+      "code": "04919",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04919",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04920",
+      "name": "Adipocytokine signaling pathway",
+      "code": "04920",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04920",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04921",
+      "name": "Oxytocin signaling pathway",
+      "code": "04921",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04921",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04922",
+      "name": "Glucagon signaling pathway",
+      "code": "04922",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04922",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04923",
+      "name": "Regulation of lipolysis in adipocytes",
+      "code": "04923",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04923",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04924",
+      "name": "Renin secretion",
+      "code": "04924",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04924",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04925",
+      "name": "Aldosterone synthesis and secretion",
+      "code": "04925",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04925",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04926",
+      "name": "Relaxin signaling pathway",
+      "code": "04926",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04926",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04927",
+      "name": "Cortisol synthesis and secretion",
+      "code": "04927",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04927",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04928",
+      "name": "Parathyroid hormone synthesis, secretion and action",
+      "code": "04928",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04928",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04929",
+      "name": "GnRH secretion",
+      "code": "04929",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04929",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04930",
+      "name": "Type II diabetes mellitus",
+      "code": "04930",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04930",
+      "openMaps": [
+        {
+          "id": "WP1584",
+          "title": "Type II diabetes mellitus",
+          "revision": "2025-07-14",
+          "url": "https://www.wikipathways.org/instance/WP1584",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP1584",
+          "previewPath": "open-maps/WP1584.svg",
+          "svgSha256": "3d15894d1d60e26053e975e68a4f7b7f6ef1087cc0b99ba9d3f8cc02f7d637ef"
+        }
+      ]
+    },
+    {
+      "id": "hsa04931",
+      "name": "Insulin resistance",
+      "code": "04931",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04931",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04932",
+      "name": "Non-alcoholic fatty liver disease",
+      "code": "04932",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04932",
+      "openMaps": [
+        {
+          "id": "WP4396",
+          "title": "Nonalcoholic fatty liver disease",
+          "revision": "2025-05-07",
+          "url": "https://www.wikipathways.org/instance/WP4396",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4396",
+          "previewPath": "open-maps/WP4396.svg",
+          "svgSha256": "c7026347a91b380a40cc8e176cb4e38dd7945328200c1b67044701ee9b05938f"
+        }
+      ]
+    },
+    {
+      "id": "hsa04933",
+      "name": "AGE-RAGE signaling pathway in diabetic complications",
+      "code": "04933",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04933",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04934",
+      "name": "Cushing syndrome",
+      "code": "04934",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04934",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04935",
+      "name": "Growth hormone synthesis, secretion and action",
+      "code": "04935",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--endocrine-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04935",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04936",
+      "name": "Alcoholic liver disease",
+      "code": "04936",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04936",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04940",
+      "name": "Type I diabetes mellitus",
+      "code": "04940",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04940",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04950",
+      "name": "Maturity onset diabetes of the young",
+      "code": "04950",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--endocrine-and-metabolic-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04950",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04960",
+      "name": "Aldosterone-regulated sodium reabsorption",
+      "code": "04960",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--excretory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04960",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04961",
+      "name": "Endocrine and other factor-regulated calcium reabsorption",
+      "code": "04961",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--excretory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04961",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04962",
+      "name": "Vasopressin-regulated water reabsorption",
+      "code": "04962",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--excretory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04962",
+      "openMaps": [
+        {
+          "id": "WP5085",
+          "title": "Vasopressin-regulated water reabsorption",
+          "revision": "2025-05-22",
+          "url": "https://www.wikipathways.org/instance/WP5085",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP5085",
+          "previewPath": "open-maps/WP5085.svg",
+          "svgSha256": "9db7dc703aefa8b3de1a3c4afe90f573313dd62c9c5e79bb56415f404e8908e6"
+        }
+      ]
+    },
+    {
+      "id": "hsa04964",
+      "name": "Proximal tubule bicarbonate reclamation",
+      "code": "04964",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--excretory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04964",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04966",
+      "name": "Collecting duct acid secretion",
+      "code": "04966",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--excretory-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04966",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04970",
+      "name": "Salivary secretion",
+      "code": "04970",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04970",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04971",
+      "name": "Gastric acid secretion",
+      "code": "04971",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04971",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04972",
+      "name": "Pancreatic secretion",
+      "code": "04972",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04972",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04973",
+      "name": "Carbohydrate digestion and absorption",
+      "code": "04973",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04973",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04974",
+      "name": "Protein digestion and absorption",
+      "code": "04974",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04974",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04975",
+      "name": "Fat digestion and absorption",
+      "code": "04975",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04975",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04976",
+      "name": "Bile secretion",
+      "code": "04976",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04976",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04977",
+      "name": "Vitamin digestion and absorption",
+      "code": "04977",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04977",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04978",
+      "name": "Mineral absorption",
+      "code": "04978",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04978",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04979",
+      "name": "Cholesterol metabolism",
+      "code": "04979",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04979",
+      "openMaps": [
+        {
+          "id": "WP5304",
+          "title": "Cholesterol metabolism",
+          "revision": "2025-11-04",
+          "url": "https://www.wikipathways.org/instance/WP5304",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP5304",
+          "previewPath": "open-maps/WP5304.svg",
+          "svgSha256": "4d2035439a70fbd08ca686373650f43aa15afa8828ea806265886339cd075832"
+        }
+      ]
+    },
+    {
+      "id": "hsa04980",
+      "name": "Cobalamin transport and metabolism",
+      "code": "04980",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04980",
+      "openMaps": []
+    },
+    {
+      "id": "hsa04981",
+      "name": "Folate transport and metabolism",
+      "code": "04981",
+      "categoryId": "organismal-systems",
+      "subcategoryId": "organismal-systems--digestive-system",
+      "keggUrl": "https://www.kegg.jp/entry/hsa04981",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05010",
+      "name": "Alzheimer disease",
+      "code": "05010",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--neurodegenerative-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05010",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05012",
+      "name": "Parkinson disease",
+      "code": "05012",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--neurodegenerative-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05012",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05014",
+      "name": "Amyotrophic lateral sclerosis",
+      "code": "05014",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--neurodegenerative-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05014",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05016",
+      "name": "Huntington disease",
+      "code": "05016",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--neurodegenerative-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05016",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05017",
+      "name": "Spinocerebellar ataxia",
+      "code": "05017",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--neurodegenerative-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05017",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05020",
+      "name": "Prion disease",
+      "code": "05020",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--neurodegenerative-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05020",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05022",
+      "name": "Pathways of neurodegeneration - multiple diseases",
+      "code": "05022",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--neurodegenerative-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05022",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05030",
+      "name": "Cocaine addiction",
+      "code": "05030",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--substance-dependence",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05030",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05031",
+      "name": "Amphetamine addiction",
+      "code": "05031",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--substance-dependence",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05031",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05032",
+      "name": "Morphine addiction",
+      "code": "05032",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--substance-dependence",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05032",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05033",
+      "name": "Nicotine addiction",
+      "code": "05033",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--substance-dependence",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05033",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05034",
+      "name": "Alcoholism",
+      "code": "05034",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--substance-dependence",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05034",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05100",
+      "name": "Bacterial invasion of epithelial cells",
+      "code": "05100",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05100",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05110",
+      "name": "Vibrio cholerae infection",
+      "code": "05110",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05110",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05120",
+      "name": "Epithelial cell signaling in Helicobacter pylori infection",
+      "code": "05120",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05120",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05130",
+      "name": "Pathogenic Escherichia coli infection",
+      "code": "05130",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05130",
+      "openMaps": [
+        {
+          "id": "WP2272",
+          "title": "Pathogenic Escherichia coli infection",
+          "revision": "2025-03-09",
+          "url": "https://www.wikipathways.org/instance/WP2272",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP2272",
+          "previewPath": "open-maps/WP2272.svg",
+          "svgSha256": "11ca7cd5877bd379d8ed6c0721708235e770b3276342e19dbe3700fb5d9c63a0"
+        }
+      ]
+    },
+    {
+      "id": "hsa05131",
+      "name": "Shigellosis",
+      "code": "05131",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05131",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05132",
+      "name": "Salmonella infection",
+      "code": "05132",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05132",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05133",
+      "name": "Pertussis",
+      "code": "05133",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05133",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05134",
+      "name": "Legionellosis",
+      "code": "05134",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05134",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05135",
+      "name": "Yersinia infection",
+      "code": "05135",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05135",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05140",
+      "name": "Leishmaniasis",
+      "code": "05140",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-parasitic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05140",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05142",
+      "name": "Chagas disease",
+      "code": "05142",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-parasitic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05142",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05143",
+      "name": "African trypanosomiasis",
+      "code": "05143",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-parasitic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05143",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05144",
+      "name": "Malaria",
+      "code": "05144",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-parasitic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05144",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05145",
+      "name": "Toxoplasmosis",
+      "code": "05145",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-parasitic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05145",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05146",
+      "name": "Amoebiasis",
+      "code": "05146",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-parasitic",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05146",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05150",
+      "name": "Staphylococcus aureus infection",
+      "code": "05150",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05150",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05152",
+      "name": "Tuberculosis",
+      "code": "05152",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-bacterial",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05152",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05160",
+      "name": "Hepatitis C",
+      "code": "05160",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05160",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05161",
+      "name": "Hepatitis B",
+      "code": "05161",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05161",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05162",
+      "name": "Measles",
+      "code": "05162",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05162",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05163",
+      "name": "Human cytomegalovirus infection",
+      "code": "05163",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05163",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05164",
+      "name": "Influenza A",
+      "code": "05164",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05164",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05165",
+      "name": "Human papillomavirus infection",
+      "code": "05165",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05165",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05166",
+      "name": "Human T-cell leukemia virus 1 infection",
+      "code": "05166",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05166",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05167",
+      "name": "Kaposi sarcoma-associated herpesvirus infection",
+      "code": "05167",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05167",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05168",
+      "name": "Herpes simplex virus 1 infection",
+      "code": "05168",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05168",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05169",
+      "name": "Epstein-Barr virus infection",
+      "code": "05169",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05169",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05170",
+      "name": "Human immunodeficiency virus 1 infection",
+      "code": "05170",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05170",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05171",
+      "name": "Coronavirus disease",
+      "code": "05171",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--infectious-disease-viral",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05171",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05200",
+      "name": "Pathways in cancer",
+      "code": "05200",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05200",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05202",
+      "name": "Transcriptional misregulation in cancer",
+      "code": "05202",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05202",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05203",
+      "name": "Viral carcinogenesis",
+      "code": "05203",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05203",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05204",
+      "name": "Chemical carcinogenesis - DNA adducts",
+      "code": "05204",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05204",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05205",
+      "name": "Proteoglycans in cancer",
+      "code": "05205",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05205",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05206",
+      "name": "MicroRNAs in cancer",
+      "code": "05206",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05206",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05207",
+      "name": "Chemical carcinogenesis - receptor activation",
+      "code": "05207",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05207",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05208",
+      "name": "Chemical carcinogenesis - reactive oxygen species",
+      "code": "05208",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05208",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05210",
+      "name": "Colorectal cancer",
+      "code": "05210",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05210",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05211",
+      "name": "Renal cell carcinoma",
+      "code": "05211",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05211",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05212",
+      "name": "Pancreatic cancer",
+      "code": "05212",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05212",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05213",
+      "name": "Endometrial cancer",
+      "code": "05213",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05213",
+      "openMaps": [
+        {
+          "id": "WP4155",
+          "title": "Endometrial cancer",
+          "revision": "2026-01-31",
+          "url": "https://www.wikipathways.org/instance/WP4155",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4155",
+          "previewPath": "open-maps/WP4155.svg",
+          "svgSha256": "a9d4dd02a5daf107440a470a7acf0f1f7a201dd5592134748d13f469e64da487"
+        }
+      ]
+    },
+    {
+      "id": "hsa05214",
+      "name": "Glioma",
+      "code": "05214",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05214",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05215",
+      "name": "Prostate cancer",
+      "code": "05215",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05215",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05216",
+      "name": "Thyroid cancer",
+      "code": "05216",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05216",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05217",
+      "name": "Basal cell carcinoma",
+      "code": "05217",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05217",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05218",
+      "name": "Melanoma",
+      "code": "05218",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05218",
+      "openMaps": [
+        {
+          "id": "WP4685",
+          "title": "Melanoma",
+          "revision": "2025-12-06",
+          "url": "https://www.wikipathways.org/instance/WP4685",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4685",
+          "previewPath": "open-maps/WP4685.svg",
+          "svgSha256": "8a507c346af529c1f8f21a3fbf13beb8d3c4893bd9e5d1cb05569d6e2faeb655"
+        }
+      ]
+    },
+    {
+      "id": "hsa05219",
+      "name": "Bladder cancer",
+      "code": "05219",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05219",
+      "openMaps": [
+        {
+          "id": "WP2828",
+          "title": "Bladder cancer",
+          "revision": "2025-11-01",
+          "url": "https://www.wikipathways.org/instance/WP2828",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP2828",
+          "previewPath": "open-maps/WP2828.svg",
+          "svgSha256": "849d9782b47eb47bdb5b2f096ca93790de46eb5719fc11a0fb09a260afceee5c"
+        }
+      ]
+    },
+    {
+      "id": "hsa05220",
+      "name": "Chronic myeloid leukemia",
+      "code": "05220",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05220",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05221",
+      "name": "Acute myeloid leukemia",
+      "code": "05221",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05221",
+      "openMaps": [
+        {
+          "id": "WP5293",
+          "title": "Acute myeloid leukemia",
+          "revision": "2026-11-15",
+          "url": "https://www.wikipathways.org/instance/WP5293",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP5293",
+          "previewPath": "open-maps/WP5293.svg",
+          "svgSha256": "8b59bf705db7dc6699b79bd2d761ebe1a374aa9abe83f4bcff17c76c2259e977"
+        }
+      ]
+    },
+    {
+      "id": "hsa05222",
+      "name": "Small cell lung cancer",
+      "code": "05222",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05222",
+      "openMaps": [
+        {
+          "id": "WP4658",
+          "title": "Small cell lung cancer",
+          "revision": "2026-03-12",
+          "url": "https://www.wikipathways.org/instance/WP4658",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4658",
+          "previewPath": "open-maps/WP4658.svg",
+          "svgSha256": "10fa73b1585bdad5e487820b66ce12eba4dc99aa13a7df78af466076335fa561"
+        }
+      ]
+    },
+    {
+      "id": "hsa05223",
+      "name": "Non-small cell lung cancer",
+      "code": "05223",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05223",
+      "openMaps": [
+        {
+          "id": "WP4255",
+          "title": "Non-small cell lung cancer",
+          "revision": "2026-02-05",
+          "url": "https://www.wikipathways.org/instance/WP4255",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP4255",
+          "previewPath": "open-maps/WP4255.svg",
+          "svgSha256": "b6df1057836b510b33a8ccc1de677e7d5b1c795e0f26950fb646470e2bc094d5"
+        }
+      ]
+    },
+    {
+      "id": "hsa05224",
+      "name": "Breast cancer",
+      "code": "05224",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05224",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05225",
+      "name": "Hepatocellular carcinoma",
+      "code": "05225",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05225",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05226",
+      "name": "Gastric cancer",
+      "code": "05226",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-specific-types",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05226",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05230",
+      "name": "Central carbon metabolism in cancer",
+      "code": "05230",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05230",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05231",
+      "name": "Choline metabolism in cancer",
+      "code": "05231",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05231",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05235",
+      "name": "PD-L1 expression and PD-1 checkpoint pathway in cancer",
+      "code": "05235",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cancer-overview",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05235",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05310",
+      "name": "Asthma",
+      "code": "05310",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--immune-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05310",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05320",
+      "name": "Autoimmune thyroid disease",
+      "code": "05320",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--immune-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05320",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05321",
+      "name": "Inflammatory bowel disease",
+      "code": "05321",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--immune-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05321",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05322",
+      "name": "Systemic lupus erythematosus",
+      "code": "05322",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--immune-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05322",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05323",
+      "name": "Rheumatoid arthritis",
+      "code": "05323",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--immune-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05323",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05330",
+      "name": "Allograft rejection",
+      "code": "05330",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--immune-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05330",
+      "openMaps": [
+        {
+          "id": "WP2328",
+          "title": "Allograft rejection",
+          "revision": "2025-10-30",
+          "url": "https://www.wikipathways.org/instance/WP2328",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP2328",
+          "previewPath": "open-maps/WP2328.svg",
+          "svgSha256": "b0cfda07e1219e91217730a97f3bd5028ca7990977fc65a09751bbd9ae112831"
+        }
+      ]
+    },
+    {
+      "id": "hsa05332",
+      "name": "Graft-versus-host disease",
+      "code": "05332",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--immune-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05332",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05340",
+      "name": "Primary immunodeficiency",
+      "code": "05340",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--immune-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05340",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05410",
+      "name": "Hypertrophic cardiomyopathy",
+      "code": "05410",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cardiovascular-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05410",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05412",
+      "name": "Arrhythmogenic right ventricular cardiomyopathy",
+      "code": "05412",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cardiovascular-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05412",
+      "openMaps": [
+        {
+          "id": "WP2118",
+          "title": "Arrhythmogenic right ventricular cardiomyopathy",
+          "revision": "2025-10-31",
+          "url": "https://www.wikipathways.org/instance/WP2118",
+          "viewerUrl": "https://pathway-viewer.toolforge.org/?id=WP2118",
+          "previewPath": "open-maps/WP2118.svg",
+          "svgSha256": "90771496565283f985d5d054338a9d4bdf5617369ce8939d82b5abba29f943c3"
+        }
+      ]
+    },
+    {
+      "id": "hsa05414",
+      "name": "Dilated cardiomyopathy",
+      "code": "05414",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cardiovascular-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05414",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05415",
+      "name": "Diabetic cardiomyopathy",
+      "code": "05415",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cardiovascular-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05415",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05416",
+      "name": "Viral myocarditis",
+      "code": "05416",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cardiovascular-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05416",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05417",
+      "name": "Lipid and atherosclerosis",
+      "code": "05417",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cardiovascular-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05417",
+      "openMaps": []
+    },
+    {
+      "id": "hsa05418",
+      "name": "Fluid shear stress and atherosclerosis",
+      "code": "05418",
+      "categoryId": "human-diseases",
+      "subcategoryId": "human-diseases--cardiovascular-disease",
+      "keggUrl": "https://www.kegg.jp/entry/hsa05418",
+      "openMaps": []
+    }
+  ]
+}

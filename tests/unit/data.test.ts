@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import atlasJson from '../../src/generated/atlas.json';
+import { buildAtlasHierarchy } from '../../src/lib/atlas';
+import { validateAtlasData } from '../../src/lib/validate';
+import type { AtlasData } from '../../src/lib/types';
+
+const data = atlasJson as unknown as AtlasData;
+
+describe('frozen atlas snapshot', () => {
+  it('contains the complete T2026-12-25 human snapshot', () => {
+    expect(data.meta.snapshotDate).toBe('2026-12-25');
+    expect(data.meta.counts).toEqual({
+      pathways: 373,
+      categories: 6,
+      subcategories: 46,
+      openMaps: 40,
+      mappedPathways: 40,
+    });
+  });
+
+  it('passes all structural and count invariants', () => {
+    expect(validateAtlasData(data)).toEqual([]);
+  });
+
+  it('builds one hierarchy containing every pathway exactly once', () => {
+    const root = buildAtlasHierarchy(data);
+    expect(root.value).toBe(373);
+    const leafIds = root
+      .descendants()
+      .filter((node) => node.data.kind === 'pathway')
+      .map((node) => node.data.id);
+    expect(new Set(leafIds).size).toBe(373);
+    expect(leafIds).toContain('hsa04010');
+    expect(leafIds).toContain('hsa00010');
+  });
+
+  it('has conservative mapping metadata for every open map', () => {
+    const mapped = data.pathways.flatMap((pathway) => pathway.openMaps);
+    expect(mapped).toHaveLength(40);
+    expect(mapped.every((map) => /^WP\d+$/.test(map.id))).toBe(true);
+    expect(mapped.every((map) => map.svgSha256.length === 64)).toBe(true);
+    expect(mapped.every((map) => map.viewerUrl.includes('pathway-viewer.toolforge.org'))).toBe(true);
+  });
+});
+
