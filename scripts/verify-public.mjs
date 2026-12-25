@@ -39,10 +39,12 @@ check(
 await page.goto('about:blank');
 const linked = await page.goto(`${base}#hsa04060`, { waitUntil: 'networkidle' });
 check(linked?.status() === 200, 'Deep link responds with 200');
-await page.locator('#detail-content h2').waitFor();
+await page.waitForFunction(
+  () => document.querySelector('#detail-content h2')?.textContent === '细胞因子-细胞因子受体相互作用',
+);
 check(
   (await page.locator('#detail-content h2').textContent())?.trim() ===
-    'Cytokine-cytokine receptor interaction',
+    '细胞因子-细胞因子受体相互作用',
   'Deep link selects the expected pathway',
 );
 check(
@@ -97,5 +99,5 @@ check(external.length === 0, `No third-party requests on initial load: ${externa
 check(errors.length === 0, `No browser errors: ${errors.join(' | ')}`);
 await browser.close();
 console.log(
-  'Public atlas OK: 200, 373 slices, #hsa04060 selection, CC0 preview, unknown-hash message, no external requests.',
+  'Public bilingual atlas OK: 200, 373 slices, #hsa04060 selection, Chinese and English switch, CC0 preview, unknown-hash message, no external requests.',
 );
