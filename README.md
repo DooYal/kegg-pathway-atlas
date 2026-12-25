@@ -2,6 +2,8 @@
 
 把人类 KEGG pathway 的 ID、名称和官方分类收进一张可放大的层次图。点一个扇区或搜索一个 ID，就能高亮那条通路、看到它所在的脉络；有经过人工核验的开放替代图谱时，还可以继续读图。界面、分类、通路名称和全部交互文案都有中文与英文两套。
 
+作者：**Deepseek**
+
 **在线使用：<https://dooyal.github.io/kegg-pathway-atlas/>**
 
 ![桌面版全景图](docs/screenshots/atlas-overview.png)
@@ -180,4 +182,4 @@ tests/e2e/                        Playwright + axe
 
 ## 许可
 
-站点代码以 [MIT](LICENSE) 发布。KEGG 与 WikiPathways 的内容各有自己的许可和归属，详见 [NOTICE.md](NOTICE.md)。发现映射错误、预览失效或无障碍问题，欢迎在 [Issues](https://github.com/DooYal/kegg-pathway-atlas/issues) 提出。
+站点代码由 Deepseek 以 [MIT](LICENSE) 发布。KEGG 与 WikiPathways 的内容各有自己的许可和归属，详见 [NOTICE.md](NOTICE.md)。发现映射错误、预览失效或无障碍问题，欢迎在 [Issues](https://github.com/DooYal/kegg-pathway-atlas/issues) 提出。

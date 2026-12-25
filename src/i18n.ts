@@ -60,7 +60,8 @@ const zh = {
     '站内通路图来自 WikiPathways，内容采用 CC0。它们是可能有用的替代视图，不是 KEGG 原图的等价复刻。',
   footerAboutTitle: '关于',
   footerAboutText:
-    '为所有对生命网络好奇的人而作。由 DooYal 维护，与 KEGG 或 WikiPathways 均无隶属或背书关系。',
+    '为所有对生命网络好奇的人而作。由 Deepseek 维护，与 KEGG 或 WikiPathways 均无隶属或背书关系。',
+  footerSourceLink: '源码仓库 ↗',
   indexKicker: 'INDEX / 全部通路',
   indexTitle: '把 {count} 个 ID 摊开看',
   indexSub: '按分类排列。点击任意一条即可回到图谱并定位。',
@@ -232,7 +233,8 @@ const en: Record<MessageKey, string> = {
     'The diagrams here come from WikiPathways under CC0. They are useful alternative views, not equivalent reproductions of KEGG maps.',
   footerAboutTitle: 'About',
   footerAboutText:
-    'Made for everyone curious about the networks of life. Maintained by DooYal; not affiliated with or endorsed by KEGG or WikiPathways.',
+    'Made for everyone curious about the networks of life. Maintained by Deepseek; not affiliated with or endorsed by KEGG or WikiPathways.',
+  footerSourceLink: 'Source repository ↗',
   indexKicker: 'INDEX / all pathways',
   indexTitle: 'Lay out all {count} IDs',
   indexSub: 'Grouped by category. Pick any row to locate it on the map.',

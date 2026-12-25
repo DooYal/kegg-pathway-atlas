@@ -176,7 +176,7 @@ export function parseZhNames(text: string): ZhNamesFile {
 async function fetchTextOnce(url: string): Promise<string> {
   const response = await fetch(url, {
     headers: {
-      'User-Agent': 'DooYal-kegg-pathway-atlas/0.1 (public metadata index)',
+      'User-Agent': 'Deepseek-kegg-pathway-atlas/0.1 (public metadata index)',
       Accept: 'text/plain, application/json;q=0.9, */*;q=0.1',
     },
   });

@@ -38,6 +38,8 @@ test('loads one map of all 373 pathways without third-party requests', async ({ 
   await expect(page.locator('#chart-center')).toBeDisabled();
   await expect(page.locator('#detail-content h2')).toHaveText('从一条 ID 开始。');
   await expect(page.locator('.site-footer')).not.toContainText('不收门票');
+  await expect(page.locator('.site-footer')).toContainText('Deepseek');
+  await expect(page.locator('.site-footer')).not.toContainText('DooYal');
   expect(external).toEqual([]);
   expect(errors).toEqual([]);
 });
