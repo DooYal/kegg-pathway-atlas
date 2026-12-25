@@ -1,0 +1,85 @@
+import { chromium } from '@playwright/test';
+
+const base = (process.env.ATLAS_PUBLIC_URL ?? 'https://dooyal.github.io/kegg-pathway-atlas/').replace(
+  /\/?$/,
+  '/',
+);
+const origin = new URL(base).origin;
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const errors = [];
+const external = [];
+page.on('pageerror', (error) => errors.push(error.message));
+page.on('console', (message) => {
+  if (message.type() === 'error') errors.push(message.text());
+});
+page.on('request', (request) => {
+  const url = request.url();
+  if (/^https?:/.test(url) && new URL(url).origin !== origin) external.push(url);
+});
+
+function check(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+const first = await page.goto(base, { waitUntil: 'networkidle' });
+check(first?.status() === 200, `Expected 200 from home page, got ${first?.status()}`);
+await page.locator('#stat-pathways').waitFor();
+check((await page.locator('#stat-pathways').textContent())?.trim() === '373', 'Pathway total is 373');
+check((await page.locator('#stat-open').textContent())?.trim() === '40', 'Open-map total is 40');
+check(
+  (await page.locator('.chart-slice[data-kind="pathway"]').count()) === 373,
+  'All 373 pathway slices are rendered',
+);
+check(
+  (await page.locator('#chart-center').textContent())?.includes('373'),
+  'Center shows the total',
+);
+
+await page.goto('about:blank');
+const linked = await page.goto(`${base}#hsa04060`, { waitUntil: 'networkidle' });
+check(linked?.status() === 200, 'Deep link responds with 200');
+await page.locator('#detail-content h2').waitFor();
+check(
+  (await page.locator('#detail-content h2').textContent())?.trim() ===
+    'Cytokine-cytokine receptor interaction',
+  'Deep link selects the expected pathway',
+);
+check(
+  (await page
+    .locator('.chart-slice[data-node-id="hsa04060"]')
+    .getAttribute('class'))?.includes('is-selected') === true,
+  'Deep link highlights the matching slice',
+);
+const preview = page.locator('.map-preview-button');
+check((await preview.count()) === 1, 'Verified open map preview is present');
+check(
+  await preview
+    .locator('img')
+    .evaluate((image) => image.complete && image.naturalWidth > 0),
+  'Bundled CC0 preview image decodes',
+);
+await preview.click();
+await page.locator('#map-dialog').waitFor({ state: 'visible' });
+check(
+  (await page.locator('#map-source-link').getAttribute('href')) ===
+    'https://pathway-viewer.toolforge.org/?id=WP5473',
+  'Official WikiPathways viewer link is present',
+);
+await page.keyboard.press('Escape');
+
+await page.goto('about:blank');
+const bad = await page.goto(`${base}#hsa99999`, { waitUntil: 'networkidle' });
+check(bad?.status() === 200, 'Unknown hash still loads the page');
+await page.locator('#notice').waitFor({ state: 'visible' });
+check(
+  (await page.locator('#notice').textContent())?.includes('hsa99999'),
+  'Unknown hash explains the problem',
+);
+
+check(external.length === 0, `No third-party requests on initial load: ${external.join(', ')}`);
+check(errors.length === 0, `No browser errors: ${errors.join(' | ')}`);
+await browser.close();
+console.log(
+  'Public atlas OK: 200, 373 slices, #hsa04060 selection, CC0 preview, unknown-hash message, no external requests.',
+);

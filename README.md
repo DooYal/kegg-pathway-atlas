@@ -83,6 +83,8 @@ npm run test:e2e
 
 本机在 Windows 上运行 Playwright 的 WebKit 需要额外的系统 DLL；默认的本地命令在 Windows 上跳过 WebKit，在 Linux CI 中则运行 Chromium、Firefox、WebKit 三套。若本机已具备 WebKit 依赖，可用 `ATLAS_TEST_WEBKIT=1 npm run test:e2e` 强制包含。
 
+部署后的只读冒烟检查：`npm run verify:public`（默认访问线上 GitHub Pages 地址，也可用 `ATLAS_PUBLIC_URL` 覆盖）。
+
 ### 截图 / README 预览
 
 截图是 `docs/screenshots/` 下的真实站点截图。重新截取时先在一个终端运行 `npm run dev -- --host 127.0.0.1 --port 4174 --strictPort`，再运行：

@@ -20,6 +20,7 @@
     "data:check": "tsx scripts/validate-data.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "verify:public": "node scripts/verify-public.mjs",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [
